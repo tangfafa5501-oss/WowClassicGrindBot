@@ -1,0 +1,909 @@
+{
+  "Circles": [
+    {
+      "Name": "Dustbelcher Ogre Mage#2720_0",
+      "CenterX": -7310.8,
+      "CenterY": -2266.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Greater Rock Elemental#2736_0",
+      "CenterX": -7202.2,
+      "CenterY": -2145.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Greater Rock Elemental#2736_1",
+      "CenterX": -7243.9,
+      "CenterY": -2212.8,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Greater Rock Elemental#2736_2",
+      "CenterX": -7264.7,
+      "CenterY": -2128.0,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Geologist#5839_0",
+      "CenterX": -7001.4,
+      "CenterY": -1735.3,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Geologist#5839_1",
+      "CenterX": -6596.8,
+      "CenterY": -1864.7,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Steamsmith#5840_0",
+      "CenterX": -6839.3,
+      "CenterY": -1195.3,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Steamsmith#5840_1",
+      "CenterX": -6869.0,
+      "CenterY": -1282.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_0",
+      "CenterX": -6886.9,
+      "CenterY": -1235.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_1",
+      "CenterX": -6567.1,
+      "CenterY": -1269.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_2",
+      "CenterX": -6665.2,
+      "CenterY": -1188.6,
+      "Radius": 19.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_3",
+      "CenterX": -6761.9,
+      "CenterY": -1211.0,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_4",
+      "CenterX": -6503.1,
+      "CenterY": -1356.0,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_5",
+      "CenterX": -6970.2,
+      "CenterY": -1110.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_6",
+      "CenterX": -6723.3,
+      "CenterY": -1130.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_7",
+      "CenterX": -6702.4,
+      "CenterY": -1277.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_8",
+      "CenterX": -6457.0,
+      "CenterY": -1289.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_9",
+      "CenterX": -6831.9,
+      "CenterY": -1356.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_10",
+      "CenterX": -6763.4,
+      "CenterY": -1418.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Slaver#5844_11",
+      "CenterX": -6724.8,
+      "CenterY": -1619.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_0",
+      "CenterX": -6596.8,
+      "CenterY": -1291.3,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_1",
+      "CenterX": -6878.0,
+      "CenterY": -1217.7,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_2",
+      "CenterX": -6775.3,
+      "CenterY": -1099.4,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_3",
+      "CenterX": -6690.5,
+      "CenterY": -1324.8,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_4",
+      "CenterX": -6761.9,
+      "CenterY": -1211.0,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_5",
+      "CenterX": -6689.1,
+      "CenterY": -1420.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_6",
+      "CenterX": -6689.1,
+      "CenterY": -1159.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_7",
+      "CenterX": -6576.0,
+      "CenterY": -1170.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_8",
+      "CenterX": -6446.6,
+      "CenterY": -1242.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_9",
+      "CenterX": -6519.5,
+      "CenterY": -1289.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_10",
+      "CenterX": -6872.0,
+      "CenterY": -1322.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_11",
+      "CenterX": -6476.3,
+      "CenterY": -1360.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Taskmaster#5846_12",
+      "CenterX": -6723.3,
+      "CenterY": -1617.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blazing Elemental#5850_0",
+      "CenterX": -6770.9,
+      "CenterY": -1623.7,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blazing Elemental#5850_1",
+      "CenterX": -6822.9,
+      "CenterY": -1367.1,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blazing Elemental#5850_2",
+      "CenterX": -6645.9,
+      "CenterY": -1231.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blazing Elemental#5850_3",
+      "CenterX": -7245.4,
+      "CenterY": -1623.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Inferno Elemental#5852_0",
+      "CenterX": -6952.3,
+      "CenterY": -1202.0,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Inferno Elemental#5852_1",
+      "CenterX": -7057.9,
+      "CenterY": -943.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Inferno Elemental#5852_2",
+      "CenterX": -7243.9,
+      "CenterY": -990.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Inferno Elemental#5852_3",
+      "CenterX": -6753.0,
+      "CenterY": -1014.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Inferno Elemental#5852_4",
+      "CenterX": -7023.7,
+      "CenterY": -1492.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tempered War Golem#5853_0",
+      "CenterX": -7004.4,
+      "CenterY": -1717.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tempered War Golem#5853_1",
+      "CenterX": -6587.9,
+      "CenterY": -1862.5,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tempered War Golem#5853_2",
+      "CenterX": -7049.0,
+      "CenterY": -1779.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_0",
+      "CenterX": -6687.6,
+      "CenterY": -1353.8,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_1",
+      "CenterX": -6788.7,
+      "CenterY": -1077.1,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_2",
+      "CenterX": -7008.9,
+      "CenterY": -1135.1,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_3",
+      "CenterX": -6781.3,
+      "CenterY": -1182.0,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_4",
+      "CenterX": -6735.2,
+      "CenterY": -1271.2,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_5",
+      "CenterX": -6882.4,
+      "CenterY": -1048.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_6",
+      "CenterX": -6708.4,
+      "CenterY": -1108.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_7",
+      "CenterX": -6913.7,
+      "CenterY": -1226.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_8",
+      "CenterX": -7043.1,
+      "CenterY": -1251.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_9",
+      "CenterX": -7049.0,
+      "CenterY": -1324.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_10",
+      "CenterX": -6928.5,
+      "CenterY": -1347.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_11",
+      "CenterX": -6675.7,
+      "CenterY": -1458.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heavy War Golem#5854_12",
+      "CenterX": -6982.1,
+      "CenterY": -1476.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_0",
+      "CenterX": -6882.4,
+      "CenterY": -1485.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_1",
+      "CenterX": -6793.2,
+      "CenterY": -1521.1,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_2",
+      "CenterX": -7230.5,
+      "CenterY": -1117.2,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_3",
+      "CenterX": -6729.2,
+      "CenterY": -1563.5,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_4",
+      "CenterX": -7233.5,
+      "CenterY": -1601.4,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_5",
+      "CenterX": -6901.8,
+      "CenterY": -865.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_6",
+      "CenterX": -6988.0,
+      "CenterY": -994.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_7",
+      "CenterX": -7060.9,
+      "CenterY": -1005.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_8",
+      "CenterX": -7214.1,
+      "CenterY": -1016.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_9",
+      "CenterX": -6692.0,
+      "CenterY": -1110.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_10",
+      "CenterX": -6715.8,
+      "CenterY": -1186.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_11",
+      "CenterX": -6949.4,
+      "CenterY": -1237.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_12",
+      "CenterX": -6674.2,
+      "CenterY": -1271.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_13",
+      "CenterX": -7019.3,
+      "CenterY": -1353.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_14",
+      "CenterX": -6665.2,
+      "CenterY": -1451.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Magma Elemental#5855_15",
+      "CenterX": -6910.7,
+      "CenterY": -1581.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scalding Broodling#7048_0",
+      "CenterX": -7539.9,
+      "CenterY": -1808.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Smoldar#8278_0",
+      "CenterX": -7028.2,
+      "CenterY": -981.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scald#8281_0",
+      "CenterX": -6931.5,
+      "CenterY": -1152.9,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scald#8281_1",
+      "CenterX": -6880.9,
+      "CenterY": -1387.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scald#8281_2",
+      "CenterX": -6796.1,
+      "CenterY": -1465.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scald#8281_3",
+      "CenterX": -6770.9,
+      "CenterY": -1552.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Steelshifter#8337_0",
+      "CenterX": -6770.9,
+      "CenterY": -1795.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lathoric the Black#8391_0",
+      "CenterX": -6479.3,
+      "CenterY": -1244.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Obsidion#8400_0",
+      "CenterX": -6461.5,
+      "CenterY": -1255.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Twilight Idolater#8419_0",
+      "CenterX": -6488.2,
+      "CenterY": -970.0,
+      "Radius": 23.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Sentry#8504_0",
+      "CenterX": -6634.0,
+      "CenterY": -1233.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Sentry#8504_1",
+      "CenterX": -6906.2,
+      "CenterY": -1092.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Sentry#8504_2",
+      "CenterX": -6995.5,
+      "CenterY": -1144.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Sentry#8504_3",
+      "CenterX": -7023.7,
+      "CenterY": -1284.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Sentry#8504_4",
+      "CenterX": -6931.5,
+      "CenterY": -1420.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Lookout#8566_0",
+      "CenterX": -6962.8,
+      "CenterY": -1485.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Lookout#8566_1",
+      "CenterX": -6903.2,
+      "CenterY": -1059.2,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Lookout#8566_2",
+      "CenterX": -7014.8,
+      "CenterY": -1128.4,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Lookout#8566_3",
+      "CenterX": -7034.1,
+      "CenterY": -1275.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Watchman#8637_0",
+      "CenterX": -6995.5,
+      "CenterY": -1719.7,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muck Splash#8837_0",
+      "CenterX": -6642.9,
+      "CenterY": -662.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muck Splash#8837_1",
+      "CenterX": -6735.2,
+      "CenterY": -717.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Anvilrage Overseer#8889_0",
+      "CenterX": -7248.4,
+      "CenterY": -903.0,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Anvilrage Overseer#8889_1",
+      "CenterX": -7376.3,
+      "CenterY": -961.1,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Anvilrage Overseer#8889_2",
+      "CenterX": -7444.7,
+      "CenterY": -1003.4,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Anvilrage Overseer#8889_3",
+      "CenterX": -7383.7,
+      "CenterY": -1039.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Anvilrage Warden#8890_0",
+      "CenterX": -7391.1,
+      "CenterY": -923.1,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Anvilrage Warden#8890_1",
+      "CenterX": -7263.2,
+      "CenterY": -880.7,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Anvilrage Warden#8890_2",
+      "CenterX": -7337.6,
+      "CenterY": -1012.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Anvilrage Warden#8890_3",
+      "CenterX": -7414.9,
+      "CenterY": -1021.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Overmaster Pyron#9026_0",
+      "CenterX": -7291.5,
+      "CenterY": -889.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scarshield Grunt#9043_0",
+      "CenterX": -7557.8,
+      "CenterY": -1291.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scarshield Sentry#9044_0",
+      "CenterX": -7563.7,
+      "CenterY": -1271.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scarshield Quartermaster#9046_0",
+      "CenterX": -7575.6,
+      "CenterY": -1289.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Incendosaur#9318_0",
+      "CenterX": -6491.2,
+      "CenterY": -1436.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Incendosaur#9318_1",
+      "CenterX": -6412.4,
+      "CenterY": -1358.2,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Incendosaur#9318_2",
+      "CenterX": -6495.7,
+      "CenterY": -1304.7,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Incendosaur#9318_3",
+      "CenterX": -6593.9,
+      "CenterY": -1454.2,
+      "Radius": 23.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Incendosaur#9318_4",
+      "CenterX": -6668.2,
+      "CenterY": -1456.4,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

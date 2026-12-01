@@ -1,0 +1,2613 @@
+{
+  "Circles": [
+    {
+      "Name": "Night Web Spider#1505_0",
+      "CenterX": 2039.0,
+      "CenterY": 1948.8,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Night Web Spider#1505_1",
+      "CenterX": 2036.0,
+      "CenterY": 1867.5,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rattlecage Soldier#1520_0",
+      "CenterX": 2533.1,
+      "CenterY": 792.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rattlecage Soldier#1520_1",
+      "CenterX": 2722.9,
+      "CenterY": 823.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rattlecage Soldier#1520_2",
+      "CenterX": 2656.6,
+      "CenterY": 963.7,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rattlecage Soldier#1520_3",
+      "CenterX": 2614.4,
+      "CenterY": 1036.0,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rattlecage Soldier#1520_4",
+      "CenterX": 2777.1,
+      "CenterY": 950.2,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rattlecage Soldier#1520_5",
+      "CenterX": 2524.1,
+      "CenterY": 936.6,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_0",
+      "CenterX": 2891.6,
+      "CenterY": 945.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_1",
+      "CenterX": 2680.7,
+      "CenterY": 882.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_2",
+      "CenterX": 2825.3,
+      "CenterY": 1099.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_3",
+      "CenterX": 2921.7,
+      "CenterY": 877.9,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_4",
+      "CenterX": 2572.2,
+      "CenterY": 873.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_5",
+      "CenterX": 2617.4,
+      "CenterY": 990.8,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_6",
+      "CenterX": 2795.2,
+      "CenterY": 896.0,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_7",
+      "CenterX": 2750.0,
+      "CenterY": 801.1,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_8",
+      "CenterX": 2774.1,
+      "CenterY": 1013.4,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_9",
+      "CenterX": 2698.8,
+      "CenterY": 1013.4,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_10",
+      "CenterX": 2819.3,
+      "CenterY": 814.6,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_11",
+      "CenterX": 2945.8,
+      "CenterY": 1058.6,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_12",
+      "CenterX": 2545.1,
+      "CenterY": 986.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_13",
+      "CenterX": 2997.0,
+      "CenterY": 810.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_14",
+      "CenterX": 2542.1,
+      "CenterY": 764.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_15",
+      "CenterX": 2888.6,
+      "CenterY": 751.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Darkeye Bonecaster#1522_16",
+      "CenterX": 2813.2,
+      "CenterY": 728.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cracked Skull Soldier#1523_0",
+      "CenterX": 2807.2,
+      "CenterY": 837.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cracked Skull Soldier#1523_1",
+      "CenterX": 2969.9,
+      "CenterY": 873.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cracked Skull Soldier#1523_2",
+      "CenterX": 2879.5,
+      "CenterY": 1045.1,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cracked Skull Soldier#1523_3",
+      "CenterX": 2795.2,
+      "CenterY": 1022.5,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cracked Skull Soldier#1523_4",
+      "CenterX": 2954.8,
+      "CenterY": 981.8,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cracked Skull Soldier#1523_5",
+      "CenterX": 2855.4,
+      "CenterY": 810.1,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cracked Skull Soldier#1523_6",
+      "CenterX": 2828.3,
+      "CenterY": 950.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cracked Skull Soldier#1523_7",
+      "CenterX": 2837.3,
+      "CenterY": 715.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_0",
+      "CenterX": 2111.3,
+      "CenterY": 638.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_1",
+      "CenterX": 2334.3,
+      "CenterY": 543.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_2",
+      "CenterX": 2210.8,
+      "CenterY": 620.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_3",
+      "CenterX": 2331.2,
+      "CenterY": 651.9,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_4",
+      "CenterX": 2129.4,
+      "CenterY": 570.6,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_5",
+      "CenterX": 2183.6,
+      "CenterY": 783.0,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_6",
+      "CenterX": 2249.9,
+      "CenterY": 715.2,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_7",
+      "CenterX": 2424.6,
+      "CenterY": 683.6,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_8",
+      "CenterX": 2427.7,
+      "CenterY": 611.3,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_9",
+      "CenterX": 2421.6,
+      "CenterY": 493.8,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Dead#1525_10",
+      "CenterX": 2039.0,
+      "CenterY": 575.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_0",
+      "CenterX": 2364.4,
+      "CenterY": 638.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_1",
+      "CenterX": 2234.8,
+      "CenterY": 706.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_2",
+      "CenterX": 2295.1,
+      "CenterY": 597.7,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_3",
+      "CenterX": 2093.3,
+      "CenterY": 688.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_4",
+      "CenterX": 2445.7,
+      "CenterY": 661.0,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_5",
+      "CenterX": 2168.6,
+      "CenterY": 805.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_6",
+      "CenterX": 2111.3,
+      "CenterY": 611.3,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_7",
+      "CenterX": 2207.7,
+      "CenterY": 593.2,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_8",
+      "CenterX": 2033.0,
+      "CenterY": 584.2,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_9",
+      "CenterX": 2481.9,
+      "CenterY": 597.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_10",
+      "CenterX": 2367.4,
+      "CenterY": 525.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravaged Corpse#1526_11",
+      "CenterX": 2117.4,
+      "CenterY": 511.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bleeding Horror#1529_0",
+      "CenterX": 2030.0,
+      "CenterY": -396.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bleeding Horror#1529_1",
+      "CenterX": 1963.7,
+      "CenterY": -432.5,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bleeding Horror#1529_2",
+      "CenterX": 1963.7,
+      "CenterY": -333.1,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bleeding Horror#1529_3",
+      "CenterX": 2033.0,
+      "CenterY": -500.3,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Ancestor#1530_0",
+      "CenterX": 3042.2,
+      "CenterY": 674.5,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Ancestor#1530_1",
+      "CenterX": 2963.9,
+      "CenterY": 760.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Ancestor#1530_2",
+      "CenterX": 2870.5,
+      "CenterY": 697.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Ancestor#1530_3",
+      "CenterX": 2918.7,
+      "CenterY": 597.7,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rotting Ancestor#1530_4",
+      "CenterX": 2873.5,
+      "CenterY": 837.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wandering Spirit#1532_0",
+      "CenterX": 2030.0,
+      "CenterY": -369.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wandering Spirit#1532_1",
+      "CenterX": 1993.9,
+      "CenterY": -450.6,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wandering Spirit#1532_2",
+      "CenterX": 2060.1,
+      "CenterY": -486.8,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Ancestor#1534_0",
+      "CenterX": 3042.2,
+      "CenterY": 670.0,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Ancestor#1534_1",
+      "CenterX": 2936.8,
+      "CenterY": 692.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Ancestor#1534_2",
+      "CenterX": 2954.8,
+      "CenterY": 579.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_0",
+      "CenterX": 2997.0,
+      "CenterY": 362.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_1",
+      "CenterX": 2988.0,
+      "CenterY": 222.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_2",
+      "CenterX": 2557.2,
+      "CenterY": 1460.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_3",
+      "CenterX": 2527.1,
+      "CenterY": 1637.0,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_4",
+      "CenterX": 2611.4,
+      "CenterY": 1384.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_5",
+      "CenterX": 2942.8,
+      "CenterY": 123.3,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_6",
+      "CenterX": 3081.4,
+      "CenterY": -16.8,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_7",
+      "CenterX": 2475.8,
+      "CenterY": 1682.2,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_8",
+      "CenterX": 2493.9,
+      "CenterY": 1393.0,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_9",
+      "CenterX": 2427.7,
+      "CenterY": 1849.4,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_10",
+      "CenterX": 3069.3,
+      "CenterY": -152.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_11",
+      "CenterX": 3033.2,
+      "CenterY": -360.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_12",
+      "CenterX": 2753.0,
+      "CenterY": 1384.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Minor Oracle#1544_13",
+      "CenterX": 2933.8,
+      "CenterY": 263.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_0",
+      "CenterX": 3030.2,
+      "CenterY": -355.7,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_1",
+      "CenterX": 3051.2,
+      "CenterY": -238.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_2",
+      "CenterX": 2942.8,
+      "CenterY": 91.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_3",
+      "CenterX": 3030.2,
+      "CenterY": -3.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_4",
+      "CenterX": 3060.3,
+      "CenterY": -116.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_5",
+      "CenterX": 2400.5,
+      "CenterY": 1863.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_6",
+      "CenterX": 2521.0,
+      "CenterY": 1469.8,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_7",
+      "CenterX": 2584.3,
+      "CenterY": 1397.5,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_8",
+      "CenterX": 2966.9,
+      "CenterY": -30.4,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_9",
+      "CenterX": 2569.2,
+      "CenterY": 1668.7,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_10",
+      "CenterX": 2933.8,
+      "CenterY": 1302.6,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_11",
+      "CenterX": 2786.1,
+      "CenterY": 1216.8,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_12",
+      "CenterX": 2680.7,
+      "CenterY": 1384.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Muckdweller#1545_13",
+      "CenterX": 2780.1,
+      "CenterY": 1316.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_0",
+      "CenterX": 2590.3,
+      "CenterY": 1284.6,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_1",
+      "CenterX": 2490.9,
+      "CenterY": 1298.1,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_2",
+      "CenterX": 2515.0,
+      "CenterY": 1203.2,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_3",
+      "CenterX": 2147.5,
+      "CenterY": 1180.6,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_4",
+      "CenterX": 2346.3,
+      "CenterY": 1144.5,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_5",
+      "CenterX": 2147.5,
+      "CenterY": 313.0,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_6",
+      "CenterX": 2493.9,
+      "CenterY": 258.8,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_7",
+      "CenterX": 2653.6,
+      "CenterY": 200.1,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_8",
+      "CenterX": 2418.6,
+      "CenterY": 191.0,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_9",
+      "CenterX": 2548.2,
+      "CenterY": 141.3,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_10",
+      "CenterX": 2126.4,
+      "CenterY": 37.4,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_11",
+      "CenterX": 2262.0,
+      "CenterY": 1225.8,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_12",
+      "CenterX": 2617.4,
+      "CenterY": 1207.7,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_13",
+      "CenterX": 2587.3,
+      "CenterY": 1126.4,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_14",
+      "CenterX": 2216.8,
+      "CenterY": 1013.4,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_15",
+      "CenterX": 2066.2,
+      "CenterY": 841.7,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_16",
+      "CenterX": 2210.8,
+      "CenterY": 819.1,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_17",
+      "CenterX": 2328.2,
+      "CenterY": 751.4,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_18",
+      "CenterX": 2225.8,
+      "CenterY": 507.3,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_19",
+      "CenterX": 2620.4,
+      "CenterY": 272.4,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_20",
+      "CenterX": 2195.7,
+      "CenterY": 195.6,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_21",
+      "CenterX": 2099.3,
+      "CenterY": 136.8,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_22",
+      "CenterX": 2370.4,
+      "CenterY": 105.2,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_23",
+      "CenterX": 2629.5,
+      "CenterY": 91.6,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_24",
+      "CenterX": 2189.7,
+      "CenterY": -39.4,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_25",
+      "CenterX": 1897.5,
+      "CenterY": -134.3,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_26",
+      "CenterX": 2412.6,
+      "CenterY": 1293.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_27",
+      "CenterX": 2442.7,
+      "CenterY": 1230.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_28",
+      "CenterX": 2120.4,
+      "CenterY": 1022.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_29",
+      "CenterX": 2108.3,
+      "CenterY": 950.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_30",
+      "CenterX": 2409.6,
+      "CenterY": 773.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_31",
+      "CenterX": 2249.9,
+      "CenterY": 421.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_32",
+      "CenterX": 2307.2,
+      "CenterY": 173.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_33",
+      "CenterX": 2225.8,
+      "CenterY": 118.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_34",
+      "CenterX": 1975.8,
+      "CenterY": 105.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_35",
+      "CenterX": 2710.8,
+      "CenterY": 91.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_36",
+      "CenterX": 2322.2,
+      "CenterY": 46.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_37",
+      "CenterX": 1924.6,
+      "CenterY": -3.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_38",
+      "CenterX": 2252.9,
+      "CenterY": -16.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Decrepit Darkhound#1547_39",
+      "CenterX": 2096.3,
+      "CenterY": -57.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_0",
+      "CenterX": 1984.8,
+      "CenterY": 1049.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_1",
+      "CenterX": 2042.1,
+      "CenterY": 417.0,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_2",
+      "CenterX": 2906.6,
+      "CenterY": -62.0,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_3",
+      "CenterX": 2403.6,
+      "CenterY": -238.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_4",
+      "CenterX": 2509.0,
+      "CenterY": 1144.5,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_5",
+      "CenterX": 2487.9,
+      "CenterY": 1031.5,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_6",
+      "CenterX": 1798.0,
+      "CenterY": 981.8,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_7",
+      "CenterX": 2421.6,
+      "CenterY": 963.7,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_8",
+      "CenterX": 2310.2,
+      "CenterY": 918.5,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_9",
+      "CenterX": 2355.3,
+      "CenterY": 868.8,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_10",
+      "CenterX": 1927.6,
+      "CenterY": 841.7,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_11",
+      "CenterX": 1963.7,
+      "CenterY": 751.4,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_12",
+      "CenterX": 1665.5,
+      "CenterY": 665.5,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_13",
+      "CenterX": 1909.5,
+      "CenterY": 611.3,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_14",
+      "CenterX": 1867.3,
+      "CenterY": 502.8,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_15",
+      "CenterX": 1948.7,
+      "CenterY": 426.0,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_16",
+      "CenterX": 2792.2,
+      "CenterY": -71.0,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_17",
+      "CenterX": 2731.9,
+      "CenterY": -184.0,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_18",
+      "CenterX": 2475.8,
+      "CenterY": -360.2,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_19",
+      "CenterX": 1761.9,
+      "CenterY": -446.1,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_20",
+      "CenterX": 1831.2,
+      "CenterY": -554.5,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_21",
+      "CenterX": 1993.9,
+      "CenterY": 1189.7,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_22",
+      "CenterX": 1879.4,
+      "CenterY": 1158.0,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_23",
+      "CenterX": 1795.0,
+      "CenterY": 1108.3,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_24",
+      "CenterX": 2084.2,
+      "CenterY": 1067.7,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_25",
+      "CenterX": 1840.2,
+      "CenterY": 593.2,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_26",
+      "CenterX": 1710.7,
+      "CenterY": 543.5,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_27",
+      "CenterX": 1984.8,
+      "CenterY": 331.1,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_28",
+      "CenterX": 2786.1,
+      "CenterY": 32.9,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_29",
+      "CenterX": 2734.9,
+      "CenterY": -43.9,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_30",
+      "CenterX": 2963.9,
+      "CenterY": -129.8,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_31",
+      "CenterX": 2870.5,
+      "CenterY": -165.9,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_32",
+      "CenterX": 2963.9,
+      "CenterY": -238.2,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_33",
+      "CenterX": 1978.8,
+      "CenterY": -238.2,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_34",
+      "CenterX": 2608.4,
+      "CenterY": -247.3,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_35",
+      "CenterX": 2870.5,
+      "CenterY": -260.8,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_36",
+      "CenterX": 2695.8,
+      "CenterY": -306.0,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_37",
+      "CenterX": 2765.1,
+      "CenterY": -324.1,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_38",
+      "CenterX": 1749.8,
+      "CenterY": -351.2,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_39",
+      "CenterX": 2201.7,
+      "CenterY": -364.8,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_40",
+      "CenterX": 1635.4,
+      "CenterY": -373.8,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_41",
+      "CenterX": 1888.4,
+      "CenterY": -409.9,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_42",
+      "CenterX": 2924.7,
+      "CenterY": -419.0,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_43",
+      "CenterX": 1632.3,
+      "CenterY": -468.7,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_44",
+      "CenterX": 1918.5,
+      "CenterY": -509.4,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_45",
+      "CenterX": 2063.1,
+      "CenterY": -563.6,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_46",
+      "CenterX": 1996.9,
+      "CenterY": -577.1,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_47",
+      "CenterX": 1659.5,
+      "CenterY": -622.3,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_48",
+      "CenterX": 1900.5,
+      "CenterY": -631.4,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_49",
+      "CenterX": 2557.2,
+      "CenterY": 1212.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_50",
+      "CenterX": 2078.2,
+      "CenterY": 1198.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_51",
+      "CenterX": 2421.6,
+      "CenterY": 1121.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_52",
+      "CenterX": 2545.1,
+      "CenterY": 1058.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_53",
+      "CenterX": 2620.4,
+      "CenterY": 1018.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_54",
+      "CenterX": 2198.7,
+      "CenterY": 1008.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_55",
+      "CenterX": 1903.5,
+      "CenterY": 963.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_56",
+      "CenterX": 2011.9,
+      "CenterY": 923.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_57",
+      "CenterX": 2469.8,
+      "CenterY": 909.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_58",
+      "CenterX": 2060.1,
+      "CenterY": 850.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_59",
+      "CenterX": 2129.4,
+      "CenterY": 837.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_60",
+      "CenterX": 1855.3,
+      "CenterY": 787.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_61",
+      "CenterX": 2334.3,
+      "CenterY": 773.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_62",
+      "CenterX": 1722.7,
+      "CenterY": 719.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_63",
+      "CenterX": 2030.0,
+      "CenterY": 706.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_64",
+      "CenterX": 1590.2,
+      "CenterY": 661.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_65",
+      "CenterX": 1620.3,
+      "CenterY": 516.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_66",
+      "CenterX": 2822.3,
+      "CenterY": 168.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_67",
+      "CenterX": 2849.4,
+      "CenterY": 96.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_68",
+      "CenterX": 2033.0,
+      "CenterY": -84.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_69",
+      "CenterX": 2045.1,
+      "CenterY": -179.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_70",
+      "CenterX": 2268.0,
+      "CenterY": -220.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_71",
+      "CenterX": 2521.0,
+      "CenterY": -247.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_72",
+      "CenterX": 2123.4,
+      "CenterY": -260.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_73",
+      "CenterX": 2972.9,
+      "CenterY": -310.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_74",
+      "CenterX": 2843.4,
+      "CenterY": -382.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_75",
+      "CenterX": 2258.9,
+      "CenterY": -409.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_76",
+      "CenterX": 2789.2,
+      "CenterY": -432.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_77",
+      "CenterX": 1686.6,
+      "CenterY": -468.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_78",
+      "CenterX": 2852.4,
+      "CenterY": -491.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Darkhound#1548_79",
+      "CenterX": 1749.8,
+      "CenterY": -577.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_0",
+      "CenterX": 2478.9,
+      "CenterY": -794.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_1",
+      "CenterX": 2370.4,
+      "CenterY": -712.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_2",
+      "CenterX": 2460.8,
+      "CenterY": -938.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_3",
+      "CenterX": 2584.3,
+      "CenterY": -757.9,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_4",
+      "CenterX": 2668.7,
+      "CenterY": -861.8,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_5",
+      "CenterX": 2539.1,
+      "CenterY": -974.8,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_6",
+      "CenterX": 2400.5,
+      "CenterY": -979.3,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_7",
+      "CenterX": 2448.7,
+      "CenterY": -658.5,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_8",
+      "CenterX": 2596.3,
+      "CenterY": -1038.0,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_9",
+      "CenterX": 2346.3,
+      "CenterY": -563.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_10",
+      "CenterX": 2560.2,
+      "CenterY": -590.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_11",
+      "CenterX": 2524.1,
+      "CenterY": -676.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ravenous Darkhound#1549_12",
+      "CenterX": 2418.6,
+      "CenterY": -1047.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_0",
+      "CenterX": 1719.7,
+      "CenterY": -532.0,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_1",
+      "CenterX": 2039.0,
+      "CenterY": 1153.5,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_2",
+      "CenterX": 1942.6,
+      "CenterY": 1022.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_3",
+      "CenterX": 2813.2,
+      "CenterY": -138.8,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_4",
+      "CenterX": 2060.1,
+      "CenterY": -233.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_5",
+      "CenterX": 2418.6,
+      "CenterY": -369.3,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_6",
+      "CenterX": 1927.6,
+      "CenterY": -559.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_7",
+      "CenterX": 2536.1,
+      "CenterY": -726.3,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_8",
+      "CenterX": 1831.2,
+      "CenterY": 954.7,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_9",
+      "CenterX": 1942.6,
+      "CenterY": 837.2,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_10",
+      "CenterX": 1960.7,
+      "CenterY": 715.2,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_11",
+      "CenterX": 2909.7,
+      "CenterY": -170.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_12",
+      "CenterX": 2409.6,
+      "CenterY": -206.6,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_13",
+      "CenterX": 2819.3,
+      "CenterY": -346.7,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_14",
+      "CenterX": 2460.8,
+      "CenterY": -509.4,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_15",
+      "CenterX": 1822.1,
+      "CenterY": -617.8,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_16",
+      "CenterX": 1801.1,
+      "CenterY": 1067.7,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_17",
+      "CenterX": 1972.8,
+      "CenterY": 914.0,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_18",
+      "CenterX": 2801.2,
+      "CenterY": 69.0,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_19",
+      "CenterX": 2831.3,
+      "CenterY": -30.4,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_20",
+      "CenterX": 2002.9,
+      "CenterY": -138.8,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_21",
+      "CenterX": 2343.3,
+      "CenterY": -197.6,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_22",
+      "CenterX": 2719.9,
+      "CenterY": -215.6,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_23",
+      "CenterX": 2936.8,
+      "CenterY": -265.4,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_24",
+      "CenterX": 2527.1,
+      "CenterY": -265.4,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_25",
+      "CenterX": 2635.5,
+      "CenterY": -274.4,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_26",
+      "CenterX": 2783.1,
+      "CenterY": -292.5,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_27",
+      "CenterX": 2093.3,
+      "CenterY": -315.1,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_28",
+      "CenterX": 1668.5,
+      "CenterY": -346.7,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_29",
+      "CenterX": 2268.0,
+      "CenterY": -373.8,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_30",
+      "CenterX": 1912.5,
+      "CenterY": -378.3,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_31",
+      "CenterX": 2903.6,
+      "CenterY": -428.0,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_32",
+      "CenterX": 1674.5,
+      "CenterY": -437.1,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_33",
+      "CenterX": 2057.1,
+      "CenterY": -577.1,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_34",
+      "CenterX": 2469.8,
+      "CenterY": -599.7,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_35",
+      "CenterX": 1870.3,
+      "CenterY": -676.6,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_36",
+      "CenterX": 2635.5,
+      "CenterY": -794.0,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_37",
+      "CenterX": 2647.6,
+      "CenterY": -911.5,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_38",
+      "CenterX": 2518.0,
+      "CenterY": -1051.6,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_39",
+      "CenterX": 1927.6,
+      "CenterY": 1153.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_40",
+      "CenterX": 2021.0,
+      "CenterY": 1013.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_41",
+      "CenterX": 1755.9,
+      "CenterY": 1004.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_42",
+      "CenterX": 1795.0,
+      "CenterY": 864.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_43",
+      "CenterX": 2036.0,
+      "CenterY": 814.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_44",
+      "CenterX": 1918.5,
+      "CenterY": 642.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_45",
+      "CenterX": 2734.9,
+      "CenterY": 118.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_46",
+      "CenterX": 2882.5,
+      "CenterY": 41.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_47",
+      "CenterX": 2985.0,
+      "CenterY": -66.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_48",
+      "CenterX": 2219.8,
+      "CenterY": -138.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_49",
+      "CenterX": 2822.3,
+      "CenterY": -215.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_50",
+      "CenterX": 1870.3,
+      "CenterY": -251.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_51",
+      "CenterX": 1951.7,
+      "CenterY": -256.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_52",
+      "CenterX": 1810.1,
+      "CenterY": -310.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_53",
+      "CenterX": 2506.0,
+      "CenterY": -346.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_54",
+      "CenterX": 2156.5,
+      "CenterY": -387.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_55",
+      "CenterX": 1843.2,
+      "CenterY": -419.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_56",
+      "CenterX": 2382.5,
+      "CenterY": -437.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_57",
+      "CenterX": 1626.3,
+      "CenterY": -518.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_58",
+      "CenterX": 2370.4,
+      "CenterY": -550.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_59",
+      "CenterX": 1644.4,
+      "CenterY": -586.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_60",
+      "CenterX": 1713.7,
+      "CenterY": -613.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_61",
+      "CenterX": 2385.5,
+      "CenterY": -631.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_62",
+      "CenterX": 1599.2,
+      "CenterY": -667.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_63",
+      "CenterX": 2246.9,
+      "CenterY": -681.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_64",
+      "CenterX": 2442.7,
+      "CenterY": -708.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_65",
+      "CenterX": 2379.4,
+      "CenterY": -744.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_66",
+      "CenterX": 2283.1,
+      "CenterY": -748.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_67",
+      "CenterX": 1840.2,
+      "CenterY": -748.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_68",
+      "CenterX": 2484.9,
+      "CenterY": -780.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vampiric Duskbat#1554_69",
+      "CenterX": 2548.2,
+      "CenterY": -974.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_0",
+      "CenterX": 2277.0,
+      "CenterY": -803.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_1",
+      "CenterX": 2213.8,
+      "CenterY": -907.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_2",
+      "CenterX": 2382.5,
+      "CenterY": -834.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_3",
+      "CenterX": 2138.5,
+      "CenterY": -870.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_4",
+      "CenterX": 2319.2,
+      "CenterY": -916.0,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_5",
+      "CenterX": 2174.6,
+      "CenterY": -726.3,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_6",
+      "CenterX": 2249.9,
+      "CenterY": -1006.4,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_7",
+      "CenterX": 2337.3,
+      "CenterY": -1020.0,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vicious Night Web Spider#1555_8",
+      "CenterX": 2331.2,
+      "CenterY": -1096.8,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gregor Agamand#1654_0",
+      "CenterX": 2951.8,
+      "CenterY": 963.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Nissa Agamand#1655_0",
+      "CenterX": 2744.0,
+      "CenterY": 787.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Thurman Agamand#1656_0",
+      "CenterX": 2858.4,
+      "CenterY": 1099.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Devlin Agamand#1657_0",
+      "CenterX": 2632.5,
+      "CenterY": 900.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Captain Dargol#1658_0",
+      "CenterX": 3042.2,
+      "CenterY": 647.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Worg#1765_0",
+      "CenterX": 1542.0,
+      "CenterY": 511.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Worg#1765_1",
+      "CenterX": 1587.2,
+      "CenterY": 629.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diseased Wolf#1817_0",
+      "CenterX": 1978.8,
+      "CenterY": -1286.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Carrion Lurker#1821_0",
+      "CenterX": 1978.8,
+      "CenterY": -1349.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Venom Mist Lurker#1822_0",
+      "CenterX": 1749.8,
+      "CenterY": -843.7,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Venom Mist Lurker#1822_1",
+      "CenterX": 1644.4,
+      "CenterY": -852.8,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Venom Mist Lurker#1822_2",
+      "CenterX": 1798.0,
+      "CenterY": -1029.0,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Venom Mist Lurker#1822_3",
+      "CenterX": 1584.2,
+      "CenterY": -916.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lillith Nefara#1946_0",
+      "CenterX": 2481.9,
+      "CenterY": 19.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ulag the Cleaver#6390_0",
+      "CenterX": 2382.5,
+      "CenterY": 344.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

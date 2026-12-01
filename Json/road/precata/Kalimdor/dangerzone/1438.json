@@ -1,0 +1,741 @@
+{
+  "Circles": [
+    {
+      "Name": "Webwood Spider#1986_0",
+      "CenterX": 10711.3,
+      "CenterY": 907.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Spider#1986_1",
+      "CenterX": 10904.7,
+      "CenterY": 953.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Spider#1986_2",
+      "CenterX": 10911.5,
+      "CenterY": 876.7,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Spider#1986_3",
+      "CenterX": 10969.2,
+      "CenterY": 942.9,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Spider#1986_4",
+      "CenterX": 10816.5,
+      "CenterY": 927.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Spider#1986_5",
+      "CenterX": 10697.7,
+      "CenterY": 820.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Githyiss the Vile#1994_0",
+      "CenterX": 10938.7,
+      "CenterY": 927.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_0",
+      "CenterX": 9815.3,
+      "CenterY": 759.6,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_1",
+      "CenterX": 9730.5,
+      "CenterY": 1075.3,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_2",
+      "CenterX": 9971.5,
+      "CenterY": 708.7,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_3",
+      "CenterX": 10242.9,
+      "CenterY": 1447.0,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_4",
+      "CenterX": 9598.1,
+      "CenterY": 1202.6,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_5",
+      "CenterX": 9832.3,
+      "CenterY": 1182.2,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_6",
+      "CenterX": 9554.0,
+      "CenterY": 1116.0,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_7",
+      "CenterX": 9649.1,
+      "CenterY": 1085.4,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_8",
+      "CenterX": 9710.1,
+      "CenterY": 571.2,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_9",
+      "CenterX": 9666.0,
+      "CenterY": 337.0,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_10",
+      "CenterX": 9784.8,
+      "CenterY": 260.6,
+      "Radius": 23.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_11",
+      "CenterX": 10002.0,
+      "CenterY": 1217.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_12",
+      "CenterX": 9940.9,
+      "CenterY": 1156.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_13",
+      "CenterX": 9937.5,
+      "CenterY": 851.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_14",
+      "CenterX": 9893.4,
+      "CenterY": 718.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_15",
+      "CenterX": 9750.9,
+      "CenterY": 703.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_16",
+      "CenterX": 9767.8,
+      "CenterY": 561.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_17",
+      "CenterX": 9581.2,
+      "CenterY": 398.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_18",
+      "CenterX": 9727.1,
+      "CenterY": 393.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Lurker#1998_19",
+      "CenterX": 9890.0,
+      "CenterY": 275.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_0",
+      "CenterX": 9180.7,
+      "CenterY": 1513.2,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_1",
+      "CenterX": 9801.8,
+      "CenterY": 1813.6,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_2",
+      "CenterX": 10178.5,
+      "CenterY": 1747.4,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_3",
+      "CenterX": 9269.0,
+      "CenterY": 1701.5,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_4",
+      "CenterX": 9326.6,
+      "CenterY": 1523.3,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_5",
+      "CenterX": 9265.6,
+      "CenterY": 1329.9,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_6",
+      "CenterX": 9279.1,
+      "CenterY": 1049.8,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_7",
+      "CenterX": 9265.6,
+      "CenterY": 764.7,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_8",
+      "CenterX": 9313.1,
+      "CenterY": 693.4,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_9",
+      "CenterX": 10222.6,
+      "CenterY": 1920.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_10",
+      "CenterX": 10205.6,
+      "CenterY": 1844.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_11",
+      "CenterX": 9737.3,
+      "CenterY": 1833.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_12",
+      "CenterX": 10046.1,
+      "CenterY": 1635.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_13",
+      "CenterX": 9296.1,
+      "CenterY": 1630.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_14",
+      "CenterX": 9988.4,
+      "CenterY": 1584.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_15",
+      "CenterX": 9448.8,
+      "CenterY": 1503.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_16",
+      "CenterX": 9401.3,
+      "CenterY": 1447.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_17",
+      "CenterX": 9204.5,
+      "CenterY": 1039.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_18",
+      "CenterX": 9347.0,
+      "CenterY": 1014.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Venomfang#1999_19",
+      "CenterX": 9486.2,
+      "CenterY": 494.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_0",
+      "CenterX": 10745.2,
+      "CenterY": 2093.6,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_1",
+      "CenterX": 10256.5,
+      "CenterY": 1620.1,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_2",
+      "CenterX": 10338.0,
+      "CenterY": 1599.7,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_3",
+      "CenterX": 10314.2,
+      "CenterY": 1360.4,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_4",
+      "CenterX": 10735.0,
+      "CenterY": 1966.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_5",
+      "CenterX": 10765.6,
+      "CenterY": 1783.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_6",
+      "CenterX": 10640.0,
+      "CenterY": 1518.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_7",
+      "CenterX": 10358.3,
+      "CenterY": 1482.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_8",
+      "CenterX": 10673.9,
+      "CenterY": 1401.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Webwood Silkspinner#2000_9",
+      "CenterX": 10741.8,
+      "CenterY": 1370.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Webwood Spider#2001_0",
+      "CenterX": 10884.4,
+      "CenterY": 1879.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Webwood Spider#2001_1",
+      "CenterX": 10969.2,
+      "CenterY": 1767.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Webwood Spider#2001_2",
+      "CenterX": 10850.4,
+      "CenterY": 1716.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Webwood Spider#2001_3",
+      "CenterX": 10897.9,
+      "CenterY": 1487.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling#2022_0",
+      "CenterX": 9625.3,
+      "CenterY": 892.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling#2022_1",
+      "CenterX": 9615.1,
+      "CenterY": 744.3,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling#2022_2",
+      "CenterX": 9557.4,
+      "CenterY": 1004.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling#2022_3",
+      "CenterX": 9380.9,
+      "CenterY": 785.0,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling#2022_4",
+      "CenterX": 9438.6,
+      "CenterY": 729.0,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling#2022_5",
+      "CenterX": 9571.0,
+      "CenterY": 678.1,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling#2022_6",
+      "CenterX": 9489.5,
+      "CenterY": 662.8,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Bark Ripper#2025_0",
+      "CenterX": 9340.2,
+      "CenterY": 1156.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Bark Ripper#2025_1",
+      "CenterX": 9482.8,
+      "CenterY": 1146.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Bark Ripper#2025_2",
+      "CenterX": 9367.4,
+      "CenterY": 1360.4,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Bark Ripper#2025_3",
+      "CenterX": 9445.4,
+      "CenterY": 1065.1,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Bark Ripper#2025_4",
+      "CenterX": 9384.3,
+      "CenterY": 1263.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Trampler#2027_0",
+      "CenterX": 9296.1,
+      "CenterY": 1105.8,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Trampler#2027_1",
+      "CenterX": 10416.0,
+      "CenterY": 1660.8,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Trampler#2027_2",
+      "CenterX": 10531.4,
+      "CenterY": 1671.0,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Trampler#2027_3",
+      "CenterX": 10473.7,
+      "CenterY": 1584.4,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Trampler#2027_4",
+      "CenterX": 10382.1,
+      "CenterY": 1579.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Mire Beast#2029_0",
+      "CenterX": 10684.1,
+      "CenterY": 1650.6,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Mire Beast#2029_1",
+      "CenterX": 10616.3,
+      "CenterY": 1615.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Timberling Mire Beast#2029_2",
+      "CenterX": 10779.2,
+      "CenterY": 1615.0,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Timberling#2030_0",
+      "CenterX": 10938.7,
+      "CenterY": 1569.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Timberling#2030_1",
+      "CenterX": 10867.4,
+      "CenterY": 1599.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Melenas#2038_0",
+      "CenterX": 10117.4,
+      "CenterY": 1202.6,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Melenas#2038_1",
+      "CenterX": 10127.6,
+      "CenterY": 1126.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Oakenscowl#2166_0",
+      "CenterX": 9282.5,
+      "CenterY": 1075.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackmoss the Fetid#3535_0",
+      "CenterX": 10891.1,
+      "CenterY": 1625.2,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackmoss the Fetid#3535_1",
+      "CenterX": 10548.4,
+      "CenterY": 1655.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackmoss the Fetid#3535_2",
+      "CenterX": 10826.7,
+      "CenterY": 1574.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vorlus Vilehoof#6128_0",
+      "CenterX": 9672.8,
+      "CenterY": 1406.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sethir the Ancient#6909_0",
+      "CenterX": 11057.4,
+      "CenterY": 1925.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rageclaw#7318_0",
+      "CenterX": 9842.5,
+      "CenterY": 1497.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

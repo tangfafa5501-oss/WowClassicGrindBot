@@ -1,0 +1,2581 @@
+{
+  "Circles": [
+    {
+      "Name": "Rabid Blisterpaw#5427_0",
+      "CenterX": -8122.5,
+      "CenterY": -2252.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Devilsaur#6498_0",
+      "CenterX": -6864.5,
+      "CenterY": -621.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Devilsaur#6498_1",
+      "CenterX": -6519.2,
+      "CenterY": -746.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Devilsaur#6498_2",
+      "CenterX": -6551.3,
+      "CenterY": -1586.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_0",
+      "CenterX": -7621.8,
+      "CenterY": -447.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_1",
+      "CenterX": -7557.7,
+      "CenterY": -513.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_2",
+      "CenterX": -7486.1,
+      "CenterY": -576.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_3",
+      "CenterX": -7624.3,
+      "CenterY": -576.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_4",
+      "CenterX": -7878.3,
+      "CenterY": -587.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_5",
+      "CenterX": -7752.5,
+      "CenterY": -591.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_6",
+      "CenterX": -7811.7,
+      "CenterY": -780.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_7",
+      "CenterX": -7750.1,
+      "CenterY": -817.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_8",
+      "CenterX": -7883.2,
+      "CenterY": -843.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_9",
+      "CenterX": -7545.3,
+      "CenterY": -909.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_10",
+      "CenterX": -7685.9,
+      "CenterY": -909.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_11",
+      "CenterX": -7755.0,
+      "CenterY": -980.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stegodon#6501_12",
+      "CenterX": -7883.2,
+      "CenterY": -987.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Plated Stegodon#6502_0",
+      "CenterX": -7404.7,
+      "CenterY": -517.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Plated Stegodon#6502_1",
+      "CenterX": -7870.9,
+      "CenterY": -713.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Plated Stegodon#6502_2",
+      "CenterX": -7491.1,
+      "CenterY": -724.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Plated Stegodon#6502_3",
+      "CenterX": -7624.3,
+      "CenterY": -732.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Plated Stegodon#6502_4",
+      "CenterX": -7624.3,
+      "CenterY": -854.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Plated Stegodon#6502_5",
+      "CenterX": -7476.3,
+      "CenterY": -861.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Plated Stegodon#6502_6",
+      "CenterX": -7419.5,
+      "CenterY": -917.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Spiked Stegodon#6503_0",
+      "CenterX": -7809.3,
+      "CenterY": -661.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Spiked Stegodon#6503_1",
+      "CenterX": -7676.1,
+      "CenterY": -783.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Spiked Stegodon#6503_2",
+      "CenterX": -7957.2,
+      "CenterY": -906.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Thunderstomp Stegodon#6504_0",
+      "CenterX": -7668.7,
+      "CenterY": -532.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Thunderstomp Stegodon#6504_1",
+      "CenterX": -7750.1,
+      "CenterY": -735.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Beast#6517_0",
+      "CenterX": -6820.1,
+      "CenterY": -1194.6,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Beast#6517_1",
+      "CenterX": -6553.8,
+      "CenterY": -1697.8,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Beast#6517_2",
+      "CenterX": -6728.9,
+      "CenterY": -1261.2,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Beast#6517_3",
+      "CenterX": -6723.9,
+      "CenterY": -1634.9,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Beast#6517_4",
+      "CenterX": -6768.3,
+      "CenterY": -1738.5,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Beast#6517_5",
+      "CenterX": -6561.2,
+      "CenterY": -1864.3,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_0",
+      "CenterX": -6479.8,
+      "CenterY": -1061.4,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_1",
+      "CenterX": -6435.4,
+      "CenterY": -1146.5,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_2",
+      "CenterX": -6556.2,
+      "CenterY": -1353.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_3",
+      "CenterX": -6391.0,
+      "CenterY": -1072.5,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_4",
+      "CenterX": -6492.1,
+      "CenterY": -1220.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_5",
+      "CenterX": -6418.1,
+      "CenterY": -1290.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_6",
+      "CenterX": -6617.9,
+      "CenterY": -1416.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_7",
+      "CenterX": -6457.6,
+      "CenterY": -1453.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lurker#6518_8",
+      "CenterX": -6551.3,
+      "CenterY": -1486.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lord#6519_0",
+      "CenterX": -6627.7,
+      "CenterY": -1342.6,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lord#6519_1",
+      "CenterX": -6373.7,
+      "CenterY": -1150.2,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lord#6519_2",
+      "CenterX": -6514.3,
+      "CenterY": -1272.3,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lord#6519_3",
+      "CenterX": -6432.9,
+      "CenterY": -1235.3,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lord#6519_4",
+      "CenterX": -6603.1,
+      "CenterY": -1457.3,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lord#6519_5",
+      "CenterX": -6487.2,
+      "CenterY": -1009.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Lord#6519_6",
+      "CenterX": -6341.6,
+      "CenterY": -1224.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_0",
+      "CenterX": -7271.5,
+      "CenterY": -1190.9,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_1",
+      "CenterX": -7079.1,
+      "CenterY": -1435.1,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_2",
+      "CenterX": -7086.5,
+      "CenterY": -1198.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_3",
+      "CenterX": -7054.5,
+      "CenterY": -1305.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_4",
+      "CenterX": -7281.4,
+      "CenterY": -1313.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_5",
+      "CenterX": -7022.4,
+      "CenterY": -1420.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_6",
+      "CenterX": -7318.4,
+      "CenterY": -1464.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_7",
+      "CenterX": -7069.3,
+      "CenterY": -1505.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Scorching Elemental#6520_8",
+      "CenterX": -7170.4,
+      "CenterY": -1505.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_0",
+      "CenterX": -7160.5,
+      "CenterY": -1342.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_1",
+      "CenterX": -7103.8,
+      "CenterY": -1272.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_2",
+      "CenterX": -7140.8,
+      "CenterY": -1150.2,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_3",
+      "CenterX": -7227.1,
+      "CenterY": -1242.7,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_4",
+      "CenterX": -7348.0,
+      "CenterY": -1150.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_5",
+      "CenterX": -7343.1,
+      "CenterY": -1276.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_6",
+      "CenterX": -7076.7,
+      "CenterY": -1357.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_7",
+      "CenterX": -7244.4,
+      "CenterY": -1375.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_8",
+      "CenterX": -7318.4,
+      "CenterY": -1383.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_9",
+      "CenterX": -7017.5,
+      "CenterY": -1420.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_10",
+      "CenterX": -7232.1,
+      "CenterY": -1446.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_11",
+      "CenterX": -7128.5,
+      "CenterY": -1472.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Living Blaze#6521_12",
+      "CenterX": -7394.9,
+      "CenterY": -1523.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Creeper#6527_0",
+      "CenterX": -6780.7,
+      "CenterY": -1253.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Creeper#6527_1",
+      "CenterX": -6701.7,
+      "CenterY": -1664.5,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Creeper#6527_2",
+      "CenterX": -6531.6,
+      "CenterY": -1831.0,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Creeper#6527_3",
+      "CenterX": -6857.1,
+      "CenterY": -1227.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Creeper#6527_4",
+      "CenterX": -6689.4,
+      "CenterY": -1283.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Creeper#6527_5",
+      "CenterX": -6556.2,
+      "CenterY": -1660.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Creeper#6527_6",
+      "CenterX": -6778.2,
+      "CenterY": -1686.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tar Creeper#6527_7",
+      "CenterX": -6723.9,
+      "CenterY": -1745.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_0",
+      "CenterX": -6913.9,
+      "CenterY": -1583.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_1",
+      "CenterX": -6894.1,
+      "CenterY": -1720.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_2",
+      "CenterX": -6593.2,
+      "CenterY": -1753.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_3",
+      "CenterX": -6879.3,
+      "CenterY": -1834.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_4",
+      "CenterX": -6546.4,
+      "CenterY": -1930.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_5",
+      "CenterX": -6864.5,
+      "CenterY": -1979.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_6",
+      "CenterX": -6746.1,
+      "CenterY": -2045.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_7",
+      "CenterX": -6598.1,
+      "CenterY": -2086.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_8",
+      "CenterX": -6941.0,
+      "CenterY": -2152.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_9",
+      "CenterX": -7646.5,
+      "CenterY": -2152.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_10",
+      "CenterX": -6842.3,
+      "CenterY": -2215.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muculent Ooze#6556_11",
+      "CenterX": -7318.4,
+      "CenterY": -2215.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_0",
+      "CenterX": -7592.2,
+      "CenterY": -1094.7,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_1",
+      "CenterX": -7597.1,
+      "CenterY": -1375.9,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_2",
+      "CenterX": -7614.4,
+      "CenterY": -1564.6,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_3",
+      "CenterX": -6393.4,
+      "CenterY": -891.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_4",
+      "CenterX": -7648.9,
+      "CenterY": -1102.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_5",
+      "CenterX": -7491.1,
+      "CenterY": -1142.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_6",
+      "CenterX": -7708.1,
+      "CenterY": -1172.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_7",
+      "CenterX": -6556.2,
+      "CenterY": -1176.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_8",
+      "CenterX": -6610.5,
+      "CenterY": -1220.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_9",
+      "CenterX": -7710.6,
+      "CenterY": -1253.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_10",
+      "CenterX": -7530.5,
+      "CenterY": -1279.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_11",
+      "CenterX": -6721.5,
+      "CenterY": -1361.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_12",
+      "CenterX": -6802.9,
+      "CenterY": -1361.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_13",
+      "CenterX": -6408.2,
+      "CenterY": -1383.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_14",
+      "CenterX": -7518.2,
+      "CenterY": -1475.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_15",
+      "CenterX": -7784.6,
+      "CenterY": -1520.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_16",
+      "CenterX": -7229.6,
+      "CenterY": -1586.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_17",
+      "CenterX": -8014.0,
+      "CenterY": -1594.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_18",
+      "CenterX": -7545.3,
+      "CenterY": -1612.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_19",
+      "CenterX": -7681.0,
+      "CenterY": -1616.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_20",
+      "CenterX": -7089.0,
+      "CenterY": -1620.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_21",
+      "CenterX": -7352.9,
+      "CenterY": -1683.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_22",
+      "CenterX": -7140.8,
+      "CenterY": -1723.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Primal Ooze#6557_23",
+      "CenterX": -7459.0,
+      "CenterY": -1742.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_0",
+      "CenterX": -7582.3,
+      "CenterY": -802.4,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_1",
+      "CenterX": -7069.3,
+      "CenterY": -399.1,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_2",
+      "CenterX": -7616.9,
+      "CenterY": -539.7,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_3",
+      "CenterX": -6982.9,
+      "CenterY": -639.6,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_4",
+      "CenterX": -6847.3,
+      "CenterY": -721.0,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_5",
+      "CenterX": -7769.8,
+      "CenterY": -795.0,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_6",
+      "CenterX": -7944.9,
+      "CenterY": -865.3,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_7",
+      "CenterX": -6768.3,
+      "CenterY": -883.8,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_8",
+      "CenterX": -6936.1,
+      "CenterY": -931.9,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_9",
+      "CenterX": -7118.6,
+      "CenterY": -957.8,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_10",
+      "CenterX": -7523.1,
+      "CenterY": -976.3,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_11",
+      "CenterX": -6852.2,
+      "CenterY": -510.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_12",
+      "CenterX": -7463.9,
+      "CenterY": -521.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_13",
+      "CenterX": -7801.9,
+      "CenterY": -606.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_14",
+      "CenterX": -7449.1,
+      "CenterY": -617.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_15",
+      "CenterX": -7925.2,
+      "CenterY": -617.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_16",
+      "CenterX": -6775.7,
+      "CenterY": -635.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_17",
+      "CenterX": -7108.7,
+      "CenterY": -676.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_18",
+      "CenterX": -7500.9,
+      "CenterY": -695.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_19",
+      "CenterX": -7836.4,
+      "CenterY": -728.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_20",
+      "CenterX": -6667.2,
+      "CenterY": -732.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_21",
+      "CenterX": -6965.7,
+      "CenterY": -824.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_22",
+      "CenterX": -7192.6,
+      "CenterY": -843.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_23",
+      "CenterX": -6844.8,
+      "CenterY": -854.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_24",
+      "CenterX": -7355.4,
+      "CenterY": -872.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_25",
+      "CenterX": -7444.2,
+      "CenterY": -880.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_26",
+      "CenterX": -7012.5,
+      "CenterY": -891.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_27",
+      "CenterX": -6489.6,
+      "CenterY": -894.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_28",
+      "CenterX": -7779.7,
+      "CenterY": -894.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_29",
+      "CenterX": -7212.3,
+      "CenterY": -1024.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glutinous Ooze#6559_30",
+      "CenterX": -7315.9,
+      "CenterY": -1054.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gruff#6583_0",
+      "CenterX": -7917.8,
+      "CenterY": -735.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gruff#6583_1",
+      "CenterX": -7829.0,
+      "CenterY": -876.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gruff#6583_2",
+      "CenterX": -7903.0,
+      "CenterY": -939.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gruff#6583_3",
+      "CenterX": -7789.5,
+      "CenterY": -950.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_0",
+      "CenterX": -7089.0,
+      "CenterY": -491.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_1",
+      "CenterX": -7192.6,
+      "CenterY": -539.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_2",
+      "CenterX": -6926.2,
+      "CenterY": -550.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_3",
+      "CenterX": -6864.5,
+      "CenterY": -654.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_4",
+      "CenterX": -6689.4,
+      "CenterY": -658.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_5",
+      "CenterX": -6756.0,
+      "CenterY": -695.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_6",
+      "CenterX": -7153.1,
+      "CenterY": -721.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_7",
+      "CenterX": -6696.8,
+      "CenterY": -758.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_8",
+      "CenterX": -6854.7,
+      "CenterY": -772.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "King Mosh#6584_9",
+      "CenterX": -6627.7,
+      "CenterY": -854.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Diemetradon#9162_0",
+      "CenterX": -6839.9,
+      "CenterY": -1875.4,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Diemetradon#9162_1",
+      "CenterX": -6637.6,
+      "CenterY": -2041.9,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Diemetradon#9162_2",
+      "CenterX": -6802.9,
+      "CenterY": -1616.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Diemetradon#9162_3",
+      "CenterX": -6926.2,
+      "CenterY": -1712.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Diemetradon#9162_4",
+      "CenterX": -6852.2,
+      "CenterY": -1786.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Diemetradon#9162_5",
+      "CenterX": -6716.5,
+      "CenterY": -1912.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Diemetradon#9162_6",
+      "CenterX": -6474.8,
+      "CenterY": -2075.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Diemetradon#9162_7",
+      "CenterX": -6746.1,
+      "CenterY": -2149.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_0",
+      "CenterX": -7688.4,
+      "CenterY": -1150.2,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_1",
+      "CenterX": -7513.3,
+      "CenterY": -1198.3,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_2",
+      "CenterX": -7515.7,
+      "CenterY": -1453.6,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_3",
+      "CenterX": -7740.2,
+      "CenterY": -1583.1,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_4",
+      "CenterX": -7597.1,
+      "CenterY": -1202.0,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_5",
+      "CenterX": -7592.2,
+      "CenterY": -1287.1,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_6",
+      "CenterX": -7454.1,
+      "CenterY": -1294.5,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_7",
+      "CenterX": -7673.6,
+      "CenterY": -1335.2,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_8",
+      "CenterX": -7520.7,
+      "CenterY": -1361.1,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_9",
+      "CenterX": -7436.8,
+      "CenterY": -1383.3,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_10",
+      "CenterX": -7592.2,
+      "CenterY": -1405.5,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_11",
+      "CenterX": -7545.3,
+      "CenterY": -1553.5,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_12",
+      "CenterX": -7126.0,
+      "CenterY": -1601.6,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_13",
+      "CenterX": -7204.9,
+      "CenterY": -1686.7,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_14",
+      "CenterX": -7486.1,
+      "CenterY": -1716.3,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_15",
+      "CenterX": -7574.9,
+      "CenterY": -1057.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_16",
+      "CenterX": -7483.7,
+      "CenterY": -1065.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_17",
+      "CenterX": -7759.9,
+      "CenterY": -1094.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_18",
+      "CenterX": -6576.0,
+      "CenterY": -1176.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_19",
+      "CenterX": -6657.3,
+      "CenterY": -1187.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_20",
+      "CenterX": -6457.6,
+      "CenterY": -1346.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_21",
+      "CenterX": -7722.9,
+      "CenterY": -1346.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_22",
+      "CenterX": -6751.1,
+      "CenterY": -1420.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_23",
+      "CenterX": -7688.4,
+      "CenterY": -1435.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_24",
+      "CenterX": -6669.7,
+      "CenterY": -1483.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_25",
+      "CenterX": -7456.5,
+      "CenterY": -1498.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_26",
+      "CenterX": -7949.8,
+      "CenterY": -1583.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_27",
+      "CenterX": -7224.7,
+      "CenterY": -1601.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_28",
+      "CenterX": -7298.7,
+      "CenterY": -1605.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_29",
+      "CenterX": -7370.2,
+      "CenterY": -1634.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Diemetradon#9163_30",
+      "CenterX": -7523.1,
+      "CenterY": -1642.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_0",
+      "CenterX": -6891.7,
+      "CenterY": -624.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_1",
+      "CenterX": -7419.5,
+      "CenterY": -443.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_2",
+      "CenterX": -7528.1,
+      "CenterY": -584.1,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_3",
+      "CenterX": -7681.0,
+      "CenterY": -713.6,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_4",
+      "CenterX": -7066.8,
+      "CenterY": -536.0,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_5",
+      "CenterX": -7335.7,
+      "CenterY": -536.0,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_6",
+      "CenterX": -6709.1,
+      "CenterY": -684.0,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_7",
+      "CenterX": -7629.2,
+      "CenterY": -898.6,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_8",
+      "CenterX": -7999.2,
+      "CenterY": -939.3,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_9",
+      "CenterX": -7833.9,
+      "CenterY": -943.0,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_10",
+      "CenterX": -6830.0,
+      "CenterY": -965.2,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_11",
+      "CenterX": -7200.0,
+      "CenterY": -1002.2,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_12",
+      "CenterX": -7690.9,
+      "CenterY": -1020.7,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_13",
+      "CenterX": -7397.3,
+      "CenterY": -1028.1,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_14",
+      "CenterX": -7814.2,
+      "CenterY": -1031.8,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_15",
+      "CenterX": -7315.9,
+      "CenterY": -380.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_16",
+      "CenterX": -7597.1,
+      "CenterY": -484.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_17",
+      "CenterX": -7777.2,
+      "CenterY": -547.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_18",
+      "CenterX": -7843.8,
+      "CenterY": -576.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_19",
+      "CenterX": -7651.4,
+      "CenterY": -610.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_20",
+      "CenterX": -7890.6,
+      "CenterY": -635.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_21",
+      "CenterX": -7126.0,
+      "CenterY": -717.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_22",
+      "CenterX": -7555.2,
+      "CenterY": -728.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_23",
+      "CenterX": -7861.0,
+      "CenterY": -754.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_24",
+      "CenterX": -7473.8,
+      "CenterY": -783.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_25",
+      "CenterX": -7047.1,
+      "CenterY": -846.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_26",
+      "CenterX": -6918.8,
+      "CenterY": -850.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_27",
+      "CenterX": -7725.4,
+      "CenterY": -872.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_28",
+      "CenterX": -6546.4,
+      "CenterY": -883.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_29",
+      "CenterX": -7481.2,
+      "CenterY": -917.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_30",
+      "CenterX": -7350.5,
+      "CenterY": -946.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_31",
+      "CenterX": -7626.7,
+      "CenterY": -968.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_32",
+      "CenterX": -6987.9,
+      "CenterY": -980.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Diemetradon#9164_33",
+      "CenterX": -7118.6,
+      "CenterY": -1050.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fledgling Pterrordax#9165_0",
+      "CenterX": -6953.3,
+      "CenterY": -2389.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fledgling Pterrordax#9165_1",
+      "CenterX": -7451.6,
+      "CenterY": -2419.3,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fledgling Pterrordax#9165_2",
+      "CenterX": -7426.9,
+      "CenterY": -2337.9,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fledgling Pterrordax#9165_3",
+      "CenterX": -6837.4,
+      "CenterY": -1601.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fledgling Pterrordax#9165_4",
+      "CenterX": -6817.7,
+      "CenterY": -1912.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fledgling Pterrordax#9165_5",
+      "CenterX": -6492.1,
+      "CenterY": -1993.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fledgling Pterrordax#9165_6",
+      "CenterX": -6516.8,
+      "CenterY": -2090.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pterrordax#9166_0",
+      "CenterX": -8203.9,
+      "CenterY": -1572.0,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pterrordax#9166_1",
+      "CenterX": -6176.4,
+      "CenterY": -1583.1,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pterrordax#9166_2",
+      "CenterX": -6255.3,
+      "CenterY": -1568.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pterrordax#9166_3",
+      "CenterX": -8115.1,
+      "CenterY": -1079.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pterrordax#9166_4",
+      "CenterX": -8218.7,
+      "CenterY": -1079.9,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pterrordax#9166_5",
+      "CenterX": -6245.4,
+      "CenterY": -1335.2,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pterrordax#9166_6",
+      "CenterX": -8152.1,
+      "CenterY": -1331.5,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pterrordax#9166_7",
+      "CenterX": -8122.5,
+      "CenterY": -1586.8,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_0",
+      "CenterX": -6948.4,
+      "CenterY": -373.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_1",
+      "CenterX": -7446.7,
+      "CenterY": -254.8,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_2",
+      "CenterX": -7441.7,
+      "CenterY": -347.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_3",
+      "CenterX": -6958.3,
+      "CenterY": -254.8,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_4",
+      "CenterX": -6985.4,
+      "CenterY": -835.7,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_5",
+      "CenterX": -6908.9,
+      "CenterY": -1005.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_6",
+      "CenterX": -7200.0,
+      "CenterY": -321.4,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_7",
+      "CenterX": -7056.9,
+      "CenterY": -447.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_8",
+      "CenterX": -6918.8,
+      "CenterY": -462.0,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_9",
+      "CenterX": -6995.3,
+      "CenterY": -532.3,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_10",
+      "CenterX": -6837.4,
+      "CenterY": -791.3,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_11",
+      "CenterX": -7883.2,
+      "CenterY": -817.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_12",
+      "CenterX": -7550.3,
+      "CenterY": -439.8,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_13",
+      "CenterX": -7323.3,
+      "CenterY": -491.6,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_14",
+      "CenterX": -6743.7,
+      "CenterY": -547.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_15",
+      "CenterX": -7071.7,
+      "CenterY": -617.4,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_16",
+      "CenterX": -7204.9,
+      "CenterY": -902.3,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_17",
+      "CenterX": -7572.5,
+      "CenterY": -968.9,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_18",
+      "CenterX": -6696.8,
+      "CenterY": -1017.0,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_19",
+      "CenterX": -7123.5,
+      "CenterY": -521.2,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_20",
+      "CenterX": -7019.9,
+      "CenterY": -669.2,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_21",
+      "CenterX": -6704.2,
+      "CenterY": -739.5,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_22",
+      "CenterX": -7074.2,
+      "CenterY": -739.5,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_23",
+      "CenterX": -6760.9,
+      "CenterY": -802.4,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_24",
+      "CenterX": -6911.4,
+      "CenterY": -876.4,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_25",
+      "CenterX": -6689.4,
+      "CenterY": -894.9,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_26",
+      "CenterX": -7076.7,
+      "CenterY": -909.7,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_27",
+      "CenterX": -6810.3,
+      "CenterY": -476.8,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_28",
+      "CenterX": -6677.1,
+      "CenterY": -602.6,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_29",
+      "CenterX": -6800.4,
+      "CenterY": -613.7,
+      "Radius": 19.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_30",
+      "CenterX": -7722.9,
+      "CenterY": -624.8,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_31",
+      "CenterX": -7624.3,
+      "CenterY": -658.1,
+      "Radius": 19.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_32",
+      "CenterX": -7905.4,
+      "CenterY": -665.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_33",
+      "CenterX": -6884.3,
+      "CenterY": -672.9,
+      "Radius": 18.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_34",
+      "CenterX": -6945.9,
+      "CenterY": -746.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_35",
+      "CenterX": -7577.4,
+      "CenterY": -746.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_36",
+      "CenterX": -6622.8,
+      "CenterY": -813.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_37",
+      "CenterX": -7525.6,
+      "CenterY": -817.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_38",
+      "CenterX": -6825.1,
+      "CenterY": -865.3,
+      "Radius": 19.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_39",
+      "CenterX": -6450.2,
+      "CenterY": -917.1,
+      "Radius": 18.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_40",
+      "CenterX": -7851.2,
+      "CenterY": -950.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_41",
+      "CenterX": -7163.0,
+      "CenterY": -954.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_42",
+      "CenterX": -7269.1,
+      "CenterY": -1002.2,
+      "Radius": 23.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_43",
+      "CenterX": -6874.4,
+      "CenterY": -547.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_44",
+      "CenterX": -6608.0,
+      "CenterY": -665.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_45",
+      "CenterX": -6756.0,
+      "CenterY": -695.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_46",
+      "CenterX": -7708.1,
+      "CenterY": -813.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_47",
+      "CenterX": -7007.6,
+      "CenterY": -931.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_48",
+      "CenterX": -7653.9,
+      "CenterY": -931.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frenzied Pterrordax#9167_49",
+      "CenterX": -6741.2,
+      "CenterY": -954.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blazerunner#9376_0",
+      "CenterX": -7182.7,
+      "CenterY": -1294.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gargantuan Ooze#9621_0",
+      "CenterX": -6588.3,
+      "CenterY": -1179.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gargantuan Ooze#9621_1",
+      "CenterX": -6405.8,
+      "CenterY": -1390.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gargantuan Ooze#9621_2",
+      "CenterX": -6415.6,
+      "CenterY": -1560.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gargantuan Ooze#9621_3",
+      "CenterX": -7520.7,
+      "CenterY": -1568.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gargantuan Ooze#9621_4",
+      "CenterX": -7685.9,
+      "CenterY": -1568.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_0",
+      "CenterX": -6987.9,
+      "CenterY": 155.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_1",
+      "CenterX": -6945.9,
+      "CenterY": 252.1,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_2",
+      "CenterX": -6874.4,
+      "CenterY": 192.9,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_3",
+      "CenterX": -6719.0,
+      "CenterY": 126.3,
+      "Radius": 18.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_4",
+      "CenterX": -6780.7,
+      "CenterY": 70.8,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_5",
+      "CenterX": -6642.5,
+      "CenterY": -132.7,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_6",
+      "CenterX": -6886.7,
+      "CenterY": 19.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_7",
+      "CenterX": -6842.3,
+      "CenterY": -40.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sand Skitterer#11738_8",
+      "CenterX": -6743.7,
+      "CenterY": -51.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dredge Striker#11740_0",
+      "CenterX": -6686.9,
+      "CenterY": 100.4,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dredge Striker#11740_1",
+      "CenterX": -6908.9,
+      "CenterY": 144.8,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dredge Striker#11740_2",
+      "CenterX": -6830.0,
+      "CenterY": 15.3,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dredge Striker#11740_3",
+      "CenterX": -6995.3,
+      "CenterY": 248.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dredge Striker#11740_4",
+      "CenterX": -7052.0,
+      "CenterY": 185.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tortured Sentinel#12179_0",
+      "CenterX": -7197.5,
+      "CenterY": 289.1,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tortured Sentinel#12179_1",
+      "CenterX": -7098.9,
+      "CenterY": 244.7,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

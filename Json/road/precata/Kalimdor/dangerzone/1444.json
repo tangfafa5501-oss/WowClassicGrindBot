@@ -1,0 +1,2213 @@
+{
+  "Circles": [
+    {
+      "Name": "Gravelsnout Surveyor#4116_0",
+      "CenterX": -4637.0,
+      "CenterY": -945.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_0",
+      "CenterX": -4428.5,
+      "CenterY": -973.1,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_1",
+      "CenterX": -4322.0,
+      "CenterY": -1014.9,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_2",
+      "CenterX": -4238.6,
+      "CenterY": -855.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_3",
+      "CenterX": -4428.5,
+      "CenterY": -875.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_4",
+      "CenterX": -4391.5,
+      "CenterY": -1049.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre#5229_0",
+      "CenterX": -3571.4,
+      "CenterY": 243.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre#5229_1",
+      "CenterX": -3965.2,
+      "CenterY": 201.4,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre#5229_2",
+      "CenterX": -3886.4,
+      "CenterY": 208.3,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre#5229_3",
+      "CenterX": -3682.6,
+      "CenterY": 257.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre#5229_4",
+      "CenterX": -3738.2,
+      "CenterY": 215.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre#5229_5",
+      "CenterX": -3747.4,
+      "CenterY": 118.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre#5229_6",
+      "CenterX": -3983.7,
+      "CenterY": -76.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre#5229_7",
+      "CenterX": -3997.6,
+      "CenterY": -187.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_0",
+      "CenterX": -5026.2,
+      "CenterY": 1257.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_1",
+      "CenterX": -4910.4,
+      "CenterY": 1160.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_2",
+      "CenterX": -3728.9,
+      "CenterY": 222.3,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_3",
+      "CenterX": -3909.6,
+      "CenterY": 194.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_4",
+      "CenterX": -3969.8,
+      "CenterY": -125.2,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_5",
+      "CenterX": -3650.1,
+      "CenterY": 250.1,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_6",
+      "CenterX": -3557.5,
+      "CenterY": 222.3,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_7",
+      "CenterX": -5373.7,
+      "CenterY": 1369.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_8",
+      "CenterX": -5313.5,
+      "CenterY": 1320.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_9",
+      "CenterX": -4891.8,
+      "CenterY": 1243.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_10",
+      "CenterX": -3914.2,
+      "CenterY": 118.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_11",
+      "CenterX": -3979.1,
+      "CenterY": 55.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Brute#5232_12",
+      "CenterX": -3928.1,
+      "CenterY": -21.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mauler#5234_0",
+      "CenterX": -4919.6,
+      "CenterY": 1181.3,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mauler#5234_1",
+      "CenterX": -5054.0,
+      "CenterY": 1209.1,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mauler#5234_2",
+      "CenterX": -5364.4,
+      "CenterY": 1334.2,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mauler#5234_3",
+      "CenterX": -4989.1,
+      "CenterY": 1292.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mauler#5234_4",
+      "CenterX": -5281.0,
+      "CenterY": 1278.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_0",
+      "CenterX": -5438.6,
+      "CenterY": 1264.8,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_1",
+      "CenterX": -5549.8,
+      "CenterY": 1007.6,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_2",
+      "CenterX": -5498.8,
+      "CenterY": 1382.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_3",
+      "CenterX": -5605.4,
+      "CenterY": 1341.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_4",
+      "CenterX": -5299.6,
+      "CenterY": 1271.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_5",
+      "CenterX": -5369.1,
+      "CenterY": 1243.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_6",
+      "CenterX": -5739.7,
+      "CenterY": 1223.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_7",
+      "CenterX": -5512.7,
+      "CenterY": 1202.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_8",
+      "CenterX": -5753.6,
+      "CenterY": 1125.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Shaman#5236_9",
+      "CenterX": -5568.3,
+      "CenterY": 1097.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre Mage#5237_0",
+      "CenterX": -3914.2,
+      "CenterY": 180.6,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre Mage#5237_1",
+      "CenterX": -3705.7,
+      "CenterY": 229.2,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre Mage#5237_2",
+      "CenterX": -3997.6,
+      "CenterY": -139.1,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre Mage#5237_3",
+      "CenterX": -3988.4,
+      "CenterY": 152.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre Mage#5237_4",
+      "CenterX": -3747.4,
+      "CenterY": 145.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Ogre Mage#5237_5",
+      "CenterX": -3928.1,
+      "CenterY": -62.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_0",
+      "CenterX": -5512.7,
+      "CenterY": 1278.6,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_1",
+      "CenterX": -5628.5,
+      "CenterY": 1216.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_2",
+      "CenterX": -5637.8,
+      "CenterY": 1410.7,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_3",
+      "CenterX": -5693.4,
+      "CenterY": 1396.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_4",
+      "CenterX": -5522.0,
+      "CenterY": 1382.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_5",
+      "CenterX": -5767.5,
+      "CenterY": 1348.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_6",
+      "CenterX": -5545.1,
+      "CenterY": 1216.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_7",
+      "CenterX": -5767.5,
+      "CenterY": 1125.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_8",
+      "CenterX": -5522.0,
+      "CenterY": 1104.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Mage-Lord#5239_9",
+      "CenterX": -5586.8,
+      "CenterY": 1070.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_0",
+      "CenterX": -5744.4,
+      "CenterY": 1410.7,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_1",
+      "CenterX": -5350.5,
+      "CenterY": 1327.3,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_2",
+      "CenterX": -5012.3,
+      "CenterY": 1209.1,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_3",
+      "CenterX": -5693.4,
+      "CenterY": 1202.2,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_4",
+      "CenterX": -5452.5,
+      "CenterY": 1382.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_5",
+      "CenterX": -5665.6,
+      "CenterY": 1334.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_6",
+      "CenterX": -5596.1,
+      "CenterY": 1327.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_7",
+      "CenterX": -5007.7,
+      "CenterY": 1306.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_8",
+      "CenterX": -5276.4,
+      "CenterY": 1292.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_9",
+      "CenterX": -4924.3,
+      "CenterY": 1216.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordunni Warlock#5240_10",
+      "CenterX": -4947.4,
+      "CenterY": 1146.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Feral Scar Yeti#5292_0",
+      "CenterX": -4998.4,
+      "CenterY": 1556.7,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Feral Scar Yeti#5292_1",
+      "CenterX": -5021.6,
+      "CenterY": 1786.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Feral Scar Yeti#5292_2",
+      "CenterX": -4961.3,
+      "CenterY": 1640.0,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Feral Scar Yeti#5292_3",
+      "CenterX": -4933.5,
+      "CenterY": 1584.4,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Feral Scar Yeti#5292_4",
+      "CenterX": -5091.1,
+      "CenterY": 1556.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Feral Scar#5293_0",
+      "CenterX": -5160.6,
+      "CenterY": 1806.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Feral Scar#5293_1",
+      "CenterX": -5077.2,
+      "CenterY": 1931.9,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Feral Scar#5293_2",
+      "CenterX": -5049.4,
+      "CenterY": 1834.6,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Enraged Feral Scar#5295_0",
+      "CenterX": -5095.7,
+      "CenterY": 1848.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Enraged Feral Scar#5295_1",
+      "CenterX": -4947.4,
+      "CenterY": 1737.4,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rage Scar Yeti#5296_0",
+      "CenterX": -3770.6,
+      "CenterY": 1799.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rage Scar Yeti#5296_1",
+      "CenterX": -3891.1,
+      "CenterY": 1640.0,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rage Scar Yeti#5296_2",
+      "CenterX": -3840.1,
+      "CenterY": 1765.1,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Rage Scar#5297_0",
+      "CenterX": -3881.8,
+      "CenterY": 1612.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Rage Scar#5297_1",
+      "CenterX": -3918.9,
+      "CenterY": 1626.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ferocious Rage Scar#5299_0",
+      "CenterX": -3849.4,
+      "CenterY": 1758.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Hippogryph#5300_0",
+      "CenterX": -5216.2,
+      "CenterY": 1598.4,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Hippogryph#5300_1",
+      "CenterX": -5294.9,
+      "CenterY": 1563.6,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Hippogryph#5300_2",
+      "CenterX": -5248.6,
+      "CenterY": 1501.0,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Hippogryph#5300_3",
+      "CenterX": -5369.1,
+      "CenterY": 1598.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Hippogryph#5300_4",
+      "CenterX": -5332.0,
+      "CenterY": 1487.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Hippogryph#5300_5",
+      "CenterX": -5276.4,
+      "CenterY": 1410.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_0",
+      "CenterX": -5512.7,
+      "CenterY": 1695.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_1",
+      "CenterX": -5406.1,
+      "CenterY": 1660.9,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_2",
+      "CenterX": -5369.1,
+      "CenterY": 1598.4,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_3",
+      "CenterX": -5433.9,
+      "CenterY": 1563.6,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_4",
+      "CenterX": -5628.5,
+      "CenterY": 1695.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_5",
+      "CenterX": -5679.5,
+      "CenterY": 1584.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_6",
+      "CenterX": -5531.2,
+      "CenterY": 1577.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_7",
+      "CenterX": -5313.5,
+      "CenterY": 1549.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_8",
+      "CenterX": -5415.4,
+      "CenterY": 1480.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Stagwing#5304_9",
+      "CenterX": -5813.9,
+      "CenterY": 1424.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_0",
+      "CenterX": -5781.4,
+      "CenterY": 1584.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_1",
+      "CenterX": -5702.7,
+      "CenterY": 1660.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_2",
+      "CenterX": -5619.3,
+      "CenterY": 1591.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_3",
+      "CenterX": -5605.4,
+      "CenterY": 1702.6,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_4",
+      "CenterX": -5350.5,
+      "CenterY": 1702.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_5",
+      "CenterX": -5498.8,
+      "CenterY": 1681.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_6",
+      "CenterX": -5480.3,
+      "CenterY": 1591.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_7",
+      "CenterX": -5698.0,
+      "CenterY": 1542.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_8",
+      "CenterX": -5795.3,
+      "CenterY": 1452.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Skystormer#5305_9",
+      "CenterX": -5786.1,
+      "CenterY": 1348.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Patriarch#5306_0",
+      "CenterX": -5688.8,
+      "CenterY": 1716.5,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Patriarch#5306_1",
+      "CenterX": -5855.6,
+      "CenterY": 1612.2,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Patriarch#5306_2",
+      "CenterX": -5702.7,
+      "CenterY": 1598.4,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Patriarch#5306_3",
+      "CenterX": -5827.8,
+      "CenterY": 1487.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frayfeather Patriarch#5306_4",
+      "CenterX": -5823.1,
+      "CenterY": 1403.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_0",
+      "CenterX": -4882.6,
+      "CenterY": 3606.9,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_1",
+      "CenterX": -4854.8,
+      "CenterY": 3398.4,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_2",
+      "CenterX": -4738.9,
+      "CenterY": 3440.1,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_3",
+      "CenterX": -4660.2,
+      "CenterY": 3669.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_4",
+      "CenterX": -4785.3,
+      "CenterY": 3586.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_5",
+      "CenterX": -5016.9,
+      "CenterY": 3523.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_6",
+      "CenterX": -5030.8,
+      "CenterY": 3377.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_7",
+      "CenterX": -5016.9,
+      "CenterY": 3148.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_8",
+      "CenterX": -4683.4,
+      "CenterY": 3127.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Warrior#5331_9",
+      "CenterX": -4752.8,
+      "CenterY": 3113.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Wave Rider#5332_0",
+      "CenterX": -4915.0,
+      "CenterY": 3530.4,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Wave Rider#5332_1",
+      "CenterX": -4813.1,
+      "CenterY": 3593.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Wave Rider#5332_2",
+      "CenterX": -4989.1,
+      "CenterY": 3586.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Wave Rider#5332_3",
+      "CenterX": -4975.2,
+      "CenterY": 3405.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Wave Rider#5332_4",
+      "CenterX": -4896.5,
+      "CenterY": 3106.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Serpent Guard#5333_0",
+      "CenterX": -5545.1,
+      "CenterY": 3593.0,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Serpent Guard#5333_1",
+      "CenterX": -5535.9,
+      "CenterY": 3523.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Serpent Guard#5333_2",
+      "CenterX": -5619.3,
+      "CenterY": 3523.5,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Serpent Guard#5333_3",
+      "CenterX": -5480.3,
+      "CenterY": 3634.7,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Serpent Guard#5333_4",
+      "CenterX": -5735.1,
+      "CenterY": 3704.2,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Serpent Guard#5333_5",
+      "CenterX": -5698.0,
+      "CenterY": 3634.7,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Serpent Guard#5333_6",
+      "CenterX": -5285.7,
+      "CenterY": 3669.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Serpent Guard#5333_7",
+      "CenterX": -5628.5,
+      "CenterY": 3454.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Myrmidon#5334_0",
+      "CenterX": -5304.2,
+      "CenterY": 3655.5,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Myrmidon#5334_1",
+      "CenterX": -5350.5,
+      "CenterY": 3572.2,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Myrmidon#5334_2",
+      "CenterX": -5336.6,
+      "CenterY": 3794.6,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Myrmidon#5334_3",
+      "CenterX": -5262.5,
+      "CenterY": 3732.0,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Myrmidon#5334_4",
+      "CenterX": -5244.0,
+      "CenterY": 3516.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_0",
+      "CenterX": -4850.1,
+      "CenterY": 3537.4,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_1",
+      "CenterX": -4789.9,
+      "CenterY": 3460.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_2",
+      "CenterX": -4896.5,
+      "CenterY": 3419.2,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_3",
+      "CenterX": -4854.8,
+      "CenterY": 3669.4,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_4",
+      "CenterX": -4952.1,
+      "CenterY": 3141.2,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_5",
+      "CenterX": -4692.6,
+      "CenterY": 3676.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_6",
+      "CenterX": -4952.1,
+      "CenterY": 3648.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_7",
+      "CenterX": -4711.1,
+      "CenterY": 3586.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_8",
+      "CenterX": -4711.1,
+      "CenterY": 3460.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_9",
+      "CenterX": -4882.6,
+      "CenterY": 3335.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Screamer#5335_10",
+      "CenterX": -5007.7,
+      "CenterY": 3280.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_0",
+      "CenterX": -5559.0,
+      "CenterY": 3530.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_1",
+      "CenterX": -5420.0,
+      "CenterY": 3704.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_2",
+      "CenterX": -5725.8,
+      "CenterY": 3683.3,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_3",
+      "CenterX": -5290.3,
+      "CenterY": 3697.2,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_4",
+      "CenterX": -5508.1,
+      "CenterY": 3488.7,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_5",
+      "CenterX": -5637.8,
+      "CenterY": 3481.8,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_6",
+      "CenterX": -5257.9,
+      "CenterY": 3787.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_7",
+      "CenterX": -5475.6,
+      "CenterY": 3718.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_8",
+      "CenterX": -5350.5,
+      "CenterY": 3669.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_9",
+      "CenterX": -5248.6,
+      "CenterY": 3641.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_10",
+      "CenterX": -5471.0,
+      "CenterY": 3641.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hatecrest Sorceress#5336_11",
+      "CenterX": -5281.0,
+      "CenterY": 3551.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lady Szallah#5343_0",
+      "CenterX": -5498.8,
+      "CenterY": 3481.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bloodroar the Stalker#5346_0",
+      "CenterX": -5188.4,
+      "CenterY": 1827.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Antilus the Soarer#5347_0",
+      "CenterX": -5614.6,
+      "CenterY": 1653.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Antilus the Soarer#5347_1",
+      "CenterX": -5804.6,
+      "CenterY": 1577.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arash-ethis#5349_0",
+      "CenterX": -3525.0,
+      "CenterY": 2328.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_0",
+      "CenterX": -3974.5,
+      "CenterY": 2953.6,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_1",
+      "CenterX": -4094.9,
+      "CenterY": 2654.7,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_2",
+      "CenterX": -4173.7,
+      "CenterY": 2355.9,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_3",
+      "CenterX": -5146.7,
+      "CenterY": 2258.6,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_4",
+      "CenterX": -4840.9,
+      "CenterY": 2161.3,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_5",
+      "CenterX": -4016.2,
+      "CenterY": 3050.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_6",
+      "CenterX": -3900.3,
+      "CenterY": 2863.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_7",
+      "CenterX": -4039.3,
+      "CenterY": 2863.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_8",
+      "CenterX": -3923.5,
+      "CenterY": 2765.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_9",
+      "CenterX": -4122.7,
+      "CenterY": 2585.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_10",
+      "CenterX": -4669.5,
+      "CenterY": 2369.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_11",
+      "CenterX": -5313.5,
+      "CenterY": 2293.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_12",
+      "CenterX": -5410.8,
+      "CenterY": 2286.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_13",
+      "CenterX": -5517.3,
+      "CenterY": 2286.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_14",
+      "CenterX": -4993.8,
+      "CenterY": 2223.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_15",
+      "CenterX": -5081.8,
+      "CenterY": 2216.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_16",
+      "CenterX": -5313.5,
+      "CenterY": 2216.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_17",
+      "CenterX": -4780.6,
+      "CenterY": 2140.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_18",
+      "CenterX": -4669.5,
+      "CenterY": 2084.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Elemental#5461_19",
+      "CenterX": -4762.1,
+      "CenterY": 1980.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_0",
+      "CenterX": -4961.3,
+      "CenterY": 2209.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_1",
+      "CenterX": -3942.0,
+      "CenterY": 3057.8,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_2",
+      "CenterX": -4159.8,
+      "CenterY": 2529.7,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_3",
+      "CenterX": -4183.0,
+      "CenterY": 2383.7,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_4",
+      "CenterX": -5522.0,
+      "CenterY": 2369.8,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_5",
+      "CenterX": -4776.0,
+      "CenterY": 2286.4,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_6",
+      "CenterX": -5350.5,
+      "CenterY": 2251.7,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_7",
+      "CenterX": -5248.6,
+      "CenterY": 2216.9,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_8",
+      "CenterX": -5155.9,
+      "CenterY": 2168.2,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_9",
+      "CenterX": -4715.8,
+      "CenterY": 2098.7,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_10",
+      "CenterX": -4831.6,
+      "CenterY": 2043.2,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_11",
+      "CenterX": -4062.5,
+      "CenterY": 2967.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_12",
+      "CenterX": -3988.4,
+      "CenterY": 2842.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_13",
+      "CenterX": -3900.3,
+      "CenterY": 2835.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_14",
+      "CenterX": -4044.0,
+      "CenterY": 2800.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_15",
+      "CenterX": -5392.2,
+      "CenterY": 2411.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_16",
+      "CenterX": -4618.5,
+      "CenterY": 2321.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_17",
+      "CenterX": -4511.9,
+      "CenterY": 2314.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_18",
+      "CenterX": -4840.9,
+      "CenterY": 2209.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_19",
+      "CenterX": -4623.1,
+      "CenterY": 2070.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sea Spray#5462_20",
+      "CenterX": -4757.5,
+      "CenterY": 2036.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Raider#7725_0",
+      "CenterX": -4544.4,
+      "CenterY": 813.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Raider#7725_1",
+      "CenterX": -4159.8,
+      "CenterY": 799.1,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Raider#7725_2",
+      "CenterX": -4220.0,
+      "CenterY": 639.2,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Raider#7725_3",
+      "CenterX": -4525.8,
+      "CenterY": 694.9,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Raider#7725_4",
+      "CenterX": -4145.9,
+      "CenterY": 639.2,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Raider#7725_5",
+      "CenterX": -4581.4,
+      "CenterY": 653.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Raider#7725_6",
+      "CenterX": -4118.1,
+      "CenterY": 576.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Naturalist#7726_0",
+      "CenterX": -4206.1,
+      "CenterY": 646.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Naturalist#7726_1",
+      "CenterX": -4164.4,
+      "CenterY": 799.1,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Naturalist#7726_2",
+      "CenterX": -4159.8,
+      "CenterY": 590.6,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Naturalist#7726_3",
+      "CenterX": -4572.2,
+      "CenterY": 847.8,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Naturalist#7726_4",
+      "CenterX": -4516.6,
+      "CenterY": 792.1,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Naturalist#7726_5",
+      "CenterX": -4544.4,
+      "CenterY": 660.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Shaman#7727_0",
+      "CenterX": -4215.4,
+      "CenterY": 625.4,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Shaman#7727_1",
+      "CenterX": -4502.7,
+      "CenterY": 799.1,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Shaman#7727_2",
+      "CenterX": -4581.4,
+      "CenterY": 861.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Shaman#7727_3",
+      "CenterX": -4164.4,
+      "CenterY": 813.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Shaman#7727_4",
+      "CenterX": -4502.7,
+      "CenterY": 708.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grimtotem Shaman#7727_5",
+      "CenterX": -4558.3,
+      "CenterY": 660.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lurking Feral Scar#7848_0",
+      "CenterX": -4859.4,
+      "CenterY": 1598.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Shalzaru#8136_0",
+      "CenterX": -5633.2,
+      "CenterY": 3460.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_0",
+      "CenterX": -4368.3,
+      "CenterY": 1341.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_1",
+      "CenterX": -4192.2,
+      "CenterY": 1313.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_2",
+      "CenterX": -4349.8,
+      "CenterY": 1452.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_3",
+      "CenterX": -4183.0,
+      "CenterY": 1153.6,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_4",
+      "CenterX": -4465.6,
+      "CenterY": 1626.2,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_5",
+      "CenterX": -4451.7,
+      "CenterY": 1480.2,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_6",
+      "CenterX": -4581.4,
+      "CenterY": 1341.2,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_7",
+      "CenterX": -4461.0,
+      "CenterY": 1334.2,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_8",
+      "CenterX": -4507.3,
+      "CenterY": 1264.8,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_9",
+      "CenterX": -4340.5,
+      "CenterY": 1223.1,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_10",
+      "CenterX": -4442.4,
+      "CenterY": 1063.2,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_11",
+      "CenterX": -4034.7,
+      "CenterY": 1007.6,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_12",
+      "CenterX": -4308.1,
+      "CenterY": 1355.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_13",
+      "CenterX": -4025.4,
+      "CenterY": 1320.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_14",
+      "CenterX": -4451.7,
+      "CenterY": 1209.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_15",
+      "CenterX": -4132.0,
+      "CenterY": 1153.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_16",
+      "CenterX": -4372.9,
+      "CenterY": 1153.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_17",
+      "CenterX": -4039.3,
+      "CenterY": 1132.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_18",
+      "CenterX": -3701.1,
+      "CenterY": 938.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gordok Enforcer#11440_19",
+      "CenterX": -4400.7,
+      "CenterY": 924.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mushgog#11447_0",
+      "CenterX": -3756.7,
+      "CenterY": 1097.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "The Razza#11497_0",
+      "CenterX": -3752.1,
+      "CenterY": 1097.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Skarr the Unbreakable#11498_0",
+      "CenterX": -3775.2,
+      "CenterY": 1097.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dust Stormer#11744_0",
+      "CenterX": -6258.7,
+      "CenterY": 1348.2,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok#12800_0",
+      "CenterX": -5804.6,
+      "CenterY": 3481.8,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok#12800_1",
+      "CenterX": -5911.2,
+      "CenterY": 3495.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok#12800_2",
+      "CenterX": -6119.7,
+      "CenterY": 3377.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok#12800_3",
+      "CenterX": -6318.9,
+      "CenterY": 3342.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok#12800_4",
+      "CenterX": -6198.4,
+      "CenterY": 3335.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok#12800_5",
+      "CenterX": -6434.7,
+      "CenterY": 3266.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arcane Chimaerok#12801_0",
+      "CenterX": -6050.2,
+      "CenterY": 3349.8,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arcane Chimaerok#12801_1",
+      "CenterX": -6323.5,
+      "CenterY": 3301.1,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arcane Chimaerok#12801_2",
+      "CenterX": -5753.6,
+      "CenterY": 3488.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arcane Chimaerok#12801_3",
+      "CenterX": -5952.9,
+      "CenterY": 3447.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arcane Chimaerok#12801_4",
+      "CenterX": -5864.8,
+      "CenterY": 3412.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arcane Chimaerok#12801_5",
+      "CenterX": -6434.7,
+      "CenterY": 3342.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok Devourer#12802_0",
+      "CenterX": -6017.7,
+      "CenterY": 3426.2,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok Devourer#12802_1",
+      "CenterX": -5670.2,
+      "CenterY": 3447.1,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok Devourer#12802_2",
+      "CenterX": -5901.9,
+      "CenterY": 3405.3,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok Devourer#12802_3",
+      "CenterX": -6082.6,
+      "CenterY": 3377.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chimaerok Devourer#12802_4",
+      "CenterX": -5878.7,
+      "CenterY": 3315.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Lakmaeran#12803_0",
+      "CenterX": -5730.5,
+      "CenterY": 3405.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

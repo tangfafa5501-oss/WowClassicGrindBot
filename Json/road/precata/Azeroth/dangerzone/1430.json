@@ -1,0 +1,309 @@
+{
+  "Circles": [
+    {
+      "Name": "Restless Shade#7370_0",
+      "CenterX": -11186.6,
+      "CenterY": -2158.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Restless Shade#7370_1",
+      "CenterX": -11206.6,
+      "CenterY": -2238.3,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Restless Shade#7370_2",
+      "CenterX": -11125.0,
+      "CenterY": -1863.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Restless Shade#7370_3",
+      "CenterX": -11025.0,
+      "CenterY": -1870.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Restless Shade#7370_4",
+      "CenterX": -11175.0,
+      "CenterY": -1968.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Restless Shade#7370_5",
+      "CenterX": -11058.3,
+      "CenterY": -1973.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_0",
+      "CenterX": -10545.0,
+      "CenterY": -1750.8,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_1",
+      "CenterX": -10716.7,
+      "CenterY": -1850.8,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_2",
+      "CenterX": -10376.7,
+      "CenterY": -1785.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_3",
+      "CenterX": -10555.0,
+      "CenterY": -1855.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_4",
+      "CenterX": -10846.7,
+      "CenterY": -1865.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_5",
+      "CenterX": -10615.0,
+      "CenterY": -1913.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_6",
+      "CenterX": -10911.7,
+      "CenterY": -1950.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_7",
+      "CenterX": -10283.4,
+      "CenterY": -2013.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_8",
+      "CenterX": -10715.0,
+      "CenterY": -2035.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sky Shadow#7376_9",
+      "CenterX": -10648.3,
+      "CenterY": -2085.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Spectre#12377_0",
+      "CenterX": -11195.0,
+      "CenterY": -2198.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Spectre#12377_1",
+      "CenterX": -11073.3,
+      "CenterY": -1873.3,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Spectre#12377_2",
+      "CenterX": -11126.6,
+      "CenterY": -1988.3,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Spectre#12377_3",
+      "CenterX": -10966.7,
+      "CenterY": -1880.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Spectre#12377_4",
+      "CenterX": -11070.0,
+      "CenterY": -1975.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Spectre#12377_5",
+      "CenterX": -11183.3,
+      "CenterY": -2075.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wailing Spectre#12377_6",
+      "CenterX": -11103.3,
+      "CenterY": -2213.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Damned Soul#12378_0",
+      "CenterX": -11190.0,
+      "CenterY": -2100.8,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Damned Soul#12378_1",
+      "CenterX": -11231.6,
+      "CenterY": -2190.8,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Damned Soul#12378_2",
+      "CenterX": -11108.3,
+      "CenterY": -1903.3,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Damned Soul#12378_3",
+      "CenterX": -11035.0,
+      "CenterY": -1913.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Damned Soul#12378_4",
+      "CenterX": -11115.0,
+      "CenterY": -2205.8,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Damned Soul#12378_5",
+      "CenterX": -11405.0,
+      "CenterY": -2155.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Caretaker#12379_0",
+      "CenterX": -11101.7,
+      "CenterY": -1933.3,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Caretaker#12379_1",
+      "CenterX": -11193.3,
+      "CenterY": -2165.8,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Caretaker#12379_2",
+      "CenterX": -11145.0,
+      "CenterY": -2218.3,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Caretaker#12379_3",
+      "CenterX": -11166.6,
+      "CenterY": -2078.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Resident#12380_0",
+      "CenterX": -11176.6,
+      "CenterY": -1988.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Resident#12380_1",
+      "CenterX": -11133.3,
+      "CenterY": -2068.3,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Resident#12380_2",
+      "CenterX": -11170.0,
+      "CenterY": -1863.3,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Resident#12380_3",
+      "CenterX": -11086.7,
+      "CenterY": -1903.3,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Unliving Resident#12380_4",
+      "CenterX": -11118.3,
+      "CenterY": -2208.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

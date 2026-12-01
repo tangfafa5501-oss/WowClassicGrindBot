@@ -1,0 +1,501 @@
+{
+  "Circles": [
+    {
+      "Name": "Highperch Wyvern#4107_0",
+      "CenterX": -4987.5,
+      "CenterY": -873.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Wyvern#4107_1",
+      "CenterX": -5198.7,
+      "CenterY": -1207.7,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Wyvern#4107_2",
+      "CenterX": -5131.2,
+      "CenterY": -899.7,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Wyvern#4107_3",
+      "CenterX": -5075.5,
+      "CenterY": -983.3,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Wyvern#4107_4",
+      "CenterX": -5096.0,
+      "CenterY": -1044.9,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Wyvern#4107_5",
+      "CenterX": -4887.8,
+      "CenterY": -899.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Wyvern#4107_6",
+      "CenterX": -4940.6,
+      "CenterY": -956.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Wyvern#4107_7",
+      "CenterX": -5157.6,
+      "CenterY": -1110.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Consort#4109_0",
+      "CenterX": -5043.2,
+      "CenterY": -948.1,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Consort#4109_1",
+      "CenterX": -4902.4,
+      "CenterY": -952.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Consort#4109_2",
+      "CenterX": -5187.0,
+      "CenterY": -1146.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Highperch Patriarch#4110_0",
+      "CenterX": -4964.0,
+      "CenterY": -908.5,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gravelsnout Digger#4113_0",
+      "CenterX": -4591.5,
+      "CenterY": -956.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gravelsnout Digger#4113_1",
+      "CenterX": -4377.4,
+      "CenterY": -978.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gravelsnout Digger#4113_2",
+      "CenterX": -5659.2,
+      "CenterY": -3086.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gravelsnout Surveyor#4116_0",
+      "CenterX": -4635.5,
+      "CenterY": -948.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gravelsnout Surveyor#4116_1",
+      "CenterX": -4397.9,
+      "CenterY": -1000.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gravelsnout Surveyor#4116_2",
+      "CenterX": -5342.4,
+      "CenterY": -3253.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gravelsnout Surveyor#4116_3",
+      "CenterX": -5421.6,
+      "CenterY": -3350.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gravelsnout Surveyor#4116_4",
+      "CenterX": -5729.6,
+      "CenterY": -3403.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_0",
+      "CenterX": -5436.3,
+      "CenterY": -3293.3,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_1",
+      "CenterX": -4427.2,
+      "CenterY": -970.1,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_2",
+      "CenterX": -4321.6,
+      "CenterY": -1009.7,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_3",
+      "CenterX": -4952.3,
+      "CenterY": -1291.3,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_4",
+      "CenterX": -5656.3,
+      "CenterY": -3051.3,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_5",
+      "CenterX": -5568.3,
+      "CenterY": -3073.3,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_6",
+      "CenterX": -5459.7,
+      "CenterY": -3385.7,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_7",
+      "CenterX": -4239.5,
+      "CenterY": -855.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_8",
+      "CenterX": -4427.2,
+      "CenterY": -877.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_9",
+      "CenterX": -4723.5,
+      "CenterY": -970.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_10",
+      "CenterX": -4389.1,
+      "CenterY": -1049.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_11",
+      "CenterX": -4870.2,
+      "CenterY": -1124.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_12",
+      "CenterX": -4550.4,
+      "CenterY": -1212.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_13",
+      "CenterX": -4969.9,
+      "CenterY": -1388.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_14",
+      "CenterX": -5336.6,
+      "CenterY": -2774.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_15",
+      "CenterX": -5568.3,
+      "CenterY": -2804.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_16",
+      "CenterX": -5409.9,
+      "CenterY": -3016.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_17",
+      "CenterX": -5735.5,
+      "CenterY": -3170.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_18",
+      "CenterX": -5313.1,
+      "CenterY": -3205.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_19",
+      "CenterX": -5624.0,
+      "CenterY": -3240.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_20",
+      "CenterX": -5744.3,
+      "CenterY": -3258.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_21",
+      "CenterX": -5515.5,
+      "CenterY": -3284.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_22",
+      "CenterX": -5788.3,
+      "CenterY": -3350.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_23",
+      "CenterX": -5653.3,
+      "CenterY": -3420.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Pesterhide Snarler#4249_24",
+      "CenterX": -5782.4,
+      "CenterY": -3438.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rok'Alim the Pounder#4499_0",
+      "CenterX": -4644.3,
+      "CenterY": -899.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Rok'Alim the Pounder#4499_1",
+      "CenterX": -5084.3,
+      "CenterY": -1185.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Steelsnap#4548_0",
+      "CenterX": -4547.5,
+      "CenterY": -1216.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Heartrazor#5934_0",
+      "CenterX": -5184.0,
+      "CenterY": -1172.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Swirling Vortex#9377_0",
+      "CenterX": -5647.5,
+      "CenterY": -3566.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Swirling Vortex#9377_1",
+      "CenterX": -6621.3,
+      "CenterY": -3583.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Swirling Vortex#9377_2",
+      "CenterX": -5905.6,
+      "CenterY": -3596.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Swirling Vortex#9377_3",
+      "CenterX": -5515.5,
+      "CenterY": -3746.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Swirling Vortex#9377_4",
+      "CenterX": -6061.1,
+      "CenterY": -3834.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Swirling Vortex#9377_5",
+      "CenterX": -5805.9,
+      "CenterY": -4050.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arikara#10882_0",
+      "CenterX": -5005.1,
+      "CenterY": -2109.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Arnak Grimtotem#10896_0",
+      "CenterX": -4755.8,
+      "CenterY": -2109.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Enraged Panther#10992_0",
+      "CenterX": -4688.3,
+      "CenterY": -1436.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gibblesnik#14427_0",
+      "CenterX": -5263.2,
+      "CenterY": -2721.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gibblesnik#14427_1",
+      "CenterX": -5448.0,
+      "CenterY": -2879.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gibblesnik#14427_2",
+      "CenterX": -5357.1,
+      "CenterY": -3046.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gibblesnik#14427_3",
+      "CenterX": -5723.7,
+      "CenterY": -3139.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

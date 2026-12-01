@@ -1,0 +1,469 @@
+{
+  "Circles": [
+    {
+      "Name": "Vile Familiar#3101_0",
+      "CenterX": -98.7,
+      "CenterY": -4273.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Familiar#3101_1",
+      "CenterX": -204.5,
+      "CenterY": -4326.0,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Familiar#3101_2",
+      "CenterX": -211.5,
+      "CenterY": -4400.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Familiar#3101_3",
+      "CenterX": -158.6,
+      "CenterY": -4368.3,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Familiar#3101_4",
+      "CenterX": -250.3,
+      "CenterY": -4299.6,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Felstalker#3102_0",
+      "CenterX": -67.0,
+      "CenterY": -4230.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Felstalker#3102_1",
+      "CenterX": -123.4,
+      "CenterY": -4294.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Felstalker#3102_2",
+      "CenterX": -52.9,
+      "CenterY": -4320.7,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Felstalker#3102_3",
+      "CenterX": -148.1,
+      "CenterY": -4363.0,
+      "Radius": 19.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_0",
+      "CenterX": -74.1,
+      "CenterY": -3797.3,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_1",
+      "CenterX": 912.9,
+      "CenterY": -3829.0,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_2",
+      "CenterX": 218.5,
+      "CenterY": -3776.1,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_3",
+      "CenterX": 779.0,
+      "CenterY": -3829.0,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_4",
+      "CenterX": -190.4,
+      "CenterY": -3834.3,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_5",
+      "CenterX": -366.6,
+      "CenterY": -3897.7,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_6",
+      "CenterX": 1025.8,
+      "CenterY": -3903.0,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_7",
+      "CenterX": 1226.7,
+      "CenterY": -3913.6,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_8",
+      "CenterX": 112.8,
+      "CenterY": -3776.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_9",
+      "CenterX": 426.5,
+      "CenterY": -3818.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_10",
+      "CenterX": -521.7,
+      "CenterY": -3940.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dreadmaw Crocolisk#3110_11",
+      "CenterX": -592.2,
+      "CenterY": -3955.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_0",
+      "CenterX": -1388.9,
+      "CenterY": -5193.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_1",
+      "CenterX": -768.5,
+      "CenterY": -5642.6,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_2",
+      "CenterX": -1561.6,
+      "CenterY": -5304.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_3",
+      "CenterX": -1039.9,
+      "CenterY": -5415.2,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_4",
+      "CenterX": -1152.7,
+      "CenterY": -5119.1,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_5",
+      "CenterX": -1618.0,
+      "CenterY": -5314.8,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_6",
+      "CenterX": -1300.8,
+      "CenterY": -5399.4,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_7",
+      "CenterX": -1385.3,
+      "CenterY": -5082.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_8",
+      "CenterX": -1011.7,
+      "CenterY": -5145.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_9",
+      "CenterX": -1092.8,
+      "CenterY": -5172.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_10",
+      "CenterX": -1321.9,
+      "CenterY": -5182.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_11",
+      "CenterX": -1188.0,
+      "CenterY": -5378.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_12",
+      "CenterX": -683.9,
+      "CenterY": -5515.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_13",
+      "CenterX": -793.1,
+      "CenterY": -5542.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_14",
+      "CenterX": -1022.3,
+      "CenterY": -5616.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_15",
+      "CenterX": -1180.9,
+      "CenterY": -5616.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Durotar Tiger#3121_16",
+      "CenterX": -648.6,
+      "CenterY": -5621.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Thunder Lizard#3130_0",
+      "CenterX": 736.7,
+      "CenterY": -4029.9,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Thunder Lizard#3130_1",
+      "CenterX": 828.3,
+      "CenterY": -4056.3,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Thunder Lizard#3130_2",
+      "CenterX": 764.9,
+      "CenterY": -4103.9,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lightning Hide#3131_0",
+      "CenterX": 955.2,
+      "CenterY": -4215.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lightning Hide#3131_1",
+      "CenterX": 944.7,
+      "CenterY": -4061.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Yarrog Baneshadow#3183_0",
+      "CenterX": -60.0,
+      "CenterY": -4220.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gazz'uz#3204_0",
+      "CenterX": 1498.1,
+      "CenterY": -4743.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Zalazane#3205_0",
+      "CenterX": -1286.6,
+      "CenterY": -5536.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Voodoo Troll#3206_0",
+      "CenterX": -1262.0,
+      "CenterY": -5505.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Voodoo Troll#3206_1",
+      "CenterX": -1117.5,
+      "CenterY": -5563.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Voodoo Troll#3206_2",
+      "CenterX": -1110.4,
+      "CenterY": -5447.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hexed Troll#3207_0",
+      "CenterX": -1135.1,
+      "CenterY": -5568.6,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hexed Troll#3207_1",
+      "CenterX": -1152.7,
+      "CenterY": -5484.0,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hexed Troll#3207_2",
+      "CenterX": -1233.8,
+      "CenterY": -5494.5,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hexed Troll#3207_3",
+      "CenterX": -1304.3,
+      "CenterY": -5499.8,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hexed Troll#3207_4",
+      "CenterX": -1237.3,
+      "CenterY": -5568.6,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Corrupted Surf Crawler#3228_0",
+      "CenterX": 1431.1,
+      "CenterY": -4971.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Corrupted Surf Crawler#3228_1",
+      "CenterX": 1039.8,
+      "CenterY": -5156.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Corrupted Dreadmaw Crocolisk#3231_0",
+      "CenterX": -49.4,
+      "CenterY": -3776.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sarkoth#3281_0",
+      "CenterX": -546.4,
+      "CenterY": -4103.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

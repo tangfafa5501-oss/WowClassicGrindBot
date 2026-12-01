@@ -1,0 +1,61 @@
+{
+  "Circles": [
+    {
+      "Name": "Prairie Stalker#2959_0",
+      "CenterX": -1131.1,
+      "CenterY": 243.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Prairie Stalker#2959_1",
+      "CenterX": -1387.2,
+      "CenterY": 218.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Prairie Wolf Alpha#2960_0",
+      "CenterX": -1120.0,
+      "CenterY": -188.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Flatland Cougar#3035_0",
+      "CenterX": -1346.1,
+      "CenterY": 258.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Flatland Prowler#3566_0",
+      "CenterX": -1107.4,
+      "CenterY": -153.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Flatland Prowler#3566_1",
+      "CenterX": -1166.6,
+      "CenterY": -223.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Flatland Prowler#3566_2",
+      "CenterX": -955.8,
+      "CenterY": -352.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

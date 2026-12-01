@@ -1,0 +1,1525 @@
+{
+  "Circles": [
+    {
+      "Name": "Skeletal Flayer#1783_0",
+      "CenterX": 949.3,
+      "CenterY": -1619.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Oracle#1908_0",
+      "CenterX": 493.8,
+      "CenterY": 755.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Oracle#1908_1",
+      "CenterX": 305.3,
+      "CenterY": 637.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Oracle#1908_2",
+      "CenterX": 398.6,
+      "CenterY": 620.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Lakestalker#1909_0",
+      "CenterX": 417.3,
+      "CenterY": 637.7,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Lakestalker#1909_1",
+      "CenterX": 366.9,
+      "CenterY": 646.1,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Lakestalker#1909_2",
+      "CenterX": 282.9,
+      "CenterY": 609.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lake Skulker#1953_0",
+      "CenterX": 602.1,
+      "CenterY": 394.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Lake Skulker#1954_0",
+      "CenterX": 645.1,
+      "CenterY": 273.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Lake Creeper#1956_0",
+      "CenterX": 1053.9,
+      "CenterY": 139.3,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Lake Creeper#1956_1",
+      "CenterX": 1182.7,
+      "CenterY": 237.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Shorecreeper#1957_0",
+      "CenterX": 704.8,
+      "CenterY": 220.5,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vile Fin Tidecaller#1958_0",
+      "CenterX": 848.5,
+      "CenterY": 21.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cave Yeti#2248_0",
+      "CenterX": -187.5,
+      "CenterY": -353.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cave Yeti#2248_1",
+      "CenterX": -286.4,
+      "CenterY": -412.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cave Yeti#2248_2",
+      "CenterX": -286.4,
+      "CenterY": -308.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ferocious Yeti#2249_0",
+      "CenterX": -252.8,
+      "CenterY": -336.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ferocious Yeti#2249_1",
+      "CenterX": -165.1,
+      "CenterY": -347.9,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Yeti#2250_0",
+      "CenterX": 309.0,
+      "CenterY": -73.5,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Yeti#2250_1",
+      "CenterX": 225.0,
+      "CenterY": -151.9,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Yeti#2250_2",
+      "CenterX": 144.8,
+      "CenterY": -328.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Yeti#2250_3",
+      "CenterX": 161.6,
+      "CenterY": -227.5,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Yeti#2250_4",
+      "CenterX": 234.4,
+      "CenterY": -317.1,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Yeti#2250_5",
+      "CenterX": 415.4,
+      "CenterY": -81.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_0",
+      "CenterX": 521.8,
+      "CenterY": -70.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_1",
+      "CenterX": 236.2,
+      "CenterY": -247.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_2",
+      "CenterX": 282.9,
+      "CenterY": -345.1,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_3",
+      "CenterX": 615.2,
+      "CenterY": -107.1,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_4",
+      "CenterX": 816.8,
+      "CenterY": -230.3,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_5",
+      "CenterX": 333.3,
+      "CenterY": -392.7,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_6",
+      "CenterX": 727.2,
+      "CenterY": -149.1,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_7",
+      "CenterX": 230.6,
+      "CenterY": -395.5,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_8",
+      "CenterX": 380.0,
+      "CenterY": -48.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_9",
+      "CenterX": 452.8,
+      "CenterY": -51.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_10",
+      "CenterX": 122.4,
+      "CenterY": -213.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Yeti#2251_11",
+      "CenterX": 286.6,
+      "CenterY": -448.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_0",
+      "CenterX": 814.9,
+      "CenterY": -619.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_1",
+      "CenterX": 348.2,
+      "CenterY": -513.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_2",
+      "CenterX": 639.5,
+      "CenterY": -686.7,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_3",
+      "CenterX": 497.6,
+      "CenterY": -737.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_4",
+      "CenterX": 480.8,
+      "CenterY": -605.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_5",
+      "CenterX": 742.1,
+      "CenterY": -695.1,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_6",
+      "CenterX": 717.9,
+      "CenterY": -616.7,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_7",
+      "CenterX": 852.3,
+      "CenterY": -445.9,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_8",
+      "CenterX": 773.9,
+      "CenterY": -499.1,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_9",
+      "CenterX": 865.3,
+      "CenterY": -515.9,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_10",
+      "CenterX": 374.4,
+      "CenterY": -608.3,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_11",
+      "CenterX": 898.9,
+      "CenterY": -613.9,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_12",
+      "CenterX": 716.0,
+      "CenterY": -756.7,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_13",
+      "CenterX": 928.8,
+      "CenterY": -378.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_14",
+      "CenterX": 951.2,
+      "CenterY": -482.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Ogre#2252_15",
+      "CenterX": 828.0,
+      "CenterY": -717.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_0",
+      "CenterX": 639.5,
+      "CenterY": -675.5,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_1",
+      "CenterX": 447.2,
+      "CenterY": -613.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_2",
+      "CenterX": 385.6,
+      "CenterY": -541.1,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_3",
+      "CenterX": 689.9,
+      "CenterY": -563.5,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_4",
+      "CenterX": 915.7,
+      "CenterY": -448.7,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_5",
+      "CenterX": 848.5,
+      "CenterY": -473.9,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_6",
+      "CenterX": 800.0,
+      "CenterY": -546.7,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_7",
+      "CenterX": 880.3,
+      "CenterY": -555.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_8",
+      "CenterX": 499.4,
+      "CenterY": -658.7,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_9",
+      "CenterX": 745.9,
+      "CenterY": -549.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Brute#2253_10",
+      "CenterX": 785.1,
+      "CenterY": -650.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mauler#2254_0",
+      "CenterX": 635.7,
+      "CenterY": -395.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mauler#2254_1",
+      "CenterX": 747.7,
+      "CenterY": -308.7,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mauler#2254_2",
+      "CenterX": 564.8,
+      "CenterY": -440.3,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mauler#2254_3",
+      "CenterX": 626.4,
+      "CenterY": -507.5,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mage#2255_0",
+      "CenterX": 594.7,
+      "CenterY": -325.5,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mage#2255_1",
+      "CenterX": 624.5,
+      "CenterY": -423.5,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mage#2255_2",
+      "CenterX": 749.6,
+      "CenterY": -291.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mage#2255_3",
+      "CenterX": 684.3,
+      "CenterY": -347.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mage#2255_4",
+      "CenterX": 755.2,
+      "CenterY": -373.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Mage#2255_5",
+      "CenterX": 630.1,
+      "CenterY": -493.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Enforcer#2256_0",
+      "CenterX": 555.4,
+      "CenterY": -263.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Enforcer#2256_1",
+      "CenterX": 467.7,
+      "CenterY": -303.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Enforcer#2256_2",
+      "CenterX": 564.8,
+      "CenterY": -342.3,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Enforcer#2256_3",
+      "CenterX": 381.8,
+      "CenterY": -283.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mug'thol#2257_0",
+      "CenterX": 486.4,
+      "CenterY": -216.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stone Fury#2258_0",
+      "CenterX": 633.9,
+      "CenterY": -1367.1,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stone Fury#2258_1",
+      "CenterX": 641.3,
+      "CenterY": -1465.1,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stone Fury#2258_2",
+      "CenterX": 663.7,
+      "CenterY": -1028.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stone Fury#2258_3",
+      "CenterX": 773.9,
+      "CenterY": -1465.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Stone Fury#2258_4",
+      "CenterX": 574.1,
+      "CenterY": -1591.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Warmonger#2287_0",
+      "CenterX": 495.7,
+      "CenterY": -227.5,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Warmonger#2287_1",
+      "CenterX": 421.0,
+      "CenterY": -283.5,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Warmonger#2287_2",
+      "CenterX": 564.8,
+      "CenterY": -233.1,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Warmonger#2287_3",
+      "CenterX": 497.6,
+      "CenterY": -331.1,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Baron Vardus#2306_0",
+      "CenterX": 1180.8,
+      "CenterY": -555.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Baron Vardus#2306_1",
+      "CenterX": 1119.2,
+      "CenterY": -720.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Baron Vardus#2306_2",
+      "CenterX": 1001.6,
+      "CenterY": -793.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Baron Vardus#2306_3",
+      "CenterX": 943.7,
+      "CenterY": -835.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Baron Vardus#2306_4",
+      "CenterX": 695.5,
+      "CenterY": -905.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Argus Shadow Mage#2318_0",
+      "CenterX": 661.9,
+      "CenterY": -919.1,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Argus Shadow Mage#2318_1",
+      "CenterX": 714.1,
+      "CenterY": -980.7,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Argus Shadow Mage#2318_2",
+      "CenterX": 1173.3,
+      "CenterY": -555.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Argus Shadow Mage#2318_3",
+      "CenterX": 1113.6,
+      "CenterY": -709.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Argus Shadow Mage#2318_4",
+      "CenterX": 990.4,
+      "CenterY": -787.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Argus Shadow Mage#2318_5",
+      "CenterX": 637.6,
+      "CenterY": -823.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Argus Shadow Mage#2318_6",
+      "CenterX": 930.7,
+      "CenterY": -860.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Nagaz#2320_0",
+      "CenterX": 1233.1,
+      "CenterY": -314.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_0",
+      "CenterX": 29.0,
+      "CenterY": 105.7,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_1",
+      "CenterX": -133.4,
+      "CenterY": 357.7,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_2",
+      "CenterX": 292.2,
+      "CenterY": 74.9,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_3",
+      "CenterX": 94.4,
+      "CenterY": 52.5,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_4",
+      "CenterX": 29.0,
+      "CenterY": -42.7,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_5",
+      "CenterX": -25.1,
+      "CenterY": 374.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_6",
+      "CenterX": -213.6,
+      "CenterY": 268.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_7",
+      "CenterX": 129.8,
+      "CenterY": 156.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_8",
+      "CenterX": -30.7,
+      "CenterY": 150.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_9",
+      "CenterX": 443.4,
+      "CenterY": 119.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_10",
+      "CenterX": -142.7,
+      "CenterY": 105.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_11",
+      "CenterX": -60.6,
+      "CenterY": 38.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_12",
+      "CenterX": 195.2,
+      "CenterY": 7.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Moss Creeper#2349_13",
+      "CenterX": 128.0,
+      "CenterY": -14.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_0",
+      "CenterX": 98.1,
+      "CenterY": -658.7,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_1",
+      "CenterX": 79.4,
+      "CenterY": -753.9,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_2",
+      "CenterX": -230.4,
+      "CenterY": -767.9,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_3",
+      "CenterX": -348.0,
+      "CenterY": -829.5,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_4",
+      "CenterX": 94.4,
+      "CenterY": -857.5,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_5",
+      "CenterX": 101.8,
+      "CenterY": -955.5,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_6",
+      "CenterX": -165.1,
+      "CenterY": -1028.3,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_7",
+      "CenterX": 187.7,
+      "CenterY": -1089.9,
+      "Radius": 19.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_8",
+      "CenterX": 187.7,
+      "CenterY": -742.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_9",
+      "CenterX": -116.6,
+      "CenterY": -781.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_10",
+      "CenterX": -271.5,
+      "CenterY": -910.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_11",
+      "CenterX": 172.8,
+      "CenterY": -977.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_12",
+      "CenterX": -282.7,
+      "CenterY": -997.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_13",
+      "CenterX": -56.8,
+      "CenterY": -1053.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_14",
+      "CenterX": 114.9,
+      "CenterY": -1120.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_15",
+      "CenterX": 208.2,
+      "CenterY": -1173.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Moss Creeper#2350_16",
+      "CenterX": -329.4,
+      "CenterY": -1232.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gray Bear#2351_0",
+      "CenterX": 210.1,
+      "CenterY": -669.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Starving Mountain Lion#2384_0",
+      "CenterX": -280.8,
+      "CenterY": -653.1,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Starving Mountain Lion#2384_1",
+      "CenterX": -176.3,
+      "CenterY": -700.7,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Starving Mountain Lion#2384_2",
+      "CenterX": -267.8,
+      "CenterY": -532.7,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Starving Mountain Lion#2384_3",
+      "CenterX": -344.3,
+      "CenterY": -199.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Starving Mountain Lion#2384_4",
+      "CenterX": -355.5,
+      "CenterY": -308.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Starving Mountain Lion#2384_5",
+      "CenterX": -155.8,
+      "CenterY": -457.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Starving Mountain Lion#2384_6",
+      "CenterX": -335.0,
+      "CenterY": -490.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_0",
+      "CenterX": -25.1,
+      "CenterY": -137.9,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_1",
+      "CenterX": -114.7,
+      "CenterY": -56.7,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_2",
+      "CenterX": 64.5,
+      "CenterY": -59.5,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_3",
+      "CenterX": -88.6,
+      "CenterY": -227.5,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_4",
+      "CenterX": -172.6,
+      "CenterY": -291.9,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_5",
+      "CenterX": 169.0,
+      "CenterY": -65.1,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_6",
+      "CenterX": 553.6,
+      "CenterY": -1392.3,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_7",
+      "CenterX": -215.5,
+      "CenterY": -345.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_8",
+      "CenterX": 34.6,
+      "CenterY": -415.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_9",
+      "CenterX": 96.2,
+      "CenterY": -591.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_10",
+      "CenterX": 592.8,
+      "CenterY": -1028.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_11",
+      "CenterX": 383.7,
+      "CenterY": -1291.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Lion#2406_12",
+      "CenterX": 413.6,
+      "CenterY": -1543.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_0",
+      "CenterX": 1057.6,
+      "CenterY": -661.5,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_1",
+      "CenterX": 923.2,
+      "CenterY": -709.1,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_2",
+      "CenterX": 1027.7,
+      "CenterY": -305.9,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_3",
+      "CenterX": 58.9,
+      "CenterY": -476.7,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_4",
+      "CenterX": 506.9,
+      "CenterY": -1316.7,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_5",
+      "CenterX": 383.7,
+      "CenterY": -1537.9,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_6",
+      "CenterX": -81.1,
+      "CenterY": -81.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_7",
+      "CenterX": -181.9,
+      "CenterY": -255.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_8",
+      "CenterX": -223.0,
+      "CenterY": -325.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_9",
+      "CenterX": -81.1,
+      "CenterY": -331.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_10",
+      "CenterX": -6.4,
+      "CenterY": -440.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_11",
+      "CenterX": 1057.6,
+      "CenterY": -485.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_12",
+      "CenterX": 1137.9,
+      "CenterY": -490.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_13",
+      "CenterX": -51.2,
+      "CenterY": -585.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_14",
+      "CenterX": 889.6,
+      "CenterY": -790.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_15",
+      "CenterX": 546.1,
+      "CenterY": -1087.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_16",
+      "CenterX": 512.5,
+      "CenterY": -1411.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_17",
+      "CenterX": 589.1,
+      "CenterY": -1495.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Hulking Mountain Lion#2407_18",
+      "CenterX": 288.5,
+      "CenterY": -1546.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crushridge Plunderer#2416_0",
+      "CenterX": 484.5,
+      "CenterY": -258.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Grel'borg the Miser#2417_0",
+      "CenterX": 484.5,
+      "CenterY": -213.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Targ#2420_0",
+      "CenterX": 512.5,
+      "CenterY": -325.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Muckrake#2421_0",
+      "CenterX": 626.4,
+      "CenterY": -300.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Glommus#2422_0",
+      "CenterX": 719.7,
+      "CenterY": -322.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Aliden Perenolde#2423_0",
+      "CenterX": 1227.5,
+      "CenterY": -317.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Jailor Borhuin#2431_0",
+      "CenterX": 704.8,
+      "CenterY": -949.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Drunken Footpad#2440_0",
+      "CenterX": 221.3,
+      "CenterY": -868.7,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Skhowl#2452_0",
+      "CenterX": 318.4,
+      "CenterY": -406.7,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Skhowl#2452_1",
+      "CenterX": 378.1,
+      "CenterY": -34.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Skhowl#2452_2",
+      "CenterX": 281.0,
+      "CenterY": -73.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Skhowl#2452_3",
+      "CenterX": 538.6,
+      "CenterY": -95.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Skhowl#2452_4",
+      "CenterX": 792.5,
+      "CenterY": -291.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Skhowl#2452_5",
+      "CenterX": 378.1,
+      "CenterY": -479.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lo'Grosh#2453_0",
+      "CenterX": 897.1,
+      "CenterY": -546.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lo'Grosh#2453_1",
+      "CenterX": 624.5,
+      "CenterY": -675.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Nancy Vishas#3984_0",
+      "CenterX": 887.7,
+      "CenterY": -121.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Frostmaw#4504_0",
+      "CenterX": 245.6,
+      "CenterY": -266.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cyclonian#6239_0",
+      "CenterX": 340.8,
+      "CenterY": -1465.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}
