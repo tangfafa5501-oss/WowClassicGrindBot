@@ -1,0 +1,12 @@
+[
+  {
+    "Generate": {
+      "Name": "Universal Current Zone",
+      "Mode": "Wander",
+      "Focus": "Density"
+    },
+    "SideActivityRequirements": [
+      "PathDist <= 40"
+    ]
+  }
+]

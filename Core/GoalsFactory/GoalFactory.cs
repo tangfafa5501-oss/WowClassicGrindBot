@@ -184,6 +184,7 @@ public static class GoalFactory
             }
 
             services.AddScoped<GoapGoal, WalkToCorpseGoal>();
+            services.AddScoped<GoapGoal, GoToPointGoal>();
             services.AddScoped<GoapGoal, PullTargetGoal>();
             services.AddScoped<GoapGoal, ApproachTargetGoal>();
             AddFleeGoal(services, classConfig);
@@ -425,14 +426,6 @@ public static class GoalFactory
 
         setting.Path = DeserializeObject<Vector3[]>(
             ReadAllText(setting.PathFilename))!;
-
-        // TODO: there could be saved user routes where
-        //       the Z component not 0
-        for (int i = 0; i < setting.Path.Length; i++)
-        {
-            if (setting.Path[i].Z != 0)
-                setting.Path[i].Z = 0;
-        }
 
         if (setting.PathReduceSteps)
         {

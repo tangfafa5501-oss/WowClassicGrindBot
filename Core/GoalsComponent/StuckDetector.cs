@@ -17,7 +17,7 @@ public sealed partial class StuckDetector
 {
     private const float MIN_RANGE_DIFF = 1f;
     private const float MAX_RANGE = 999999;
-    private const double UNSTUCK_AFTER_MS = 2000;
+    private const double UNSTUCK_AFTER_MS = 4000;
     private const double ACTION_STUCK_TIME = 3000;
 
     /// <summary>
@@ -54,6 +54,7 @@ public sealed partial class StuckDetector
     private long bestTime;
 
     public double ActionDurationMs => GetElapsedTime(startTime).TotalMilliseconds;
+    public int AttemptCount => attemptCount;
     private double UnstuckMs => GetElapsedTime(attemptTime).TotalMilliseconds;
 
     public bool IsMoving => bits.Moving();
@@ -82,18 +83,27 @@ public sealed partial class StuckDetector
         Reset();
     }
 
-    public void SetTargetLocation(Vector3 worldTarget)
+    public void SetTargetLocation(Vector3 worldTarget, bool resetUnreachable = true)
     {
         if (this.worldTarget != worldTarget)
         {
             this.worldTarget = worldTarget;
 
             // A different destination is a genuinely fresh attempt, so the unreachable
-            // verdict goes with it.
+            // verdict goes with it. Recalculating a spline to the same waypoint passes
+            // resetUnreachable=false so the 20s unreachable clock survives repaths.
             Reset();
 
-            bestDistance = MAX_RANGE;
-            bestTime = GetTimestamp();
+            if (resetUnreachable)
+            {
+                bestDistance = MAX_RANGE;
+                bestTime = GetTimestamp();
+            }
+            else if (bestDistance >= MAX_RANGE)
+            {
+                bestDistance = playerReader.WorldPos.WorldDistanceXYTo(worldTarget);
+                bestTime = GetTimestamp();
+            }
         }
     }
 
@@ -121,16 +131,9 @@ public sealed partial class StuckDetector
 
         if (UnstuckMs < UNSTUCK_AFTER_MS)
         {
-            // Rate limit, because this branch cannot be trusted to be entered
-            // slowly. A spline advances its lookahead every tick and re-seeds
-            // SetTargetLocation with it, which Resets attemptTime - so UnstuckMs
-            // restarts before it ever reaches UNSTUCK_AFTER_MS. The ladder then
-            // never escalates past attempt 0, never logs, and this jump fires on
-            // every single frame: the character pogo-jumps in place and the
-            // spacebar looks stuck down.
-            if (!bits.Flying() && !input.Jump.OnCooldown())
-                input.PressJump(token);
-
+            // Wait for the full UNSTUCK_AFTER_MS (2s) threshold before jumping;
+            // otherwise startup pivots where bits.Moving() is momentarily false
+            // silently pogo-jump in place before the character is actually stuck.
             return;
         }
 
@@ -139,24 +142,23 @@ public sealed partial class StuckDetector
 
         if (attemptCount == 1)
         {
+            // Light: jump in place
             LogUnstuckJump(logger, attemptCount);
-
             if (!bits.Flying())
                 input.PressJump(token);
-
             return;
         }
 
         if (attemptCount == 2)
         {
+            // Moderate: back up and sidestep around narrow obstacles (poles, trees, scarecrows, signposts)
+            // instead of jumping forward into the same vertical obstacle.
             LogUnstuckNudge(logger, attemptCount);
-
-            if (!bits.Flying())
-                input.PressJump(token);
-
-            int nudgeDuration = Random.Shared.Next(200) + 200;
-            input.PressFixed(input.ForwardKey, nudgeDuration, token);
-
+            stopMoving.Stop();
+            input.PressFixed(input.BackwardKey, 350, token);
+            ConsoleKey strafeKey = Random.Shared.Next(2) == 0 ? input.StrafeLeftKey : input.StrafeRightKey;
+            input.PressFixed(strafeKey, 700, token);
+            input.PressFixed(input.ForwardKey, 300, token);
             return;
         }
 

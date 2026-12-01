@@ -1,0 +1,31 @@
+{
+  "ClassName": "Warrior",
+  "Mode": "AttendedGather",
+  "KeyboardOnly": true,
+  "Loot": false,
+  "Skin": false,
+  "TargetNeutral": false,
+  "Paths": [
+    {
+      "PathFilename": "WalkTest_AbbeyTop.json",
+      "UIMapId": 1429,
+      "PathThereAndBack": false,
+      "PathReduceSteps": false
+    }
+  ],
+  "Pull": { "Sequence": [] },
+  "Combat": {
+    "Sequence": [
+      {
+        "Name": "Attack",
+        "Key": "1",
+        "BaseAction": true,
+        "Requirements": ["InMeleeRange", "!AutoAttacking"],
+        "Cooldown": 1500
+      }
+    ]
+  },
+  "Adhoc": { "Sequence": [] },
+  "Wait": { "Sequence": [] },
+  "Parallel": { "Sequence": [] }
+}

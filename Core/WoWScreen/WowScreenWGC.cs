@@ -58,7 +58,8 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
     public Rectangle ScreenRect => screenRect;
     private Rectangle screenRect;
 
-    public Image<Bgra32> ScreenImage { get; init; }
+    public Image<Bgra32> ScreenImage { get; private set; }
+    private readonly Lock screenImageLock = new();
 
     private readonly SixLabors.ImageSharp.Configuration ContiguousJpegConfiguration
         = new(new JpegConfigurationModule()) { PreferContiguousImageBuffers = true };
@@ -97,6 +98,7 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
 
     // Double-buffer: WGC writes async, Update() reads
     private readonly Lock frameLock = new();
+    private readonly Lock updateLock = new();
     private ID3D11Texture2D? writeStagingTexture;
     private ID3D11Texture2D? readStagingTexture;
     private SizeInt32 stagingTextureSize;
@@ -123,9 +125,11 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
     private Point clientOffset;
 
     // IAddonDataProvider
+    private readonly Lock addonImageLock = new();
     private SixLabors.ImageSharp.Size addonSize;
     private DataFrame[] frames = null!;
     private Image<Bgra32> addonImage = null!;
+    private long lastAddonResyncTick;
 
     public int[] Data { get; private set; } = [];
     public StringBuilder TextBuilder { get; } = new(3);
@@ -232,17 +236,26 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
 
             using (frameLock.EnterScope())
             {
-                SizeInt32 contentSize = frame.ContentSize;
-
-                // Recreate staging textures only when frame size changes
-                if (writeStagingTexture == null ||
-                    stagingTextureSize.Width != contentSize.Width ||
-                    stagingTextureSize.Height != contentSize.Height)
+                Texture2DDescription srcDesc = frameTexture.Description;
+                SizeInt32 contentSize = new()
                 {
+                    Width = Math.Min(frame.ContentSize.Width, (int)srcDesc.Width),
+                    Height = Math.Min(frame.ContentSize.Height, (int)srcDesc.Height)
+                };
+
+                // Recreate staging textures only when frame texture size changes.
+                // Never dispose readStagingTexture while Update() holds it mapped!
+                if (writeStagingTexture == null ||
+                    stagingTextureSize.Width != (int)srcDesc.Width ||
+                    stagingTextureSize.Height != (int)srcDesc.Height)
+                {
+                    if (processingFrame)
+                        return;
+
                     writeStagingTexture?.Dispose();
                     readStagingTexture?.Dispose();
 
-                    Texture2DDescription desc = frameTexture.Description;
+                    Texture2DDescription desc = srcDesc;
                     desc.Usage = ResourceUsage.Staging;
                     desc.BindFlags = BindFlags.None;
                     desc.CPUAccessFlags = CpuAccessFlags.Read;
@@ -250,7 +263,8 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
 
                     writeStagingTexture = device.CreateTexture2D(desc);
                     readStagingTexture = device.CreateTexture2D(desc);
-                    stagingTextureSize = contentSize;
+                    stagingTextureSize = new SizeInt32 { Width = (int)srcDesc.Width, Height = (int)srcDesc.Height };
+                    hasNewFrame = false;
                 }
 
                 deviceContext.CopyResource(writeStagingTexture, frameTexture);
@@ -268,7 +282,7 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
                         gpuTextureSize.Width != gpuCopyWidth ||
                         gpuTextureSize.Height != gpuCopyHeight)
                     {
-                        Texture2DDescription gpuDesc = frameTexture.Description;
+                        Texture2DDescription gpuDesc = srcDesc;
                         gpuDesc.Width = (uint)gpuCopyWidth;
                         gpuDesc.Height = (uint)gpuCopyHeight;
                         gpuDesc.Usage = ResourceUsage.Default;
@@ -301,10 +315,10 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
                 if (!processingFrame)
                 {
                     (writeStagingTexture, readStagingTexture) = (readStagingTexture, writeStagingTexture);
+                    latestFrameSize = contentSize;
+                    hasNewFrame = true;
                 }
 
-                latestFrameSize = contentSize;
-                hasNewFrame = true;
                 successfulFrameCount++;
             }
 
@@ -395,15 +409,35 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
         if (deviceRemoved)
             return;
 
+        using (updateLock.EnterScope())
+        {
+            UpdateCore();
+        }
+    }
+
+    [SkipLocalsInit]
+    private void UpdateCore()
+    {
         // Get latest window rect
         GetRectangle(out Rectangle newRect);
 
-        // Handle window resize
-        if (newRect.Width != screenRect.Width || newRect.Height != screenRect.Height)
+        // Handle window resize safely (reallocate ScreenImage to prevent CopyRegion ArgumentOutOfRangeException)
+        if (newRect.Width > 0 && newRect.Height > 0 &&
+            (newRect.Width != screenRect.Width || newRect.Height != screenRect.Height))
         {
             screenRect = newRect;
             clientOffset = NativeMethods.GetClientAreaOffset(process.MainWindowHandle);
+            using (screenImageLock.EnterScope())
+            {
+                if (ScreenImage.Width != screenRect.Width || ScreenImage.Height != screenRect.Height)
+                {
+                    Image<Bgra32> oldImage = ScreenImage;
+                    ScreenImage = new(ContiguousJpegConfiguration, screenRect.Width, screenRect.Height);
+                    oldImage.Dispose();
+                }
+            }
             RecreateFramePool();
+            return;
         }
 
         ID3D11Texture2D? frameToProcess;
@@ -416,8 +450,19 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
 
             processingFrame = true;
             frameToProcess = readStagingTexture;
-            frameSize = latestFrameSize;
+            Texture2DDescription texDesc = frameToProcess.Description;
+            frameSize = new SizeInt32
+            {
+                Width = Math.Min(latestFrameSize.Width, (int)texDesc.Width),
+                Height = Math.Min(latestFrameSize.Height, (int)texDesc.Height)
+            };
             hasNewFrame = false;
+        }
+
+        if (frameSize.Width <= 0 || frameSize.Height <= 0)
+        {
+            using (frameLock.EnterScope()) { processingFrame = false; }
+            return;
         }
 
         try
@@ -426,6 +471,9 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
             try
             {
                 int rowPitch = (int)resource.RowPitch;
+                if (rowPitch <= 0 || rowPitch < frameSize.Width * Bgra32Size)
+                    return;
+
                 ReadOnlySpan<byte> fullFrame = resource.AsSpan(frameSize.Height * rowPitch);
 
 #if SAVE_RAW_FRAME
@@ -508,11 +556,15 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
 
         try
         {
-            SizeInt32 size = new()
+            SizeInt32 size = captureItem.Size;
+            if (size.Width <= 0 || size.Height <= 0)
             {
-                Width = screenRect.Width,
-                Height = screenRect.Height
-            };
+                size = new()
+                {
+                    Width = screenRect.Width + (clientOffset.X * 2),
+                    Height = screenRect.Height + clientOffset.Y + clientOffset.X
+                };
+            }
 
             framePool.Recreate(
                 winrtDevice,
@@ -520,7 +572,7 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
                 2,
                 size);
 
-            LogFramePoolRecreated(logger, screenRect.Width, screenRect.Height);
+            LogFramePoolRecreated(logger, size.Width, size.Height);
         }
         catch (Exception ex)
         {
@@ -531,37 +583,242 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
     [SkipLocalsInit]
     private void UpdateAddonImage(ReadOnlySpan<byte> fullFrame, int rowPitch, SizeInt32 frameSize)
     {
-        if (!addonImage.DangerousTryGetSinglePixelMemory(out Memory<Bgra32> memory))
-            return;
+        using (addonImageLock.EnterScope())
+        {
+            // Check whether current calibrated DataFrame sentinel pixels still align with live window size/titlebar.
+            // If user maximizes/resizes WoW (e.g., 1417x827 -> 2560x1494), auto-resync directly from raw BGRA32!
+            bool sentinelsOk = false;
+            if (frames.Length > 2 && RegionFitsInFrame(clientOffset.X, clientOffset.Y, addonSize.Width, addonSize.Height, frameSize))
+            {
+                DataFrame f0 = frames[0];
+                DataFrame fLast = frames[^1];
+                int o0 = (clientOffset.Y + f0.Y) * rowPitch + (clientOffset.X + f0.X) * Bgra32Size;
+                int oL = (clientOffset.Y + fLast.Y) * rowPitch + (clientOffset.X + fLast.X) * Bgra32Size;
+                sentinelsOk =
+                    fullFrame[o0] == 0 && fullFrame[o0 + 1] == 0 && fullFrame[o0 + 2] == 0 &&
+                    fullFrame[oL] == 129 && fullFrame[oL + 1] == 132 && fullFrame[oL + 2] == 30;
+                // Also detect 1px black separator misalignment on cell 4 (mapId) when player coords (cell 1 & 2) are active!
+                if (sentinelsOk && frames.Length > 5)
+                {
+                    DataFrame f1 = frames[1];
+                    DataFrame f2 = frames[2];
+                    DataFrame f4 = frames[4];
+                    int o1 = (clientOffset.Y + f1.Y) * rowPitch + (clientOffset.X + f1.X) * Bgra32Size;
+                    int o2 = (clientOffset.Y + f2.Y) * rowPitch + (clientOffset.X + f2.X) * Bgra32Size;
+                    int o4 = (clientOffset.Y + f4.Y) * rowPitch + (clientOffset.X + f4.X) * Bgra32Size;
+                    bool hasCoords = (fullFrame[o1] | fullFrame[o1 + 1] | fullFrame[o1 + 2]) != 0 &&
+                                     (fullFrame[o2] | fullFrame[o2 + 1] | fullFrame[o2 + 2]) != 0;
+                    bool mapZero = (fullFrame[o4] | fullFrame[o4 + 1] | fullFrame[o4 + 2]) == 0;
+                    if (hasCoords && mapZero)
+                    {
+                        sentinelsOk = false;
+                    }
+                }
+            }
 
-        // WGC captures full window including title bar/borders, offset to client area
-        if (!RegionFitsInFrame(clientOffset.X, clientOffset.Y, addonSize.Width, addonSize.Height, frameSize))
-            return;
+            if (!sentinelsOk)
+            {
+                long nowTick = Environment.TickCount64;
+                if (nowTick - lastAddonResyncTick >= 500)
+                {
+                    lastAddonResyncTick = nowTick;
+                    TryAutoResyncDataFrames(fullFrame, rowPitch, frameSize);
+                }
+            }
 
-        Span<byte> dest = MemoryMarshal.Cast<Bgra32, byte>(memory.Span);
-        ScreenCaptureHelper.CopyRegion(fullFrame, rowPitch, clientOffset.X, clientOffset.Y, dest, addonSize.Width, addonSize.Height);
+            if (!addonImage.DangerousTryGetSinglePixelMemory(out Memory<Bgra32> memory))
+                return;
+
+            // WGC captures full window including title bar/borders, offset to client area
+            if (!RegionFitsInFrame(clientOffset.X, clientOffset.Y, addonSize.Width, addonSize.Height, frameSize))
+                return;
+
+            Span<byte> dest = MemoryMarshal.Cast<Bgra32, byte>(memory.Span);
+            ScreenCaptureHelper.CopyRegion(fullFrame, rowPitch, clientOffset.X, clientOffset.Y, dest, addonSize.Width, addonSize.Height);
 
 #if SAVE_ADDON_IMAGE
-        addonImage.SaveAsJpeg("addon_wgc.jpg");
+            addonImage.SaveAsJpeg("addon_wgc.jpg");
 #endif
+        }
+    }
+
+    private void TryAutoResyncDataFrames(ReadOnlySpan<byte> fullFrame, int rowPitch, SizeInt32 frameSize)
+    {
+        int n = frames.Length;
+        if (n <= 2)
+            return;
+
+        int clientW = frameSize.Width - clientOffset.X;
+        int maxRelY = Math.Min(44, frameSize.Height - clientOffset.Y - 1);
+        int maxRelX = Math.Min(Math.Max(260, (int)(clientW * 0.42)), clientW - 1);
+        if (maxRelY < 1 || maxRelX < 150)
+            return;
+
+        // Locate exact DataToColor last-cell sentinel RGB(30, 132, 129) -> BGRA(129, 132, 30)
+        int minY = int.MaxValue, maxY = -1;
+        int bestRow = -1, bestMinX = -1, bestMaxX = -1, bestRunW = 0;
+
+        for (int ry = 0; ry <= maxRelY; ry++)
+        {
+            int rowBase = (clientOffset.Y + ry) * rowPitch + clientOffset.X * Bgra32Size;
+            int runStart = -1;
+            for (int rx = 100; rx <= maxRelX; rx++)
+            {
+                int o = rowBase + rx * Bgra32Size;
+                bool isLast = fullFrame[o] == 129 && fullFrame[o + 1] == 132 && fullFrame[o + 2] == 30;
+                if (isLast)
+                {
+                    if (runStart < 0) runStart = rx;
+                }
+                else if (runStart >= 0)
+                {
+                    int w = rx - runStart;
+                    if (w >= 2 && w <= 18)
+                    {
+                        if (ry < minY) minY = ry;
+                        if (ry > maxY) maxY = ry;
+                        if (w >= bestRunW)
+                        {
+                            bestRunW = w;
+                            bestRow = ry;
+                            bestMinX = runStart;
+                            bestMaxX = rx - 1;
+                        }
+                    }
+                    runStart = -1;
+                }
+            }
+        }
+
+        if (bestRow < 0 || bestRunW < 2)
+            return;
+
+        int cy = (minY + maxY) / 2;
+        double cxLast = (bestMinX + bestMaxX) / 2.0;
+        int cyBase = (clientOffset.Y + cy) * rowPitch + clientOffset.X * Bgra32Size;
+
+        // Verify sentinel on chosen middle row cy
+        int cxLastInt = (int)Math.Round(cxLast);
+        int oCheckLast = cyBase + cxLastInt * Bgra32Size;
+        if (fullFrame[oCheckLast] != 129 || fullFrame[oCheckLast + 1] != 132 || fullFrame[oCheckLast + 2] != 30)
+        {
+            cy = bestRow;
+            cyBase = (clientOffset.Y + cy) * rowPitch + clientOffset.X * Bgra32Size;
+        }
+
+        // Find cell 0 black run (0,0,0) of width >= max(2, bestRunW - 1), then cell 1 start immediately after it
+        int blackRun = 0;
+        int x1Start = -1;
+        int minBlackW = Math.Max(2, bestRunW - 1);
+        for (int rx = 0; rx <= Math.Min(48, maxRelX); rx++)
+        {
+            int o = cyBase + rx * Bgra32Size;
+            bool isBlack = fullFrame[o] == 0 && fullFrame[o + 1] == 0 && fullFrame[o + 2] == 0;
+            if (isBlack)
+            {
+                blackRun++;
+            }
+            else if (blackRun >= minBlackW)
+            {
+                x1Start = rx;
+                break;
+            }
+            else
+            {
+                blackRun = 0;
+            }
+        }
+
+        if (x1Start < 2)
+            return;
+
+        // Measure actual cell-1 pixel run [x1Start..x1End] so pitch uses exact cell-1 center (never shifted onto 1px black gaps!)
+        int o1s = cyBase + x1Start * Bgra32Size;
+        byte b1 = fullFrame[o1s], g1 = fullFrame[o1s + 1], r1 = fullFrame[o1s + 2];
+        int x1End = x1Start;
+        while (x1End + 1 <= Math.Min(x1Start + 18, maxRelX))
+        {
+            int on = cyBase + (x1End + 1) * Bgra32Size;
+            if (fullFrame[on] == b1 && fullFrame[on + 1] == g1 && fullFrame[on + 2] == r1)
+                x1End++;
+            else
+                break;
+        }
+        double cx1 = (x1Start + x1End) / 2.0;
+        double pitch = (cxLast - cx1) / (n - 2);
+        if (pitch < 2.0 || pitch > 18.0)
+            return;
+
+        double cx0 = cx1 - pitch;
+        int x0Int = Math.Max(0, (int)Math.Round(cx0));
+        int o0 = cyBase + x0Int * Bgra32Size;
+        if (fullFrame[o0] != 0 || fullFrame[o0 + 1] != 0 || fullFrame[o0 + 2] != 0)
+            return;
+
+        DataFrame[] newFrames = new DataFrame[n];
+        int maxXNeeded = 0;
+        for (int i = 0; i < n; i++)
+        {
+            int fx = Math.Clamp((int)Math.Round(cx0 + i * pitch), 0, maxRelX);
+            // Guard against 1-pixel black inter-cell separator at non-integer UI scale (e.g. 1470x858):
+            if (i >= 1 && i < n - 1 && fx > 0 && fx < maxRelX)
+            {
+                int ofx = cyBase + fx * Bgra32Size;
+                bool curBlk = (fullFrame[ofx] | fullFrame[ofx + 1] | fullFrame[ofx + 2]) == 0;
+                if (curBlk)
+                {
+                    int ofL = cyBase + (fx - 1) * Bgra32Size;
+                    int ofR = cyBase + (fx + 1) * Bgra32Size;
+                    bool lNonBlk = (fullFrame[ofL] | fullFrame[ofL + 1] | fullFrame[ofL + 2]) != 0;
+                    bool rNonBlk = (fullFrame[ofR] | fullFrame[ofR + 1] | fullFrame[ofR + 2]) != 0;
+                    if (lNonBlk && rNonBlk)
+                    {
+                        fx = fx + 1;
+                    }
+                }
+            }
+            newFrames[i] = new DataFrame(i, fx, cy);
+            if (fx > maxXNeeded) maxXNeeded = fx;
+        }
+
+        int newW = maxXNeeded + 1;
+        int newH = cy + 1;
+        if (!RegionFitsInFrame(clientOffset.X, clientOffset.Y, newW, newH, frameSize))
+            return;
+
+        Image<Bgra32> oldImg = addonImage;
+        addonSize = new(newW, newH);
+        addonImage = new(ContiguousJpegConfiguration, newW, newH);
+        frames = newFrames;
+        oldImg.Dispose();
+
+        logger.LogInformation(
+            "WowScreenWGC: Auto-resynced {Count} DataFrames for {W}x{H} (y={Y}, x0={X0}, xLast={XLast}, pitch={Pitch:F3})",
+            n, screenRect.Width, screenRect.Height, cy, x0Int, cxLastInt, pitch);
     }
 
     [SkipLocalsInit]
     private void UpdateScreenImage(ReadOnlySpan<byte> fullFrame, int rowPitch, SizeInt32 frameSize)
     {
-        if (!ScreenImage.DangerousTryGetSinglePixelMemory(out Memory<Bgra32> memory))
-            return;
+        using (screenImageLock.EnterScope())
+        {
+            if (ScreenImage.Width != screenRect.Width || ScreenImage.Height != screenRect.Height)
+                return;
 
-        // Copy client area (offset past title bar/borders)
-        if (!RegionFitsInFrame(clientOffset.X, clientOffset.Y, screenRect.Width, screenRect.Height, frameSize))
-            return;
+            if (!ScreenImage.DangerousTryGetSinglePixelMemory(out Memory<Bgra32> memory))
+                return;
 
-        Span<byte> dest = MemoryMarshal.Cast<Bgra32, byte>(memory.Span);
-        ScreenCaptureHelper.CopyRegion(fullFrame, rowPitch, clientOffset.X, clientOffset.Y, dest, screenRect.Width, screenRect.Height);
+            // Copy client area (offset past title bar/borders)
+            if (!RegionFitsInFrame(clientOffset.X, clientOffset.Y, screenRect.Width, screenRect.Height, frameSize))
+                return;
+
+            Span<byte> dest = MemoryMarshal.Cast<Bgra32, byte>(memory.Span);
+            ScreenCaptureHelper.CopyRegion(fullFrame, rowPitch, clientOffset.X, clientOffset.Y, dest, screenRect.Width, screenRect.Height);
 
 #if SAVE_SCREEN_IMAGE
-        ScreenImage.SaveAsJpeg("screen_wgc.jpg");
+            ScreenImage.SaveAsJpeg("screen_wgc.jpg");
 #endif
+        }
     }
 
     [SkipLocalsInit]
@@ -593,10 +850,13 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
 
     public void UpdateData()
     {
-        if (frames.Length <= 2)
-            return;
+        using (addonImageLock.EnterScope())
+        {
+            if (frames.Length <= 2)
+                return;
 
-        IAddonDataProvider.InternalUpdate(addonImage, frames, Data);
+            IAddonDataProvider.InternalUpdate(addonImage, frames, Data);
+        }
     }
 
     public void PostProcess()

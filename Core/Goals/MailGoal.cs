@@ -331,10 +331,17 @@ public sealed partial class MailGoal : GoapGoal, IGoapEventListener, IRouteProvi
 
     private void CloseMailbox(bool success = false)
     {
-        // Deselect input box and Close MailboxFrame
-        input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
-        input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
-        wait.Update();
+        // Only send Escape while MailFrame is actually open so we never pop up GameMenuFrame.
+        if (bits.MailFrameShown())
+        {
+            input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
+            wait.Update();
+        }
+        if (bits.MailFrameShown())
+        {
+            input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
+            wait.Update();
+        }
 
         mailState = MailState.Finished;
 

@@ -15,5 +15,5 @@ public static class Loot
 
     public const int LOOT_PER_ITEM_TIME_MS = 1000;
 
-    public const int RESET_UPDATE_COUNT = 5;
+    public const int RESET_UPDATE_COUNT = 2;
 }

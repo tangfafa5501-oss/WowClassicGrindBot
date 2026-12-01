@@ -30,17 +30,18 @@ local GetActionInfo = GetActionInfo
 local GetMacroSpell = GetMacroSpell
 local GetSpellPowerCost = DataToColor.GetSpellPowerCost
 local GetSpellCastTime = DataToColor.GetSpellCastTime
-local GetSpellBaseCooldown = GetSpellBaseCooldown
+local GetSpellBaseCooldown = DataToColor.GetSpellBaseCooldown
 local GetInventoryItemLink = GetInventoryItemLink
-local IsSpellInRange = IsSpellInRange
-local GetSpellInfo = GetSpellInfo
-local GetActionCooldown = GetActionCooldown
-local IsUsableItem = IsUsableItem or C_Item.IsUsableItem
+local IsSpellInRange = DataToColor.IsSpellInRange
+local GetSpellInfo = DataToColor.GetSpellInfo
+local GetActionCooldown = DataToColor.GetActionCooldown
+local IsUsableItem = IsUsableItem or (C_Item and C_Item.IsUsableItem)
 local IsUsableAction = IsUsableAction
 local IsCurrentAction = IsCurrentAction
 local IsAutoRepeatAction = IsAutoRepeatAction
 
-local IsUsableSpell = IsUsableSpell or C_Spell.IsUsableSpell
+local IsUsableSpell = DataToColor.IsUsableSpell
+local GetItemSpell = DataToColor.GetItemSpell
 
 local GetNumSkillLines = GetNumSkillLines
 local GetSkillLineInfo = GetSkillLineInfo
@@ -49,7 +50,7 @@ local UnitIsGhost = UnitIsGhost
 local C_DeathInfo = C_DeathInfo
 local UnitAttackSpeed = UnitAttackSpeed
 local UnitRangedDamage = UnitRangedDamage
-local UnitBuff = UnitBuff
+local UnitBuff = DataToColor.UnitBuff
 
 local GameMenuFrame = GameMenuFrame
 local LootFrame = LootFrame
@@ -89,12 +90,13 @@ local GetMirrorTimerInfo = GetMirrorTimerInfo
 local IsMounted = IsMounted
 local IsInGroup = IsInGroup
 
-local IsAutoRepeatSpell = IsAutoRepeatSpell
-local IsCurrentSpell = IsCurrentSpell
+local IsAutoRepeatSpell = DataToColor.IsAutoRepeatSpell
+local IsCurrentSpell = DataToColor.IsCurrentSpell
 local UnitIsVisible = UnitIsVisible
 local GetPetHappiness = GetPetHappiness
 
-local ammoSlot = GetInventorySlotInfo("AmmoSlot")
+local ammoOk, ammoSlotVal = pcall(GetInventorySlotInfo, "AmmoSlot")
+local ammoSlot = ammoOk and ammoSlotVal or nil
 
 local spellRangeNameCache = {}
 local spellRangeUnitNameCache = {}
@@ -203,7 +205,7 @@ function DataToColor:Bits3()
         (DataToColor:SpellBookFrameOpen() and 2 or 0) ^ 14 +
         (DataToColor:FriendsFrameOpen() and 2 or 0) ^ 15 +
         (DataToColor:TrainerFrameShown() and 2 or 0) ^ 16 +
-        (MerchantFrame:IsShown() and 2 or 0) ^ 17 +
+        (((DataToColor.merchantOpen == true) or (MerchantFrame and MerchantFrame:IsShown())) and 2 or 0) ^ 17 +
         (DataToColor:PetCanPull() and 2 or 0) ^ 18
 end
 
@@ -337,6 +339,7 @@ end
 -- Uses cached aura data to avoid UnitBuff/UnitDebuff string allocations
 function DataToColor:getAuraMaskForClass(func, unitId, tbl)
     local mask = 0
+    local IsSecret = DataToColor.IsSecret
     -- Determine if we're looking for buffs or debuffs based on the function
     local isBuff = (func == UnitBuff)
     local k, v = next(tbl)
@@ -346,12 +349,22 @@ function DataToColor:getAuraMaskForClass(func, unitId, tbl)
             if not name then
                 break
             end
-            if v[texture] or find(name, v[1]) then
+            local okTex = texture ~= nil and not IsSecret(texture) and v[texture]
+            local okName = type(name) == "string" and not IsSecret(name) and
+                ((v[1] and find(name, v[1])) or (type(v[2]) == "string" and find(name, v[2])))
+            if okTex or okName then
                 mask = mask + (2 ^ k)
                 break
             end
         end
         k, v = next(tbl, k)
+    end
+    -- Forever 1.60.1 combat-secret fallback: preserve Battle Shout (bit 10) for 165s after cast
+    if isBuff and unitId == DataToColor.C.unitPlayer and DataToColor.C.CHARACTER_CLASS == "WARRIOR" then
+        local untilT = DataToColor.selfBattleShoutUntil
+        if untilT and GetTime() < untilT and band(mask, 1024) == 0 then
+            mask = mask + 1024
+        end
     end
     return mask
 end
@@ -359,6 +372,7 @@ end
 -- Uses cached aura data to avoid UnitBuff/UnitDebuff string allocations
 function DataToColor:populateAuraTimer(func, unitId, queue)
     local count = 0
+    local IsSecret = DataToColor.IsSecret
 
     self._existingAuras = self._existingAuras or {}
     local existingAuras = self._existingAuras
@@ -381,8 +395,11 @@ function DataToColor:populateAuraTimer(func, unitId, queue)
         end
         count = i
 
-        if queue then
+        if queue and texture ~= nil and not IsSecret(texture) and type(texture) == "number" and texture > 0 then
             existingAuras[texture] = true
+
+            if IsSecret(duration) or type(duration) ~= "number" then duration = 0 end
+            if IsSecret(expirationTime) or type(expirationTime) ~= "number" then expirationTime = 0 end
 
             if duration == 0 then
                 expirationTime = GetTime() + 14400 -- 4 hours - anything above considered unlimited duration
@@ -392,7 +409,7 @@ function DataToColor:populateAuraTimer(func, unitId, queue)
             if not queue:exists(texture) then
                 queue:set(texture, expirationTime)
                 --DataToColor:Print(texture, " aura added ", expirationTime)
-            elseif not queue:isDirty(texture) and queue:value(texture) < expirationTime then
+            elseif not queue:isDirty(texture) and (queue:value(texture) or 0) < expirationTime then
                 queue:set(texture, expirationTime)
                 --DataToColor:Print(texture, " aura updated ", expirationTime)
             end
@@ -443,9 +460,11 @@ function DataToColor:GetTargetName(partition)
 end
 
 function DataToColor:CastingInfoSpellId(unitId)
-    local _, _, _, startTime, endTime, _, _, _, spellID = DataToColor.UnitCastingInfo(unitId)
-
-    if spellID then
+    local IsSecret = DataToColor.IsSecret
+    local ok, _, _, _, startTime, endTime, _, _, _, spellID = pcall(DataToColor.UnitCastingInfo, unitId)
+    if ok and spellID and not IsSecret(spellID) and type(spellID) == "number" then
+        if IsSecret(startTime) or type(startTime) ~= "number" then startTime = 0 end
+        if IsSecret(endTime) or type(endTime) ~= "number" then endTime = 0 end
         if unitId == DataToColor.C.unitPlayer and startTime ~= DataToColor.lastCastStartTime then
             DataToColor.lastCastStartTime = startTime
             DataToColor.lastCastEndTime = endTime
@@ -455,15 +474,17 @@ function DataToColor:CastingInfoSpellId(unitId)
         return spellID
     end
 
-    local _, _, _, startTime, endTime, _, _, spellID = DataToColor.UnitChannelInfo(unitId)
-    if spellID then
-        if unitId == DataToColor.C.unitPlayer and startTime ~= DataToColor.lastCastStartTime then
-            DataToColor.lastCastStartTime = startTime
-            DataToColor.lastCastEndTime = endTime
+    local ok2, _, _, _, startTime2, endTime2, _, _, spellID2 = pcall(DataToColor.UnitChannelInfo, unitId)
+    if ok2 and spellID2 and not IsSecret(spellID2) and type(spellID2) == "number" then
+        if IsSecret(startTime2) or type(startTime2) ~= "number" then startTime2 = 0 end
+        if IsSecret(endTime2) or type(endTime2) ~= "number" then endTime2 = 0 end
+        if unitId == DataToColor.C.unitPlayer and startTime2 ~= DataToColor.lastCastStartTime then
+            DataToColor.lastCastStartTime = startTime2
+            DataToColor.lastCastEndTime = endTime2
             DataToColor.CastNum = DataToColor.CastNum + 1
-            DataToColor.RebuildCastingActionCache(spellID)
+            DataToColor.RebuildCastingActionCache(spellID2)
         end
-        return spellID
+        return spellID2
     end
 
     if unitId == DataToColor.C.unitPlayer then
@@ -477,8 +498,31 @@ end
 --
 
 function DataToColor:getRange()
-    local min, max = Range:GetRange(DataToColor.C.unitTarget)
-    return (max or 0) * 1000 + (min or 0)
+    local IsSecret = DataToColor.IsSecret
+    local ok, minR, maxR = pcall(Range.GetRange, Range, DataToColor.C.unitTarget)
+    if not ok then
+        minR, maxR = 0, 0
+    end
+    if IsSecret(minR) or type(minR) ~= "number" then minR = 0 end
+    if IsSecret(maxR) or type(maxR) ~= "number" then maxR = 0 end
+    -- Forever 1.60.1 in-combat fallback when CheckInteractDistance is disabled in lockdown:
+    -- check melee spell/action range directly if LibRangeCheck returned 0.
+    if maxR == 0 and DataToColor.IsForever and DataToColor.IsForever() and
+        DataToColor.SafeFlag(UnitExists, DataToColor.C.unitTarget) == true and
+        DataToColor.SafeFlag(UnitCanAttack, DataToColor.C.unitPlayer, DataToColor.C.unitTarget) == true then
+        local inMelee = false
+        for _, slot in ipairs({ 74, 2, 73, 1 }) do
+            local okA, rA = pcall(IsActionInRange, slot)
+            if okA and not IsSecret(rA) and (rA == 1 or rA == true) then
+                inMelee = true
+                break
+            end
+        end
+        if inMelee then
+            return 5000 -- min=0, max=5 (InMeleeRange)
+        end
+    end
+    return maxR * 1000 + minR
 end
 
 
@@ -498,8 +542,9 @@ function DataToColor:populateActionbarCost(slot)
         if costTable then
             for order, costInfo in ipairs(costTable) do
                 -- cost negative means it produces that type of powertype...
-                if costInfo.cost > 0 then
-                    local meta = 100000 * slot + 10000 * order + costInfo.type + offsetEnumPowerType
+                if costInfo and not DataToColor.IsSecret(costInfo.cost) and type(costInfo.cost) == "number" and costInfo.cost > 0 then
+                    local ptype = (not DataToColor.IsSecret(costInfo.type) and type(costInfo.type) == "number") and costInfo.type or 0
+                    local meta = 100000 * slot + 10000 * order + ptype + offsetEnumPowerType
                     --print(slot, actionType, order, costInfo.type, costInfo.cost, GetSpellLink(id), meta)
                     DataToColor.actionBarCostQueue:set(meta, costInfo.cost)
                     found = true
@@ -564,6 +609,9 @@ function DataToColor:populateActionbarCastTime(slot)
         isItem = true
     end
 
+    if DataToColor.IsSecret(castTime) or type(castTime) ~= "number" then
+        castTime = 0
+    end
     if castTime > CASTTIME_MAX then
         castTime = CASTTIME_MAX
     end
@@ -603,11 +651,13 @@ end
 
 function DataToColor:areSpellsInRange()
     local inRange = 0
+    local IsSecret = DataToColor.IsSecret
     local targetCount = #DataToColor.S.spellInRangeTarget
     for i = 1, targetCount do
         local spellName = spellRangeNameCache[i]
         if spellName then
-            if IsSpellInRange(spellName, DataToColor.C.unitTarget) == 1 then
+            local ok, res = pcall(IsSpellInRange, spellName, DataToColor.C.unitTarget)
+            if ok and not IsSecret(res) and (res == 1 or res == true) then
                 inRange = inRange + (2 ^ (i - 1))
             end
         end
@@ -617,17 +667,22 @@ function DataToColor:areSpellsInRange()
         local data = DataToColor.S.spellInRangeUnit[i]
         local spellName = spellRangeUnitNameCache[i]
         local unit = data[2]
-        if spellName and IsSpellInRange(spellName, unit) == 1 then
-            inRange = inRange + (2 ^ (targetCount + i - 1))
+        if spellName then
+            local ok, res = pcall(IsSpellInRange, spellName, unit)
+            if ok and not IsSecret(res) and (res == 1 or res == true) then
+                inRange = inRange + (2 ^ (targetCount + i - 1))
+            end
         end
     end
 
     -- CheckInteractDistance restricted in combat
-    if not UnitAffectingCombat(DataToColor.C.unitPlayer) then
+    local inCombat = DataToColor.PlayerInCombatSafe and DataToColor:PlayerInCombatSafe() or (DataToColor.SafeFlag and DataToColor.SafeFlag(UnitAffectingCombat, DataToColor.C.unitPlayer))
+    if not inCombat then
         local c = #DataToColor.S.interactInRangeUnit
         for i = 1, c do
             local data = DataToColor.S.interactInRangeUnit[i]
-            if CheckInteractDistance(data[1], data[2]) then
+            local ok, res = pcall(CheckInteractDistance, data[1], data[2])
+            if ok and not IsSecret(res) and res then
                 inRange = inRange + (2 ^ (24 - c + i - 1))
             end
         end
@@ -637,6 +692,10 @@ function DataToColor:areSpellsInRange()
 end
 
 local function NormalizeUsable(usable, notEnough)
+  local IsSecret = DataToColor.IsSecret
+  -- Forever 1.60.1: secret boolean/number cannot be compared directly.
+  if IsSecret(usable) then usable = true end
+  if IsSecret(notEnough) then notEnough = false end
   -- Classic/vanilla style: usable = 1/nil, notEnough = 1/nil
   if usable == 1 then usable = true end
   if usable == nil then usable = false end
@@ -649,68 +708,76 @@ end
 
 local function GetActionSpellGcdMs(spellId)
   if not spellId then return 0 end
-  local base = select(2, GetSpellBaseCooldown(spellId))
+  local ok, _, base = pcall(GetSpellBaseCooldown, spellId)
+  if not ok or DataToColor.IsSecret(base) or type(base) ~= "number" then return 1500 end
   return base or 1500 -- legacy fallback you already used
 end
 
 -- /dump DataToColor:isActionUseable(75, 75)
 function DataToColor:isActionUseable(min, max)
   local isUsableBits = 0
+  local IsSecret = DataToColor.IsSecret
   for slot = min, max do
-    local start, duration, enabled = GetActionCooldown(slot)
+    local okCd, start, duration, enabled = pcall(GetActionCooldown, slot)
+    if not okCd or IsSecret(start) or type(start) ~= "number" then start = 0 end
+    if not okCd or IsSecret(duration) or type(duration) ~= "number" then duration = 0 end
+    if not okCd or IsSecret(enabled) then enabled = 0 end
 
-    local actionType, id, _ = GetActionInfo(slot)
+    local okInfo, actionType, id = pcall(GetActionInfo, slot)
+    if not okInfo or IsSecret(actionType) then actionType, id = nil, nil end
+    if IsSecret(id) then id = nil end
 
     local usable, notEnough = false, false
     local gcdMs = 0
 
-    if actionType == "spell" then
-      usable, notEnough = IsUsableSpell(id)
-      usable, notEnough = NormalizeUsable(usable, notEnough)
+    if actionType == "spell" and id then
+      local okU, u, ne = pcall(IsUsableSpell, id)
+      if okU then usable, notEnough = NormalizeUsable(u, ne) end
 
       if DataToColor.S.playerSpellBookId and DataToColor.S.playerSpellBookId[id] then
         gcdMs = GetActionSpellGcdMs(id)
       end
 
-    elseif actionType == "item" then
-      usable, notEnough = IsUsableItem(id)
-      usable, notEnough = NormalizeUsable(usable, notEnough)
+    elseif actionType == "item" and id then
+      local okU, u, ne = pcall(IsUsableItem, id)
+      if okU then usable, notEnough = NormalizeUsable(u, ne) end
 
       -- items don't use spell GCD the same way; keep gcdMs=0
 
-    elseif actionType == "macro" then
-      local macroSpell = GetMacroSpell(id)
-      if macroSpell then
-        usable, notEnough = IsUsableSpell(macroSpell)
-        usable, notEnough = NormalizeUsable(usable, notEnough)
+    elseif actionType == "macro" and id then
+      local okMs, macroSpell = pcall(GetMacroSpell, id)
+      if okMs and macroSpell and not IsSecret(macroSpell) then
+        local okU, u, ne = pcall(IsUsableSpell, macroSpell)
+        if okU then usable, notEnough = NormalizeUsable(u, ne) end
 
         if DataToColor.S.playerSpellBookId and DataToColor.S.playerSpellBookId[macroSpell] then
           gcdMs = GetActionSpellGcdMs(macroSpell)
         end
       else
-        local macroItemName = GetMacroItem(id)
-        if macroItemName then
-          usable, notEnough = IsUsableItem(macroItemName)
-          usable, notEnough = NormalizeUsable(usable, notEnough)
+        local okMi, macroItemName = pcall(GetMacroItem, id)
+        if okMi and macroItemName and not IsSecret(macroItemName) then
+          local okU, u, ne = pcall(IsUsableItem, macroItemName)
+          if okU then usable, notEnough = NormalizeUsable(u, ne) end
         else
-          local u, ne = IsUsableAction(slot)
-          usable, notEnough = NormalizeUsable(u, ne)
+          local okU, u, ne = pcall(IsUsableAction, slot)
+          if okU then usable, notEnough = NormalizeUsable(u, ne) end
         end
       end
 
     else
-      local u, ne = IsUsableAction(slot)
-      usable, notEnough = NormalizeUsable(u, ne)
+      local okU, u, ne = pcall(IsUsableAction, slot)
+      if okU then usable, notEnough = NormalizeUsable(u, ne) end
     end
 
     -- 'Red question mark' guard (134400) stays
-    local texture = DataToColor:GetActionTexture(slot)
+    local okTex, texture = pcall(DataToColor.GetActionTexture, DataToColor, slot)
+    if not okTex or IsSecret(texture) then texture = 0 end
 
     if texture ~= 134400 and start == 0 and usable and not notEnough then
       isUsableBits = isUsableBits + (2 ^ (slot - min))
     end
 
-    if enabled == 1 and start ~= 0 and (duration * 1000) > gcdMs and not DataToColor.actionBarCooldownQueue:exists(slot) then
+    if (enabled == 1 or enabled == true) and start ~= 0 and (duration * 1000) > gcdMs and not DataToColor.actionBarCooldownQueue:exists(slot) then
       DataToColor.actionBarCooldownQueue:set(slot, start + duration)
     end
   end
@@ -744,7 +811,7 @@ end
 function DataToColor:isCurrentAction(min, max)
     local isUsableBits = 0
     for i = min, max do
-        if IsCurrentAction(i) or IsAutoRepeatAction(i) then
+        if DataToColor.SafeFlag(IsCurrentAction, i) == true or DataToColor.SafeFlag(IsAutoRepeatAction, i) == true then
             isUsableBits = isUsableBits + (2 ^ (i - min))
         end
     end
@@ -830,6 +897,7 @@ end
 
 -- Finds passed in string to return profession level
 function DataToColor:GetProfessionLevel(skillName)
+    if not GetNumSkillLines or not GetSkillLineInfo then return 0 end
     local max = GetNumSkillLines()
     for c = 1, max do
         local name, _, _, rank = GetSkillLineInfo(c)
@@ -853,13 +921,17 @@ function DataToColor:GetCorpsePosition()
 end
 
 function DataToColor:getMeleeAttackSpeed(unit)
-    local main, off = UnitAttackSpeed(unit)
-    return 10000 * floor((off or 0) * 100) + floor((main or 0) * 100)
+    local ok, main, off = pcall(UnitAttackSpeed, unit)
+    if not ok then return 0 end
+    if DataToColor.IsSecret(main) or type(main) ~= "number" then main = 0 end
+    if DataToColor.IsSecret(off) or type(off) ~= "number" then off = 0 end
+    return 10000 * floor(off * 100) + floor(main * 100)
 end
 
 function DataToColor:getUnitRangedDamage(unit)
-    local speed = UnitRangedDamage(unit)
-    return floor((speed or 0) * 100)
+    local ok, speed = pcall(UnitRangedDamage, unit)
+    if not ok or DataToColor.IsSecret(speed) or type(speed) ~= "number" then return 0 end
+    return floor(speed * 100)
 end
 
 -- Equipment durability caches: cell 54 carries the all-slot average, cell 116 the
@@ -961,19 +1033,21 @@ end
 
 function DataToColor:UnitsTargetAsNumber(unit, unittarget)
     local targetName = UnitName(unittarget)
-    if not targetName then return 2 end                                             -- target has no target
+    if DataToColor.IsSecret(targetName) or not targetName then return 2 end -- target has no target
 
     local unitName = UnitName(unit)
-    if DataToColor.C.CHARACTER_NAME == unitName then return 0 end                   -- targeting self
+    if DataToColor.IsSecret(unitName) then return 3 end
+    if DataToColor.C.CHARACTER_NAME == unitName then return 0 end -- targeting self
 
     if petNameDirty then
-        cachedPetName = UnitName(DataToColor.C.unitPet)
+        cachedPetName = DataToColor.PlainOr(UnitName(DataToColor.C.unitPet), nil)
         petNameDirty = false
     end
 
-    if cachedPetName and cachedPetName == targetName then return 4 end              -- targetting my pet
-    if DataToColor.playerPetSummons[UnitGUID(unittarget)] then return 4 end
-    if DataToColor.C.CHARACTER_NAME == targetName then return 1 end                 -- targetting me
+    if cachedPetName and cachedPetName == targetName then return 4 end -- targetting my pet
+    local targetGuid = DataToColor.PlainOr(UnitGUID(unittarget), nil)
+    if targetGuid and DataToColor.playerPetSummons[targetGuid] then return 4 end
+    if DataToColor.C.CHARACTER_NAME == targetName then return 1 end -- targetting me
     if cachedPetName and unitName == cachedPetName and targetName then return 5 end
     if IsInGroup() and DataToColor:UnitTargetsPartyOrPet(targetName) then return 6 end
     return 3
@@ -998,7 +1072,7 @@ end
 
 function DataToColor:HasAmmo()
     -- After Cataclysm, ammo slot was removed
-    if DataToColor:IsClassicPreCata() == false then
+    if DataToColor:IsClassicPreCata() == false or not ammoSlot then
         return true
     end
 
@@ -1008,7 +1082,7 @@ end
 
 function DataToColor:PetHappy()
     -- After Cataclysm, pet always happy :)
-    if DataToColor:IsClassicPreCata() == false then
+    if DataToColor:IsClassicPreCata() == false or not GetPetHappiness then
         return true
     end
 

@@ -8,7 +8,90 @@ local UnitLevel = UnitLevel
 
 local UnitChannelInfo = UnitChannelInfo
 local UnitCastingInfo = UnitCastingInfo
-local GetSpellInfo = GetSpellInfo
+
+local issecret = type(_G.issecretvalue) == "function" and _G.issecretvalue or function() return false end
+DataToColor.IsSecret = issecret
+
+-- Forever 1.60.1: secret-safe flag reader (same pattern as TopRowColor flag() / DBM issecretvalue checks).
+-- Returns true / false, or nil when the value is unknown (call errored or value is secret).
+function DataToColor.SafeFlag(fn, ...)
+  if type(fn) ~= "function" then return nil end
+  local ok, v = pcall(fn, ...)
+  if not ok or issecret(v) then return nil end
+  if v == true or v == 1 then return true end
+  if v == false or v == nil or v == 0 then return false end
+  return nil
+end
+function DataToColor.PlainOr(val, default)
+  if issecret(val) then return default end
+  return val
+end
+
+local rawGetSpellInfo = GetSpellInfo
+if rawGetSpellInfo then
+  DataToColor.GetSpellInfo = rawGetSpellInfo
+elseif C_Spell and C_Spell.GetSpellInfo then
+  DataToColor.GetSpellInfo = function(spellID)
+    if not spellID or issecret(spellID) then return nil end
+    local info = C_Spell.GetSpellInfo(spellID)
+    if not info then return nil end
+    return info.name, nil, info.iconID, info.castTime, info.minRange, info.maxRange, info.spellID, info.originalIconID
+  end
+else
+  DataToColor.GetSpellInfo = function() return nil end
+end
+local GetSpellInfo = DataToColor.GetSpellInfo
+
+DataToColor.GetSpellBaseCooldown = GetSpellBaseCooldown or (C_Spell and C_Spell.GetSpellBaseCooldown) or function() return 0, 0 end
+DataToColor.IsUsableSpell = IsUsableSpell or (C_Spell and C_Spell.IsSpellUsable) or function() return false, false end
+DataToColor.IsCurrentSpell = IsCurrentSpell or (C_Spell and C_Spell.IsCurrentSpell) or function() return false end
+DataToColor.IsAutoRepeatSpell = IsAutoRepeatSpell or (C_Spell and C_Spell.IsAutoRepeatSpell) or function() return false end
+DataToColor.GetItemInfo = GetItemInfo or (C_Item and C_Item.GetItemInfo) or function() return nil end
+DataToColor.GetItemSpell = GetItemSpell or (C_Item and C_Item.GetItemSpell) or function() return nil end
+
+if IsSpellInRange then
+  DataToColor.IsSpellInRange = IsSpellInRange
+elseif C_Spell and C_Spell.IsSpellInRange then
+  DataToColor.IsSpellInRange = function(spell, unit)
+    if not spell or issecret(spell) then return nil end
+    local ok, r = pcall(C_Spell.IsSpellInRange, spell, unit)
+    if not ok or issecret(r) then return nil end
+    if r == true then return 1 elseif r == false then return 0 end
+    return r
+  end
+else
+  DataToColor.IsSpellInRange = function() return nil end
+end
+
+if GetActionCooldown then
+  DataToColor.GetActionCooldown = GetActionCooldown
+elseif C_ActionBar and C_ActionBar.GetActionCooldown then
+  DataToColor.GetActionCooldown = function(slot)
+    local info = C_ActionBar.GetActionCooldown(slot)
+    if not info then return 0, 0, 0 end
+    return info.startTime or 0, info.duration or 0, info.isEnabled and 1 or 0
+  end
+else
+  DataToColor.GetActionCooldown = function() return 0, 0, 0 end
+end
+
+if C_UnitAuras and C_UnitAuras.GetAuraDataByIndex then
+  local function AuraByIndex(unit, index, filter)
+    if C_Secrets and C_Secrets.ShouldAurasBeSecret and C_Secrets.ShouldAurasBeSecret() then
+      return nil
+    end
+    local ok, aura = pcall(C_UnitAuras.GetAuraDataByIndex, unit, index, filter)
+    if not ok or not aura or issecret(aura) or issecret(aura.name) then return nil end
+    return aura.name, aura.icon, aura.applications, aura.dispelName,
+      aura.duration, aura.expirationTime, aura.sourceUnit,
+      aura.isStealable, aura.nameplateShowPersonal, aura.spellId
+  end
+  DataToColor.UnitBuff = function(unit, index) return AuraByIndex(unit, index, "HELPFUL") end
+  DataToColor.UnitDebuff = function(unit, index) return AuraByIndex(unit, index, "HARMFUL") end
+else
+  DataToColor.UnitBuff = UnitBuff or function() return nil end
+  DataToColor.UnitDebuff = UnitDebuff or function() return nil end
+end
 
 local WOW_PROJECT_ID = WOW_PROJECT_ID or -1 -- -1 = Legacy client (old retail)
 local WOW_PROJECT_CLASSIC = WOW_PROJECT_CLASSIC
@@ -19,6 +102,11 @@ local WOW_PROJECT_MAINLINE = WOW_PROJECT_MAINLINE
 
 local buildVersion = select(4, GetBuildInfo())
 local isVanilla = buildVersion < 20000
+local isForever = buildVersion >= 16000 and buildVersion < 17000
+
+function DataToColor.IsForever()
+  return isForever
+end
 
 -- Is this a Legacy client (old retail, e.g., Cataclysm 4.3.4)?
 function DataToColor.IsLegacy()
@@ -35,7 +123,7 @@ function DataToColor.IsClassicEra()
 end
 
 function DataToColor.IsClassic()
-  return WOW_PROJECT_ID == WOW_PROJECT_CLASSIC
+  return WOW_PROJECT_ID == WOW_PROJECT_CLASSIC or isForever
 end
 
 function DataToColor.IsClassic_BCC()
@@ -51,7 +139,7 @@ function DataToColor.IsClassic_Cata()
 end
 
 function DataToColor.IsRetail()
-  return WOW_PROJECT_ID == WOW_PROJECT_MAINLINE
+  return WOW_PROJECT_ID == WOW_PROJECT_MAINLINE and not isForever
 end
 
 function DataToColor.IsClassicPreCata()
@@ -59,9 +147,11 @@ function DataToColor.IsClassicPreCata()
 end
 
 local LibClassicCasterino
-if DataToColor.IsClassic() then
-  LibClassicCasterino = _G.LibStub("LibClassicCasterino")
-  LibClassicCasterino.callbacks:OnUsed()
+if DataToColor.IsClassic() and not isForever then
+  LibClassicCasterino = _G.LibStub("LibClassicCasterino", true)
+  if LibClassicCasterino then
+    LibClassicCasterino.callbacks:OnUsed()
+  end
 end
 
 local Som140 = DataToColor.IsClassic() and buildVersion == 11400 or buildVersion == 11401 or buildVersion == 11402
@@ -76,6 +166,8 @@ local Cata440 = DataToColor.IsClassic_Cata() and buildVersion >= 40400
 
 if DataToColor.IsLegacy() then
   DataToColor.ClientVersion = 90 + math.floor(buildVersion / 10000)
+elseif isForever then
+  DataToColor.ClientVersion = WOW_PROJECT_CLASSIC or 2
 else
   DataToColor.ClientVersion = WOW_PROJECT_ID
 end
@@ -188,8 +280,9 @@ end
 -- silently reports the zero-cost mana default.
 ------------------------------------------------------------
 
-if GetSpellPowerCost then
-    DataToColor.GetSpellPowerCost = GetSpellPowerCost
+local rawGetSpellPowerCost = GetSpellPowerCost or (C_Spell and C_Spell.GetSpellPowerCost)
+if rawGetSpellPowerCost then
+    DataToColor.GetSpellPowerCost = rawGetSpellPowerCost
 elseif hasLongSpellInfo then
     -- Reused across calls: this runs per action bar slot on every
     -- ACTIONBAR_SLOT_CHANGED and the caller only reads it inside the loop.
@@ -735,7 +828,8 @@ else
   -- Extract NPC ID from GUID
   -- Modern format: Uses standard extraction
   function DataToColor:NpcId(unit)
-    local guid = UnitGUID(unit) or ""
+    local guid = UnitGUID(unit)
+    if issecret(guid) or type(guid) ~= "string" then return 0 end
     local id = guid:match("-(%d+)-[^-]+$")
 
     if id and not guid:find("^Player") then
@@ -751,17 +845,15 @@ else
       return 0
     end
 
-    -- Modern Classic: Uses uniqueGuid calculation
-    -- Player-4731-02AAD4FF
-    -- Creature-0-4488-530-222-19350-000005C0D70
-    -- Pet-0-4448-530-222-22123-15004E200E
-    return DataToColor:uniqueGuid(select(-2, strsplit('-', UnitGUID(unit))))
+    local guid = UnitGUID(unit)
+    if issecret(guid) or type(guid) ~= "string" then return 0 end
+    return DataToColor:uniqueGuid(select(-2, strsplit('-', guid)))
   end
 
   -- Get unique GUID from UUID
   -- Modern: Uses uniqueGuid calculation
   function DataToColor:getGuidFromUUID(uuid)
-    if not uuid then
+    if not uuid or issecret(uuid) or type(uuid) ~= "string" then
       return 0
     end
     return DataToColor:uniqueGuid(select(-2, strsplit('-', uuid)))
@@ -770,7 +862,7 @@ else
   -- Extract NPC ID from UUID
   -- Modern: Standard extraction
   function DataToColor:getNpcIdFromUUID(uuid)
-    if not uuid then
+    if not uuid or issecret(uuid) or type(uuid) ~= "string" then
       return 0
     end
 
@@ -785,7 +877,7 @@ else
   -- Get unit type from UUID
   -- Same for all versions - extract first segment
   function DataToColor:getTypeFromUUID(uuid)
-    if not uuid then
+    if not uuid or issecret(uuid) or type(uuid) ~= "string" then
       return 0
     end
 

@@ -319,6 +319,11 @@
             
             </summary>
         </member>
+        <member name="M:PathingAPI.Controllers.PPatherController.LocalMesh(System.Int32,System.Single,System.Single,System.Single)">
+            <summary>
+            Returns raw 1:1 3D world triangles (Terrain/Object/Model/Water) within radius yards around map coordinate (x, y in 0..100).
+            </summary>
+        </member>
         <member name="M:PathingAPI.Pages.Index.WR(System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,System.Int32,System.Boolean)">
             <summary>WorldRoute: coordinates + mapId</summary>
         </member>

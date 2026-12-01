@@ -1,0 +1,1525 @@
+{
+  "flightmaster": [],
+  "innkeeper": [
+    {
+      "coords": [
+        [
+          43.0,
+          43.2
+        ]
+      ],
+      "level": 10,
+      "name": "Coriella Calmbreeze",
+      "type": 1,
+      "id": 254089,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Innkeeper"
+    },
+    {
+      "coords": [
+        [
+          62.2,
+          72.6
+        ]
+      ],
+      "level": 10,
+      "name": "Donaal Downbreeze",
+      "type": 1,
+      "id": 255940,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Innkeeper"
+    }
+  ],
+  "repair": [
+    {
+      "coords": [
+        [
+          43.4,
+          23.5
+        ]
+      ],
+      "level": 5,
+      "name": "Destin Thriceforged",
+      "type": 1,
+      "id": 251364,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Weapon Merchant"
+    },
+    {
+      "coords": [
+        [
+          43.5,
+          23.6
+        ]
+      ],
+      "level": 5,
+      "name": "Jolee Brightmeadows",
+      "type": 1,
+      "id": 251365,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Cloth & Leather Armor"
+    },
+    {
+      "coords": [
+        [
+          42.8,
+          24.5
+        ]
+      ],
+      "level": 5,
+      "name": "Uualia Suncrest",
+      "type": 1,
+      "id": 251537,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "General Goods"
+    },
+    {
+      "coords": [
+        [
+          44.9,
+          44.4
+        ]
+      ],
+      "level": 20,
+      "name": "Aedi Thriceforged",
+      "type": 1,
+      "id": 251913,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Blacksmith"
+    },
+    {
+      "coords": [
+        [
+          43.4,
+          23.4
+        ]
+      ],
+      "level": 5,
+      "name": "Fevrath Skyhammer",
+      "type": 1,
+      "id": 251965,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Armorer & Shieldcrafter"
+    },
+    {
+      "coords": [
+        [
+          45.0,
+          48.4
+        ]
+      ],
+      "level": 5,
+      "name": "Fenn Fairweather",
+      "type": 1,
+      "id": 251992,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Fisherman"
+    },
+    {
+      "coords": [
+        [
+          44.7,
+          44.5
+        ]
+      ],
+      "level": 5,
+      "name": "Indari Sunseam",
+      "type": 1,
+      "id": 251993,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Leatherworker"
+    },
+    {
+      "coords": [
+        [
+          65.5,
+          80.3
+        ]
+      ],
+      "level": 10,
+      "name": "Daeann Steelwind",
+      "type": 1,
+      "id": 252479,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Blacksmith"
+    },
+    {
+      "coords": [
+        [
+          62.9,
+          77.4
+        ]
+      ],
+      "level": 30,
+      "name": "Belann Windwood",
+      "type": 1,
+      "id": 256507,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Staff Merchant"
+    },
+    {
+      "coords": [
+        [
+          44.8,
+          44.2
+        ]
+      ],
+      "level": 7,
+      "name": "Tephri Thriceforged",
+      "type": 1,
+      "id": 257421,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Weapon Merchant"
+    },
+    {
+      "coords": [
+        [
+          59.0,
+          75.5
+        ]
+      ],
+      "level": 10,
+      "name": "Railee Thriceforged",
+      "type": 1,
+      "id": 257422,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Weapon Merchant"
+    },
+    {
+      "coords": [
+        [
+          53.8,
+          81.3
+        ]
+      ],
+      "level": 20,
+      "name": "Genn Fairweather",
+      "type": 1,
+      "id": 265756,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Stablemaster and Riding Trainer"
+    },
+    {
+      "coords": [
+        [
+          59.4,
+          75.7
+        ]
+      ],
+      "level": 5,
+      "name": "Falfaan Halfwind",
+      "type": 1,
+      "id": 271465,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Artisan Weapon Crafter"
+    },
+    {
+      "coords": [
+        [
+          59.5,
+          76.1
+        ]
+      ],
+      "level": 5,
+      "name": "Elaria Anvilwind",
+      "type": 1,
+      "id": 271478,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Artisan Armorsmith"
+    },
+    {
+      "coords": [
+        [
+          59.3,
+          76.2
+        ]
+      ],
+      "level": 5,
+      "name": "Taliaa Brightsky",
+      "type": 1,
+      "id": 271480,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Artisan Clothier"
+    },
+    {
+      "coords": [
+        [
+          59.7,
+          76.0
+        ]
+      ],
+      "level": 5,
+      "name": "Ergaan Eastwind",
+      "type": 1,
+      "id": 271483,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Artisan Leather Goods"
+    }
+  ],
+  "vendor": [
+    {
+      "coords": [
+        [
+          43.4,
+          23.5
+        ]
+      ],
+      "level": 5,
+      "name": "Destin Thriceforged",
+      "type": 1,
+      "id": 251364,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Weapon Merchant"
+    },
+    {
+      "coords": [
+        [
+          43.5,
+          23.6
+        ]
+      ],
+      "level": 5,
+      "name": "Jolee Brightmeadows",
+      "type": 1,
+      "id": 251365,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Cloth & Leather Armor"
+    },
+    {
+      "coords": [
+        [
+          42.8,
+          24.5
+        ]
+      ],
+      "level": 5,
+      "name": "Uualia Suncrest",
+      "type": 1,
+      "id": 251537,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "General Goods"
+    },
+    {
+      "coords": [
+        [
+          43.9,
+          43.8
+        ]
+      ],
+      "level": 20,
+      "name": "Zerril Softbreeze",
+      "type": 1,
+      "id": 251905,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Cook"
+    },
+    {
+      "coords": [
+        [
+          44.9,
+          44.4
+        ]
+      ],
+      "level": 20,
+      "name": "Aedi Thriceforged",
+      "type": 1,
+      "id": 251913,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Blacksmith"
+    },
+    {
+      "coords": [
+        [
+          43.4,
+          23.4
+        ]
+      ],
+      "level": 5,
+      "name": "Fevrath Skyhammer",
+      "type": 1,
+      "id": 251965,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Armorer & Shieldcrafter"
+    },
+    {
+      "coords": [
+        [
+          44.9,
+          44.3
+        ]
+      ],
+      "level": 20,
+      "name": "Taleen Shimmerthread",
+      "type": 1,
+      "id": 251991,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Tailor"
+    },
+    {
+      "coords": [
+        [
+          45.0,
+          48.4
+        ]
+      ],
+      "level": 5,
+      "name": "Fenn Fairweather",
+      "type": 1,
+      "id": 251992,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Fisherman"
+    },
+    {
+      "coords": [
+        [
+          44.7,
+          44.5
+        ]
+      ],
+      "level": 5,
+      "name": "Indari Sunseam",
+      "type": 1,
+      "id": 251993,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Leatherworker"
+    },
+    {
+      "coords": [
+        [
+          63.7,
+          80.7
+        ]
+      ],
+      "level": 20,
+      "name": "Emerii Tallgust",
+      "type": 1,
+      "id": 252376,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Leatherworker"
+    },
+    {
+      "coords": [
+        [
+          64.4,
+          81.2
+        ]
+      ],
+      "level": 10,
+      "name": "Othesia Evengale",
+      "type": 1,
+      "id": 252380,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Tailor"
+    },
+    {
+      "coords": [
+        [
+          65.4,
+          80.5
+        ]
+      ],
+      "level": 10,
+      "name": "Halavuul Cragwind",
+      "type": 1,
+      "id": 252388,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Mining Trainer"
+    },
+    {
+      "coords": [
+        [
+          63.0,
+          77.8
+        ]
+      ],
+      "level": 10,
+      "name": "Antelariaa Cloudgaze",
+      "type": 1,
+      "id": 252390,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "General Goods"
+    },
+    {
+      "coords": [
+        [
+          59.0,
+          75.5
+        ]
+      ],
+      "level": 10,
+      "name": "Iallion Featherfall",
+      "type": 1,
+      "id": 252449,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Trade Supplies"
+    },
+    {
+      "coords": [
+        [
+          65.5,
+          80.3
+        ]
+      ],
+      "level": 10,
+      "name": "Daeann Steelwind",
+      "type": 1,
+      "id": 252479,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Blacksmith"
+    },
+    {
+      "coords": [
+        [
+          66.3,
+          79.5
+        ]
+      ],
+      "level": 10,
+      "name": "Iaadaria Bitterwind",
+      "type": 1,
+      "id": 253004,
+      "reacthorde": 0,
+      "reactalliance": 1,
+      "description": "Alchemist"
+    },
+    {
+      "coords": [
+        [
+          43.0,
+          43.2
+        ]
+      ],
+      "level": 10,
+      "name": "Coriella Calmbreeze",
+      "type": 1,
+      "id": 254089,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Innkeeper"
+    },
+    {
+      "coords": [
+        [
+          63.8,
+          36.0
+        ]
+      ],
+      "level": 10,
+      "name": "Vayn Moongaze",
+      "type": 1,
+      "id": 254151,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": ""
+    },
+    {
+      "coords": [
+        [
+          44.7,
+          45.5
+        ]
+      ],
+      "level": 10,
+      "name": "Veena Vericloud",
+      "type": 1,
+      "id": 254358,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "General Goods"
+    },
+    {
+      "coords": [
+        [
+          44.8,
+          45.0
+        ]
+      ],
+      "level": 10,
+      "name": "Belandiel Farflight",
+      "type": 1,
+      "id": 254360,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Trade Supplies"
+    },
+    {
+      "coords": [
+        [
+          62.2,
+          72.6
+        ]
+      ],
+      "level": 10,
+      "name": "Donaal Downbreeze",
+      "type": 1,
+      "id": 255940,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Innkeeper"
+    },
+    {
+      "coords": [
+        [
+          62.9,
+          77.4
+        ]
+      ],
+      "level": 30,
+      "name": "Belann Windwood",
+      "type": 1,
+      "id": 256507,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Staff Merchant"
+    },
+    {
+      "coords": [
+        [
+          59.6,
+          76.1
+        ]
+      ],
+      "level": 10,
+      "name": "Ishlee Breezewhisper",
+      "type": 1,
+      "id": 257003,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Skinner"
+    },
+    {
+      "coords": [
+        [
+          59.2,
+          76.4
+        ]
+      ],
+      "level": 10,
+      "name": "Eaysaa Brightgust",
+      "type": 1,
+      "id": 257004,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Enchanter"
+    },
+    {
+      "coords": [
+        [
+          59.2,
+          76.3
+        ]
+      ],
+      "level": 10,
+      "name": "Valiena Swiftgale",
+      "type": 1,
+      "id": 257005,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Alchemist"
+    },
+    {
+      "coords": [
+        [
+          60.6,
+          72.7
+        ]
+      ],
+      "level": 10,
+      "name": "Nyalah Brightfire",
+      "type": 1,
+      "id": 257006,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Cook"
+    },
+    {
+      "coords": [
+        [
+          63.3,
+          75.7
+        ]
+      ],
+      "level": 10,
+      "name": "Baelann Swiftcurrent",
+      "type": 1,
+      "id": 257008,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Fisher"
+    },
+    {
+      "coords": [
+        [
+          43.7,
+          43.4
+        ]
+      ],
+      "level": 10,
+      "name": "Nyassa Swiftdraught",
+      "type": 1,
+      "id": 257019,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Alchemist"
+    },
+    {
+      "coords": [
+        [
+          43.2,
+          43.1
+        ]
+      ],
+      "level": 10,
+      "name": "Nasalanna Windsinger",
+      "type": 1,
+      "id": 257020,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Enchanter"
+    },
+    {
+      "coords": [
+        [
+          44.8,
+          44.6
+        ]
+      ],
+      "level": 10,
+      "name": "Messana Crestwind",
+      "type": 1,
+      "id": 257022,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Miner"
+    },
+    {
+      "coords": [
+        [
+          43.3,
+          43.4
+        ]
+      ],
+      "level": 10,
+      "name": "Mendalass Tattermend",
+      "type": 1,
+      "id": 257024,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Skinner"
+    },
+    {
+      "coords": [
+        [
+          44.8,
+          44.2
+        ]
+      ],
+      "level": 7,
+      "name": "Tephri Thriceforged",
+      "type": 1,
+      "id": 257421,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Weapon Merchant"
+    },
+    {
+      "coords": [
+        [
+          59.0,
+          75.5
+        ]
+      ],
+      "level": 10,
+      "name": "Railee Thriceforged",
+      "type": 1,
+      "id": 257422,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Weapon Merchant"
+    },
+    {
+      "coords": [
+        [
+          53.8,
+          81.3
+        ]
+      ],
+      "level": 20,
+      "name": "Genn Fairweather",
+      "type": 1,
+      "id": 265756,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Stablemaster and Riding Trainer"
+    },
+    {
+      "coords": [
+        [
+          59.4,
+          75.7
+        ]
+      ],
+      "level": 5,
+      "name": "Falfaan Halfwind",
+      "type": 1,
+      "id": 271465,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Artisan Weapon Crafter"
+    },
+    {
+      "coords": [
+        [
+          59.5,
+          76.1
+        ]
+      ],
+      "level": 5,
+      "name": "Elaria Anvilwind",
+      "type": 1,
+      "id": 271478,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Artisan Armorsmith"
+    },
+    {
+      "coords": [
+        [
+          59.3,
+          76.2
+        ]
+      ],
+      "level": 5,
+      "name": "Taliaa Brightsky",
+      "type": 1,
+      "id": 271480,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Artisan Clothier"
+    },
+    {
+      "coords": [
+        [
+          59.7,
+          76.0
+        ]
+      ],
+      "level": 5,
+      "name": "Ergaan Eastwind",
+      "type": 1,
+      "id": 271483,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Artisan Leather Goods"
+    },
+    {
+      "coords": [
+        [
+          57.8,
+          52.0
+        ],
+        [
+          58.5,
+          50.3
+        ],
+        [
+          58.8,
+          49.6
+        ]
+      ],
+      "level": 10,
+      "name": "Brother Zendraas",
+      "type": 1,
+      "id": 272045,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": ""
+    }
+  ],
+  "trainer": [
+    {
+      "coords": [
+        [
+          41.9,
+          23.4
+        ]
+      ],
+      "level": 5,
+      "name": "Xyton Silverwind",
+      "type": 1,
+      "id": 251373,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Druid Trainer"
+    },
+    {
+      "coords": [
+        [
+          42.8,
+          23.6
+        ]
+      ],
+      "level": 5,
+      "name": "Windshaper Boro",
+      "type": 1,
+      "id": 251374,
+      "reacthorde": 1,
+      "reactalliance": 0,
+      "description": "Shaman Trainer"
+    },
+    {
+      "coords": [
+        [
+          42.5,
+          23.8
+        ]
+      ],
+      "level": 5,
+      "name": "Tai'ree Farsight",
+      "type": 1,
+      "id": 251376,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Hunter Trainer"
+    },
+    {
+      "coords": [
+        [
+          41.5,
+          23.7
+        ]
+      ],
+      "level": 5,
+      "name": "Dorii Brightwhisper",
+      "type": 1,
+      "id": 251379,
+      "reacthorde": 0,
+      "reactalliance": 1,
+      "description": "Mage Trainer"
+    },
+    {
+      "coords": [
+        [
+          43.7,
+          24.4
+        ]
+      ],
+      "level": 5,
+      "name": "Akeri Duskblade",
+      "type": 1,
+      "id": 251389,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Rogue Trainer"
+    },
+    {
+      "coords": [
+        [
+          54.0,
+          38.9
+        ]
+      ],
+      "level": 10,
+      "name": "Strange Hermit",
+      "type": 1,
+      "id": 251684,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": ""
+    },
+    {
+      "coords": [
+        [
+          43.9,
+          43.8
+        ]
+      ],
+      "level": 20,
+      "name": "Zerril Softbreeze",
+      "type": 1,
+      "id": 251905,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Cook"
+    },
+    {
+      "coords": [
+        [
+          44.9,
+          44.4
+        ]
+      ],
+      "level": 20,
+      "name": "Aedi Thriceforged",
+      "type": 1,
+      "id": 251913,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Blacksmith"
+    },
+    {
+      "coords": [
+        [
+          43.6,
+          24.1
+        ]
+      ],
+      "level": 5,
+      "name": "Blademaster Ren",
+      "type": 1,
+      "id": 251964,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Warrior Trainer"
+    },
+    {
+      "coords": [
+        [
+          44.9,
+          44.3
+        ]
+      ],
+      "level": 20,
+      "name": "Taleen Shimmerthread",
+      "type": 1,
+      "id": 251991,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Tailor"
+    },
+    {
+      "coords": [
+        [
+          45.0,
+          48.4
+        ]
+      ],
+      "level": 5,
+      "name": "Fenn Fairweather",
+      "type": 1,
+      "id": 251992,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Fisherman"
+    },
+    {
+      "coords": [
+        [
+          44.7,
+          44.5
+        ]
+      ],
+      "level": 5,
+      "name": "Indari Sunseam",
+      "type": 1,
+      "id": 251993,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Leatherworker"
+    },
+    {
+      "coords": [
+        [
+          64.0,
+          75.1
+        ]
+      ],
+      "level": 10,
+      "name": "Lotheluum Starbreeze",
+      "type": 1,
+      "id": 252359,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Druid Trainer"
+    },
+    {
+      "coords": [
+        [
+          65.9,
+          80.6
+        ]
+      ],
+      "level": 10,
+      "name": "Anathamaas Aetherwind",
+      "type": 1,
+      "id": 252373,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Mage Trainer"
+    },
+    {
+      "coords": [
+        [
+          63.7,
+          80.7
+        ]
+      ],
+      "level": 20,
+      "name": "Emerii Tallgust",
+      "type": 1,
+      "id": 252376,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Leatherworker"
+    },
+    {
+      "coords": [
+        [
+          59.9,
+          72.9
+        ]
+      ],
+      "level": 10,
+      "name": "Seena Skybreaker",
+      "type": 1,
+      "id": 252377,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Warrior Trainer"
+    },
+    {
+      "coords": [
+        [
+          59.9,
+          72.5
+        ]
+      ],
+      "level": 10,
+      "name": "Eltheen Nightbreeze",
+      "type": 1,
+      "id": 252379,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Rogue Trainer"
+    },
+    {
+      "coords": [
+        [
+          64.4,
+          81.2
+        ]
+      ],
+      "level": 10,
+      "name": "Othesia Evengale",
+      "type": 1,
+      "id": 252380,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Tailor"
+    },
+    {
+      "coords": [
+        [
+          58.3,
+          78.5
+        ]
+      ],
+      "level": 10,
+      "name": "Sessaria Skystride",
+      "type": 1,
+      "id": 252382,
+      "reacthorde": 1,
+      "reactalliance": 0,
+      "description": "Shaman Trainer"
+    },
+    {
+      "coords": [
+        [
+          65.4,
+          80.5
+        ]
+      ],
+      "level": 10,
+      "name": "Halavuul Cragwind",
+      "type": 1,
+      "id": 252388,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Mining Trainer"
+    },
+    {
+      "coords": [
+        [
+          59.6,
+          72.6
+        ]
+      ],
+      "level": 10,
+      "name": "Quel'ana Quickgale",
+      "type": 1,
+      "id": 252389,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Hunter Trainer"
+    },
+    {
+      "coords": [
+        [
+          65.5,
+          80.3
+        ]
+      ],
+      "level": 10,
+      "name": "Daeann Steelwind",
+      "type": 1,
+      "id": 252479,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Blacksmith"
+    },
+    {
+      "coords": [
+        [
+          66.3,
+          79.5
+        ]
+      ],
+      "level": 10,
+      "name": "Iaadaria Bitterwind",
+      "type": 1,
+      "id": 253004,
+      "reacthorde": 0,
+      "reactalliance": 1,
+      "description": "Alchemist"
+    },
+    {
+      "coords": [
+        [
+          45.2,
+          44.2
+        ]
+      ],
+      "level": 10,
+      "name": "Naeluna Swiftmend",
+      "type": 1,
+      "id": 254081,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Druid Trainer"
+    },
+    {
+      "coords": [
+        [
+          43.5,
+          44.9
+        ]
+      ],
+      "level": 10,
+      "name": "Aarnor Galestrike",
+      "type": 1,
+      "id": 254082,
+      "reacthorde": 1,
+      "reactalliance": 0,
+      "description": "Shaman Trainer"
+    },
+    {
+      "coords": [
+        [
+          45.3,
+          44.2
+        ]
+      ],
+      "level": 10,
+      "name": "Elayaa Easewind",
+      "type": 1,
+      "id": 254084,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Hunter Trainer"
+    },
+    {
+      "coords": [
+        [
+          45.1,
+          45.9
+        ]
+      ],
+      "level": 10,
+      "name": "Shenaan Spellwind",
+      "type": 1,
+      "id": 254086,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Mage Trainer"
+    },
+    {
+      "coords": [
+        [
+          43.1,
+          43.3
+        ]
+      ],
+      "level": 10,
+      "name": "Miriaan Mistblade",
+      "type": 1,
+      "id": 254087,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Rogue Trainer"
+    },
+    {
+      "coords": [
+        [
+          45.0,
+          45.1
+        ]
+      ],
+      "level": 10,
+      "name": "Corsan Earthrazer",
+      "type": 1,
+      "id": 254088,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Warrior Trainer"
+    },
+    {
+      "coords": [
+        [
+          57.9,
+          75.5
+        ]
+      ],
+      "level": 10,
+      "name": "Syriel Nightrain",
+      "type": 1,
+      "id": 254345,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Herbalist"
+    },
+    {
+      "coords": [
+        [
+          59.6,
+          76.1
+        ]
+      ],
+      "level": 10,
+      "name": "Ishlee Breezewhisper",
+      "type": 1,
+      "id": 257003,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Skinner"
+    },
+    {
+      "coords": [
+        [
+          59.2,
+          76.4
+        ]
+      ],
+      "level": 10,
+      "name": "Eaysaa Brightgust",
+      "type": 1,
+      "id": 257004,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Enchanter"
+    },
+    {
+      "coords": [
+        [
+          59.2,
+          76.3
+        ]
+      ],
+      "level": 10,
+      "name": "Valiena Swiftgale",
+      "type": 1,
+      "id": 257005,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Alchemist"
+    },
+    {
+      "coords": [
+        [
+          60.6,
+          72.7
+        ]
+      ],
+      "level": 10,
+      "name": "Nyalah Brightfire",
+      "type": 1,
+      "id": 257006,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Cook"
+    },
+    {
+      "coords": [
+        [
+          63.2,
+          72.6
+        ]
+      ],
+      "level": 10,
+      "name": "Melasa Fairmend",
+      "type": 1,
+      "id": 257007,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Medic"
+    },
+    {
+      "coords": [
+        [
+          63.3,
+          75.7
+        ]
+      ],
+      "level": 10,
+      "name": "Baelann Swiftcurrent",
+      "type": 1,
+      "id": 257008,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Fisher"
+    },
+    {
+      "coords": [
+        [
+          43.1,
+          46.3
+        ]
+      ],
+      "level": 10,
+      "name": "Naleeia Tattermend",
+      "type": 1,
+      "id": 257018,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Medic"
+    },
+    {
+      "coords": [
+        [
+          43.7,
+          43.4
+        ]
+      ],
+      "level": 10,
+      "name": "Nyassa Swiftdraught",
+      "type": 1,
+      "id": 257019,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Alchemist"
+    },
+    {
+      "coords": [
+        [
+          43.2,
+          43.1
+        ]
+      ],
+      "level": 10,
+      "name": "Nasalanna Windsinger",
+      "type": 1,
+      "id": 257020,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Enchanter"
+    },
+    {
+      "coords": [
+        [
+          43.0,
+          43.5
+        ]
+      ],
+      "level": 10,
+      "name": "Halassa Fernbreeze",
+      "type": 1,
+      "id": 257021,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Herbalist"
+    },
+    {
+      "coords": [
+        [
+          44.8,
+          44.6
+        ]
+      ],
+      "level": 10,
+      "name": "Messana Crestwind",
+      "type": 1,
+      "id": 257022,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Miner"
+    },
+    {
+      "coords": [
+        [
+          43.3,
+          43.4
+        ]
+      ],
+      "level": 10,
+      "name": "Mendalass Tattermend",
+      "type": 1,
+      "id": 257024,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Skinner"
+    },
+    {
+      "coords": [
+        [
+          53.8,
+          81.3
+        ]
+      ],
+      "level": 20,
+      "name": "Genn Fairweather",
+      "type": 1,
+      "id": 265756,
+      "reacthorde": 1,
+      "reactalliance": 1,
+      "description": "Stablemaster and Riding Trainer"
+    }
+  ],
+  "herb": {},
+  "vein": {},
+  "skinnable": [],
+  "gatherable": [],
+  "minable": [],
+  "salvegable": []
+}

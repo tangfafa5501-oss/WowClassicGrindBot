@@ -89,6 +89,8 @@ public sealed partial class Navigation : IDisposable
     private bool ShouldSimplify => SimplifyRouteToWaypoint && !pather.PathsAreSmoothed;
 
     private bool active;
+    private bool lastIndoors;
+    private bool hasLastIndoors;
     private Vector3 playerWorldPos;
 
     private readonly Queue<PathRequest> pathRequests = new(1);
@@ -100,6 +102,7 @@ public sealed partial class Navigation : IDisposable
 
     private int failedAttempt;
     private Vector3 lastFailedDestination;
+    private Vector3 lastPathDestination;
 
     // Closed-loop follower for dense navmesh splines. Engaged only when the
     // pather emits smoothed paths AND the master env switch is on; the legacy
@@ -195,6 +198,18 @@ public sealed partial class Navigation : IDisposable
     public void Update(CancellationToken token)
     {
         active = true;
+
+        bool indoorsNow = bits.Indoors();
+        if (hasLastIndoors && indoorsNow != lastIndoors)
+        {
+            playerReader.WorldPosZ = 0;
+        }
+        if (bits.Swimming() && playerReader.WorldPosZ > 2.0f)
+        {
+            playerReader.WorldPosZ = 0.2f;
+        }
+        lastIndoors = indoorsNow;
+        hasLastIndoors = true;
 
         if (wayPoints.Count == 0 && routeToNextWaypoint.Count == 0)
         {
@@ -306,6 +321,7 @@ public sealed partial class Navigation : IDisposable
                         mountHandler.Dismount();
 
                     LogClearRouteToWaypointStuck(logger, stuckDetector.ActionDurationMs);
+                    playerReader.WorldPosZ = 0;
                     stuckDetector.Reset();
                     routeToNextWaypoint.Clear();
                     return;
@@ -434,6 +450,7 @@ public sealed partial class Navigation : IDisposable
                     mountHandler.Dismount();
 
                 LogClearRouteToWaypointStuck(logger, stuckDetector.ActionDurationMs);
+                playerReader.WorldPosZ = 0;
                 stuckDetector.Reset();
                 spline.Clear();
                 ReleaseTurnKeys();
@@ -552,8 +569,33 @@ public sealed partial class Navigation : IDisposable
         // leave the character spinning.
         spline.Clear();
         ReleaseTurnKeys();
+        lastPathDestination = default;
 
         ResetStuckParameters();
+    }
+
+    public bool SkipCurrentWaypoint()
+    {
+        spline.Clear();
+        ReleaseTurnKeys();
+        routeToNextWaypoint.Clear();
+        lastPathDestination = default;
+        ResetStuckParameters();
+
+        if (wayPoints.Count > 0)
+        {
+            wayPoints.Pop();
+            UpdateTotalRoute();
+
+            if (wayPoints.Count > 0)
+            {
+                stuckDetector.SetTargetLocation(wayPoints.Peek());
+            }
+
+            return wayPoints.Count > 0;
+        }
+
+        return false;
     }
 
     public void StopMovement()
@@ -582,6 +624,7 @@ public sealed partial class Navigation : IDisposable
         routeToNextWaypoint.Clear();
         spline.Clear();
         ReleaseTurnKeys();
+        lastPathDestination = default;
 
         float mapDistanceXY = 0;
         WorldMapArea wma = playerReader.WorldMapArea;
@@ -613,6 +656,11 @@ public sealed partial class Navigation : IDisposable
             : wayPoints.Count > 1
                 ? Max(mapDistanceXY / wayPoints.Count, OutDoorMinDistance)
                 : OutDoorMinDistance;
+
+        if (wayPoints.Count > 0)
+        {
+            stuckDetector.SetTargetLocation(wayPoints.Peek());
+        }
 
         UpdateTotalRoute();
 
@@ -696,7 +744,12 @@ public sealed partial class Navigation : IDisposable
 
             failedAttempt++;
 
-            if (failedAttempt == 1 && bits.Indoors())
+            if (failedAttempt == 1 && !bits.Indoors() && playerReader.WorldPosZ != 0)
+            {
+                // Clear stale/bogus outdoor Z (e.g. swimming Z=0.08 after graveyard teleport) so Detour snaps to terrain
+                playerReader.WorldPosZ = 0;
+            }
+            else if (failedAttempt == 1 && bits.Indoors())
             {
                 // try to find closest spawn point
                 (Creature creature, Vector3 worldPos) = areaDB.FindClosestCreatureByNpcFlag(NpcFlags.None, playerReader.WorldPos);
@@ -722,9 +775,35 @@ public sealed partial class Navigation : IDisposable
         {
             LogPathfinderSuccess(logger, result.Distance, result.StartW, result.EndW, result.ElapsedMs);
 
-            for (int i = result.Path.Length - 1; i >= 0; i--)
+            // When the player starts slightly off-navmesh (e.g., shallow water or ledge),
+            // PPather snaps Path[0] onto the nearest walkable poly (>1.5yd away).
+            // Prepending a dense linear bridge from StartW -> Path[0] prevents SplineFollower
+            // from immediately firing SplineStatus.OffPath on tick 1 in an infinite repath loop.
+            Vector3[] effectivePath = result.Path;
+            if (effectivePath.Length > 0)
             {
-                routeToNextWaypoint.Push(result.Path[i]);
+                float startGap = result.StartW.WorldDistanceXYTo(effectivePath[0]);
+                if (startGap > 1.5f && startGap <= 25.0f)
+                {
+                    int bridgeSteps = Math.Max(1, (int)MathF.Ceiling(startGap / 1.5f));
+                    Vector3[] bridged = new Vector3[bridgeSteps + effectivePath.Length];
+                    float bridgeZ = effectivePath[0].Z != 0 ? effectivePath[0].Z : result.StartW.Z;
+                    for (int s = 0; s < bridgeSteps; s++)
+                    {
+                        float t = (float)s / bridgeSteps;
+                        bridged[s] = new Vector3(
+                            result.StartW.X + (effectivePath[0].X - result.StartW.X) * t,
+                            result.StartW.Y + (effectivePath[0].Y - result.StartW.Y) * t,
+                            bridgeZ);
+                    }
+                    Array.Copy(effectivePath, 0, bridged, bridgeSteps, effectivePath.Length);
+                    effectivePath = bridged;
+                }
+            }
+
+            for (int i = effectivePath.Length - 1; i >= 0; i--)
+            {
+                routeToNextWaypoint.Push(effectivePath[i]);
             }
 
             if (splineSettings.Enabled && pather.PathsAreSmoothed)
@@ -733,8 +812,8 @@ public sealed partial class Navigation : IDisposable
                 // the mechanism. Douglas-Peucker would gut it on straights and
                 // leave clusters only at turns, which is exactly the shape the
                 // legacy popper mishandles.
-                spline.SetPath(result.Path, playerReader.RunSpeed);
-                LogSplineLoaded(logger, result.Path.Length, playerReader.RunSpeed);
+                spline.SetPath(effectivePath, playerReader.RunSpeed);
+                LogSplineLoaded(logger, effectivePath.Length, playerReader.RunSpeed);
             }
             else if (ShouldSimplify)
             {
@@ -753,10 +832,13 @@ public sealed partial class Navigation : IDisposable
         // The spline branch seeds a short-lookahead progress target: the
         // legacy peek is the first route point, which is roughly the player's
         // own position and only works because the legacy popper immediately
-        // replaces it.
-        stuckDetector.SetTargetLocation(SplineActive
-            ? spline.PointAt(2)
-            : routeToNextWaypoint.Peek());
+        // replaces it. Preserve the 20s unreachable clock when repathing to
+        // the same waypoint so stuck repaths cannot reset IsUnreachable.
+        bool isNewDestination = lastPathDestination != result.EndW;
+        lastPathDestination = result.EndW;
+        stuckDetector.SetTargetLocation(
+            SplineActive ? spline.PointAt(2) : routeToNextWaypoint.Peek(),
+            resetUnreachable: isNewDestination);
         UpdateTotalRoute();
 
         OnPathCalculated?.Invoke();

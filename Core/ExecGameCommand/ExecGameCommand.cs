@@ -36,24 +36,25 @@ public sealed class ExecGameCommand
             return;
         }
 
-        input.SetForegroundWindow();
-
-        if (logMessage != null)
+        // fafa 2026-11-27 rule: in-game chat/slash commands are forbidden unless explicitly allowed.
+        // Only "/reload" is allowed (fafa 2026-11-27 03:58). Everything else is blocked.
+        if (!string.Equals(content.Trim(), "/reload", StringComparison.OrdinalIgnoreCase))
         {
-            logger.LogInformation(logMessage);
+            logger.LogWarning("Blocked in-game chat command (forbidden by rule): {Command}", logMessage ?? "<redacted>");
+            return;
         }
+
+        input.SetForegroundWindow();
+        logger.LogInformation("Allowed in-game command: /reload");
 
         int duration = Random.Shared.Next(100, 250);
 
-        // Open chat inputbox
         input.PressRandom(ConsoleKey.Enter, token: token);
         token.WaitHandle.WaitOne(duration);
 
-        // Send text directly via WM_CHAR messages
-        input.SendText(content);
+        input.SendText("/reload");
         token.WaitHandle.WaitOne(duration);
 
-        // Close chat inputbox and execute command
         input.PressRandom(ConsoleKey.Enter, token: token);
         token.WaitHandle.WaitOne(duration);
     }

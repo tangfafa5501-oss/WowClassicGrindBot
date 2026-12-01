@@ -28,6 +28,8 @@ internal sealed class WDT
     public const int SIZE = 64;
 
     public readonly BitArray maps = new(SIZE * SIZE);
+    public readonly uint[] rootAdtFdid = new uint[SIZE * SIZE];
+    public readonly uint[] obj0AdtFdid = new uint[SIZE * SIZE];
     public readonly MapTile[] maptiles = new MapTile[SIZE * SIZE];
     public readonly BitArray loaded = new(SIZE * SIZE);
     public WMOInstance[] gwmois = [];

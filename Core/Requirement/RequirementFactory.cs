@@ -260,6 +260,7 @@ public sealed partial class RequirementFactory
             { "FoodCount", bagReader.FoodItemCount },
             { "DrinkCount", bagReader.DrinkItemCount },
             { "MobCount", combatLog.DamageTakenCount },
+            { "ThreatScore", playerReader.ThreatScore },
             { "MinRange", playerReader.MinRange },
             { "MaxRange", playerReader.MaxRange },
             { "LastAutoShotMs", playerReader.AutoShot.ElapsedMs },

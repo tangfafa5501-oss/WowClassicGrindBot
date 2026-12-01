@@ -79,15 +79,18 @@ public sealed class RouteTarget
             return ForZone(named, db);
         }
 
+        if (playerUIMapId > 0 && db.TryGet(playerUIMapId, out WorldMapArea current))
+        {
+            return ForZone(current, db);
+        }
+
         if (PathSettings.TryFindRaceZone(playerRace.ToString(), db, out int raceUIMapId) &&
             db.TryGet(raceUIMapId, out WorldMapArea raceZone))
         {
             return ForZone(raceZone, db);
         }
 
-        return playerUIMapId > 0 && db.TryGet(playerUIMapId, out WorldMapArea current)
-            ? ForZone(current, db)
-            : null;
+        return null;
     }
 
     private static RouteTarget ForZone(WorldMapArea zone, WorldMapAreaDB db)

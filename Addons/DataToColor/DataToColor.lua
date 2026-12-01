@@ -99,8 +99,8 @@ local GetContainerItemInfo = DataToColor.GetContainerItemInfo
 local GetRuneCooldown = GetRuneCooldown
 local GetRuneType = GetRuneType
 
-local UnitBuff = UnitBuff
-local UnitDebuff = UnitDebuff
+local UnitBuff = DataToColor.UnitBuff
+local UnitDebuff = DataToColor.UnitDebuff
 local UnitXP = UnitXP
 local UnitXPMax = UnitXPMax
 local UnitExists = UnitExists
@@ -120,7 +120,7 @@ local PickupContainerItem = DataToColor.PickupContainerItem
 local GetInventoryItemLink = GetInventoryItemLink
 local DeleteCursorItem = DeleteCursorItem
 local GetMerchantItemLink = GetMerchantItemLink
-local GetItemInfo = GetItemInfo
+local GetItemInfo = DataToColor.GetItemInfo
 local GetCoinTextureString = GetCoinTextureString
 local UseContainerItem = DataToColor.UseContainerItem
 
@@ -173,12 +173,12 @@ DataToColor.DATA_CONFIG = {
     ACCEPT_PARTY_REQUESTS = false, -- O
     DECLINE_PARTY_REQUESTS = false, -- O
     AUTO_REPAIR_ITEMS = true, -- O
-    AUTO_RESURRECT = true,
+    AUTO_RESURRECT = true, -- Step119 (fafa 2026-12-01): auto release spirit & retrieve corpse at safe ~30yd CORPSE_IN_RANGE edge
     AUTO_SELL_GREY_ITEMS = true
 }
 
 local FRAME_CHANGE_RATE = 5
-local initPhase = 2 * FRAME_CHANGE_RATE
+local initPhase = 6 * FRAME_CHANGE_RATE
 
 -- Queue count header marker (must match AddonTicks.QUEUE_COUNT_MARKER in C#)
 -- First item in a queue batch encodes QUEUE_COUNT_MARKER + expectedCount
@@ -220,6 +220,8 @@ local CHAT_ITERATION_FRAME_CHANGE_RATE = FRAME_CHANGE_RATE
 DataToColor.globalTime = 0
 DataToColor.lastLoot = 0
 DataToColor.lastLootResetStart = 0
+DataToColor.lootOpenSeq = 0
+DataToColor.lootWindowActiveForSeq = false
 
 DataToColor.map = DataToColor.GetBestMapForUnit(DataToColor.C.unitPlayer)
 DataToColor.uiMapId = 0
@@ -283,7 +285,13 @@ DataToColor.EnemySummonQueue = DataToColor.TimedQueue:new(COMBAT_LOG_ITERATION_F
 -- Unified TextQueue for UTF-8 text transfer (totem names, target names, chat, etc.)
 DataToColor.TextQueue = DataToColor.TimedQueue:new(CHAT_ITERATION_FRAME_CHANGE_RATE, nil)
 local textQueueHead = 0
+local textQueueHold = 0
 local textQueueCurrentEntry = nil
+-- Store mailbox state on DataToColor table (0 extra Lua 5.1 upvalues in UpdateGlobalVariables!)
+DataToColor._tqIsMailbox = false
+DataToColor._latestTextMailbox = {}
+DataToColor._latestTextOrder = { 8, 7 } -- QuestState (8), PolestarNav (7)
+DataToColor._latestTextRrIdx = 0
 
 -- Text command types (must match C# TextCommand enum)
 local TEXT_CMD_CHAT_WHISPER = 0
@@ -293,6 +301,8 @@ local TEXT_CMD_CHAT_EMOTE = 3
 local TEXT_CMD_CHAT_PARTY = 4
 local TEXT_CMD_TARGET_NAME = 5
 local TEXT_CMD_TOTEM_NAME = 6
+local TEXT_CMD_POLESTAR_NAV = 7
+local TEXT_CMD_QUEST_STATE = 8
 
 -- Export for other files
 DataToColor.TextCommand = {
@@ -303,6 +313,8 @@ DataToColor.TextCommand = {
     ChatParty = TEXT_CMD_CHAT_PARTY,
     TargetName = TEXT_CMD_TARGET_NAME,
     TotemName = TEXT_CMD_TOTEM_NAME,
+    PolestarNav = TEXT_CMD_POLESTAR_NAV,
+    QuestState = TEXT_CMD_QUEST_STATE,
 }
 
 -- Pre-allocated free-list pool to avoid table allocation on push
@@ -335,14 +347,49 @@ local function releaseTextEntry(entry)
     textEntryFreeList[textEntryFreeCount] = entry
 end
 
+local LATEST_TEXT_CMDS = {
+    [TEXT_CMD_POLESTAR_NAV] = true,
+    [TEXT_CMD_QUEST_STATE] = true,
+}
+
+-- 8-bit deterministic checksum matching C# TextReader.ComputeChecksum ("*XX")
+local function ComputeTextChecksum(s)
+    local h = 0
+    for i = 1, #s do
+        h = (h * 31 + string.byte(s, i)) % 256
+    end
+    return string.format("*%02X", h)
+end
+
 -- Generic push to TextQueue (memory-efficient)
 function DataToColor:PushText(command, text)
-    if not text or text == "" then return end
+    if DataToColor.IsSecret(text) or type(text) ~= "string" or text == "" then return end
 
     -- Fast path: most strings won't have emoji
     local finalText = text
     if not DataToColor:IsUTF8Safe(text) then
         finalText = DataToColor:FilterUTF8(text)
+    end
+
+    if LATEST_TEXT_CMDS[command] then
+        -- Cap to 1018 bytes so +3 byte "*XX" checksum always fits 10-bit length (<= 1023)
+        if #finalText > 1018 then
+            finalText = finalText:sub(1, 1018)
+        end
+        local stamped = finalText .. ComputeTextChecksum(finalText)
+        local mb = DataToColor._latestTextMailbox
+        local prev = mb[command]
+        if prev then
+            prev.text = stamped
+            prev.len = #stamped
+        else
+            local entry = acquireTextEntry()
+            entry.cmd = command
+            entry.text = stamped
+            entry.len = #stamped
+            mb[command] = entry
+        end
+        return
     end
 
     local len = #finalText
@@ -427,16 +474,20 @@ end
 function DataToColor:OnInitialize()
     DataToColor:CreateConstants()
     DataToColor:InitStorage()
-    DataToColor:SetupRequirements()
+    if not DataToColor.IsForever() then
+        DataToColor:SetupRequirements()
+    end
     DataToColor:CreateFrames()
     DataToColor:RegisterSlashCommands()
     DataToColor:RegisterEvents()
 
-    UIErrorsFrame:UnregisterEvent("UI_ERROR_MESSAGE")
+    if not DataToColor.IsForever() then
+        UIErrorsFrame:UnregisterEvent("UI_ERROR_MESSAGE")
+    end
 end
 
 function DataToColor:OnEnteringWorld()
-    local version = GetAddOnMetadata('DataToColor', 'Version')
+    local version = GetAddOnMetadata('DataToColor', 'Version') or "unknown"
     DataToColor:Print("Welcome. Using " .. version)
     DataToColor:InitializeErrorLists()
 
@@ -455,7 +506,9 @@ function DataToColor:OnEnteringWorld()
     DataToColor.Libs.RangeCheck:activate()
 
     -- Ensure UIErrorsFrame stays disabled after loading screens
-    UIErrorsFrame:UnregisterEvent("UI_ERROR_MESSAGE")
+    if not DataToColor.IsForever() then
+        UIErrorsFrame:UnregisterEvent("UI_ERROR_MESSAGE")
+    end
 
     -- Initialize event-driven bit caching
     DataToColor:RegisterBitCacheEvents()
@@ -471,6 +524,8 @@ function DataToColor:SetupRequirements()
     -- Gameplay settings
     DataToColor.SafeSetCVar("autoInteract", 1)
     DataToColor.SafeSetCVar("autoLootDefault", 1)
+    DataToColor.SafeSetCVar("SoftTargetInteract", 3)
+    DataToColor.SafeSetCVar("SoftTargetInteractArc", 2)
     DataToColor.SafeSetCVar("UnitNameNPC", 1)                  -- NPC Names: Enabled
 
     -- Camera settings (Interface -> Camera / Mouse)
@@ -511,6 +566,8 @@ function DataToColor:Reset()
 
     DataToColor.globalTime = 0
     DataToColor.lastLoot = 0
+    DataToColor.lootOpenSeq = 0
+    DataToColor.lootWindowActiveForSeq = false
     DataToColor.uiErrorMessage = 0
     DataToColor.uiErrorMessageTime = 0
     DataToColor.gcdExpirationTime = 0
@@ -593,16 +650,22 @@ function DataToColor:ClearAllQueues()
     DataToColor.actionBarMacroQueue:clear()
 end
 
+local function SafeCall(label, fn, ...)
+    local ok, err = pcall(fn, ...)
+    if not ok then
+        DataToColor:Print("SafeCall error [" .. label .. "]: " .. tostring(err))
+    end
+    return ok
+end
+
 function DataToColor:FushState()
     DataToColor.targetChanged = true
 
-    DataToColor:Reset()
-    DataToColor:ClearAllQueues()
-
-    DataToColor:InitStorage()
-
-    DataToColor:PopulateSpellBookInfo()
-    DataToColor:InitUpdateQueues()
+    SafeCall("Reset", DataToColor.Reset, DataToColor)
+    SafeCall("ClearAllQueues", DataToColor.ClearAllQueues, DataToColor)
+    SafeCall("InitStorage", DataToColor.InitStorage, DataToColor)
+    SafeCall("PopulateSpellBookInfo", DataToColor.PopulateSpellBookInfo, DataToColor)
+    SafeCall("InitUpdateQueues", DataToColor.InitUpdateQueues, DataToColor)
 
     DataToColor:Print('Flush State')
 end
@@ -614,22 +677,22 @@ function DataToColor:ConsumeChanges()
 end
 
 function DataToColor:InitUpdateQueues()
-    DataToColor:InitEquipmentQueue()
-    DataToColor:InitBagQueue()
+    SafeCall("InitEquipmentQueue", DataToColor.InitEquipmentQueue, DataToColor)
+    SafeCall("InitBagQueue", DataToColor.InitBagQueue, DataToColor)
 
-    DataToColor:InitInventoryQueue(4)
-    DataToColor:InitInventoryQueue(3)
-    DataToColor:InitInventoryQueue(2)
-    DataToColor:InitInventoryQueue(1)
-    DataToColor:InitInventoryQueue(0)
+    SafeCall("InitInventoryQueue4", DataToColor.InitInventoryQueue, DataToColor, 4)
+    SafeCall("InitInventoryQueue3", DataToColor.InitInventoryQueue, DataToColor, 3)
+    SafeCall("InitInventoryQueue2", DataToColor.InitInventoryQueue, DataToColor, 2)
+    SafeCall("InitInventoryQueue1", DataToColor.InitInventoryQueue, DataToColor, 1)
+    SafeCall("InitInventoryQueue0", DataToColor.InitInventoryQueue, DataToColor, 0)
 
-    DataToColor:InitActionBarCostQueue()
-    DataToColor:InitActionBarCastTimeQueue()
-    DataToColor:InitSpellBookQueue()
-    DataToColor:InitTalentQueue()
-    DataToColor:InitBindingQueue()
-    DataToColor:InitActionBarTextureQueue()
-    DataToColor:InitActionBarMacroQueue()
+    SafeCall("InitActionBarCostQueue", DataToColor.InitActionBarCostQueue, DataToColor)
+    SafeCall("InitActionBarCastTimeQueue", DataToColor.InitActionBarCastTimeQueue, DataToColor)
+    SafeCall("InitSpellBookQueue", DataToColor.InitSpellBookQueue, DataToColor)
+    SafeCall("InitTalentQueue", DataToColor.InitTalentQueue, DataToColor)
+    SafeCall("InitBindingQueue", DataToColor.InitBindingQueue, DataToColor)
+    SafeCall("InitActionBarTextureQueue", DataToColor.InitActionBarTextureQueue, DataToColor)
+    SafeCall("InitActionBarMacroQueue", DataToColor.InitActionBarMacroQueue, DataToColor)
 end
 
 function DataToColor:InitEquipmentQueue()
@@ -743,9 +806,36 @@ function DataToColor:PopulateSpellBookInfo()
     end
 
     --------------------------------------------------------------------
+    -- Modern 11.x+ / Forever 1.60: C_SpellBook API
+    --------------------------------------------------------------------
+    if C_SpellBook and C_SpellBook.GetNumSpellBookSkillLines then
+        local bank = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player or 0
+        local spellType = Enum and Enum.SpellBookItemType and Enum.SpellBookItemType.Spell
+        local numLines = C_SpellBook.GetNumSpellBookSkillLines() or 0
+        for tab = 1, numLines do
+            local lineInfo = C_SpellBook.GetSpellBookSkillLineInfo(tab)
+            if lineInfo then
+                local offset = lineInfo.itemIndexOffset or 0
+                local numSlots = lineInfo.numSpellBookItems or 0
+                for i = offset + 1, offset + numSlots do
+                    local itemInfo = C_SpellBook.GetSpellBookItemInfo(i, bank)
+                    local sid = itemInfo and (itemInfo.spellID or itemInfo.actionID)
+                    if itemInfo and (not spellType or itemInfo.itemType == spellType) and sid then
+                        local known = not C_SpellBook.IsSpellKnown or C_SpellBook.IsSpellKnown(sid)
+                        if known then
+                            local name = C_SpellBook.GetSpellBookItemName(i, bank)
+                            local texture = C_SpellBook.GetSpellBookItemTexture(i, bank)
+                            RecordSpell(sid, name, texture)
+                        end
+                    end
+                end
+            end
+        end
+
+    --------------------------------------------------------------------
     -- Classic-era clients: no GetNumSpellTabs
     --------------------------------------------------------------------
-    if not GetNumSpellTabs then
+    elseif not GetNumSpellTabs then
         local i = 1
         while true do
             local name, rank, id
@@ -844,10 +934,10 @@ function DataToColor:InitTalentQueue()
     local count = 0
 
     if GetNumTalentTabs and GetNumTalents then
-        for tab = 1, GetNumTalentTabs(false, false) do
-            for i = 1, GetNumTalents(tab) do
+        for tab = 1, (GetNumTalentTabs(false, false) or 0) do
+            for i = 1, (GetNumTalents(tab) or 0) do
                 local _, _, tier, column, currentRank = GetTalentInfo(tab, i)
-                if currentRank > 0 then
+                if type(currentRank) == "number" and currentRank > 0 and type(tier) == "number" and type(column) == "number" then
                     count = count + 1
                     --                              1-3 +         1-11 +          1-4 +         1-5
                     talentHashes[count] = tab * 1000000 + tier * 10000 + column * 10 + currentRank
@@ -926,6 +1016,9 @@ function DataToColor:CreateFrames()
     end
 
     local function Pixel(func, value, slot)
+        if DataToColor.IsSecret(value) or type(value) ~= "number" then
+            value = 0
+        end
         if valueCache[slot] ~= value then
             valueCache[slot] = value
             local frame = frames[slot]
@@ -935,6 +1028,18 @@ function DataToColor:CreateFrames()
             return true
         end
         return false
+    end
+
+    local healthCurve
+    if C_CurveUtil and C_CurveUtil.CreateColorCurve and UnitHealthPercent then
+        local okCurve, c = pcall(function()
+            local curve = C_CurveUtil.CreateColorCurve()
+            curve:SetType(Enum.LuaCurveType.Linear)
+            curve:AddPoint(0, CreateColor(254 / 255, 0, 0, 1))
+            curve:AddPoint(1, CreateColor(254 / 255, 0, 1, 1))
+            return curve
+        end)
+        if okCurve then healthCurve = c end
     end
 
     local function UpdateGlobalTime()
@@ -997,10 +1102,31 @@ function DataToColor:CreateFrames()
             Pixel(int, DataToColor:Bits2Cached(), 9)
 
             Pixel(int, UnitHealthMax(DataToColor.C.unitPlayer), 10)
-            Pixel(int, UnitHealth(DataToColor.C.unitPlayer), 11)
+            local playerHp = UnitHealth(DataToColor.C.unitPlayer)
+            if DataToColor.IsSecret(playerHp) and healthCurve and frames[11].healthTex then
+                frames[11].healthTex:Show()
+                pcall(function()
+                    local c = UnitHealthPercent(DataToColor.C.unitPlayer, false, healthCurve)
+                    frames[11].healthTex:SetVertexColor(c:GetRGB())
+                end)
+            else
+                if frames[11].healthTex then frames[11].healthTex:Hide() end
+                Pixel(int, playerHp, 11)
+            end
 
+            local okB1 = pcall(function()
             Pixel(int, UnitPowerMax(DataToColor.C.unitPlayer, nil), 12) -- either mana, rage, energy
-            Pixel(int, UnitPower(DataToColor.C.unitPlayer, nil), 13) -- either mana, rage, energy
+            local playerPower = UnitPower(DataToColor.C.unitPlayer, nil)
+            if DataToColor.IsSecret(playerPower) and healthCurve and UnitPowerPercent and frames[13].healthTex then
+                frames[13].healthTex:Show()
+                pcall(function()
+                    local c = UnitPowerPercent(DataToColor.C.unitPlayer, nil, false, healthCurve)
+                    frames[13].healthTex:SetVertexColor(c:GetRGB())
+                end)
+            else
+                if frames[13].healthTex then frames[13].healthTex:Hide() end
+                Pixel(int, playerPower, 13)
+            end
 
             if DataToColor.C.CHARACTER_CLASS_ID == 6 then -- death Knight
                 local bloodRunes = 0
@@ -1034,7 +1160,17 @@ function DataToColor:CreateFrames()
                 Pixel(int, bloodRunes * 100 + frostRunes * 10 + unholyRunes, 15)
             else
                 Pixel(int, UnitPowerMax(DataToColor.C.unitPlayer, PowerType.Mana), 14)
-                Pixel(int, UnitPower(DataToColor.C.unitPlayer, PowerType.Mana), 15)
+                local playerMana = UnitPower(DataToColor.C.unitPlayer, PowerType.Mana)
+                if DataToColor.IsSecret(playerMana) and healthCurve and UnitPowerPercent and frames[15].healthTex then
+                    frames[15].healthTex:Show()
+                    pcall(function()
+                        local c = UnitPowerPercent(DataToColor.C.unitPlayer, PowerType.Mana, false, healthCurve)
+                        frames[15].healthTex:SetVertexColor(c:GetRGB())
+                    end)
+                else
+                    if frames[15].healthTex then frames[15].healthTex:Hide() end
+                    Pixel(int, playerMana, 15)
+                end
             end
 
             if globalTick - miniMapCacheTick >= 200 then
@@ -1050,7 +1186,17 @@ function DataToColor:CreateFrames()
             end
 
             Pixel(int, UnitHealthMax(DataToColor.C.unitTarget), 18)
-            Pixel(int, UnitHealth(DataToColor.C.unitTarget), 19)
+            local targetHp = UnitHealth(DataToColor.C.unitTarget)
+            if DataToColor.IsSecret(targetHp) and healthCurve and frames[19].healthTex and UnitExists(DataToColor.C.unitTarget) then
+                frames[19].healthTex:Show()
+                pcall(function()
+                    local c = UnitHealthPercent(DataToColor.C.unitTarget, false, healthCurve)
+                    frames[19].healthTex:SetVertexColor(c:GetRGB())
+                end)
+            else
+                if frames[19].healthTex then frames[19].healthTex:Hide() end
+                Pixel(int, targetHp, 19)
+            end
 
             -- 20
             local bagNum = DataToColor.bagQueue:shift(globalTick)
@@ -1100,6 +1246,8 @@ function DataToColor:CreateFrames()
             Pixel(int, itemId, 24)
             --DataToColor:Print("equipmentQueue ", equipmentSlot, " slot -> ", slot, " -> ", itemId)
 
+            end)
+            local okB2 = pcall(function()
             Pixel(int, DataToColor:isCurrentActionCached(1), 25)
             Pixel(int, DataToColor:isCurrentActionCached(2), 26)
             Pixel(int, DataToColor:isCurrentActionCached(3), 27)
@@ -1188,6 +1336,8 @@ function DataToColor:CreateFrames()
             Pixel(int, DataToColor.uiErrorMessageTime, 47)
             Pixel(int, DataToColor:shapeshiftForm(), 48) -- Shapeshift id https://wowwiki.fandom.com/wiki/API_GetShapeshiftForm
             Pixel(int, DataToColor:getRange(), 49) -- Represents minRange-maxRange ex. 0-5 5-15
+            end)
+            local okB3 = pcall(function()
 
             Pixel(int, UnitXP(DataToColor.C.unitPlayer), 50)
             Pixel(int, UnitXPMax(DataToColor.C.unitPlayer), 51)
@@ -1195,7 +1345,10 @@ function DataToColor:CreateFrames()
             DataToColor.uiErrorMessage = 0
 
             Pixel(int, DataToColor:CastingInfoSpellId(DataToColor.C.unitPlayer), 53)                                                                                                                                                                               -- SpellId being cast
-            Pixel(int, DataToColor:getAvgEquipmentDurabilityCached() * 100 + ((DataToColor.C.CHARACTER_CLASS_ID == 2 and UnitPower(DataToColor.C.unitPlayer, PowerType.HolyPower) or GetComboPoints(DataToColor.C.unitPlayer, DataToColor.C.unitTarget)) or 0), 54)                                                                                                                                                                                                                                                -- for paladin holy power or combo points
+            local comboOrHoly = DataToColor.C.CHARACTER_CLASS_ID == 2
+                and DataToColor.PlainOr(UnitPower(DataToColor.C.unitPlayer, PowerType.HolyPower), 0)
+                or DataToColor.PlainOr(GetComboPoints(DataToColor.C.unitPlayer, DataToColor.C.unitTarget), 0)
+            Pixel(int, DataToColor:getAvgEquipmentDurabilityCached() * 100 + (type(comboOrHoly) == "number" and comboOrHoly or 0), 54) -- for paladin holy power or combo points
 
             -- mainHand * 10000 + offHand * 100 + ranged, each 0-99 (99 = slot empty or item has no durability)
             Pixel(int, DataToColor:getWeaponDurabilityCached(), 116)
@@ -1212,8 +1365,9 @@ function DataToColor:CreateFrames()
             Pixel(int, min(16, playerDebuffCount) * 1000000 + playerBuffCount * 10000 + targetDebuffCount * 100 + targetBuffCount, 55)
 
             if DataToColor.targetChanged then
-                local targetLevel = UnitLevelSafe(DataToColor.C.unitTarget, playerLevel)
-                Pixel(int, targetLevel * 100 + DataToColor.C.unitClassification[UnitClassification(DataToColor.C.unitTarget)], 43)
+                local targetLevel = DataToColor.PlainOr(UnitLevelSafe(DataToColor.C.unitTarget, playerLevel), 0)
+                local tCls = DataToColor.PlainOr(UnitClassification(DataToColor.C.unitTarget), "normal")
+                Pixel(int, (type(targetLevel) == "number" and targetLevel or 0) * 100 + (DataToColor.C.unitClassification[tCls] or 0), 43)
                 Pixel(int, DataToColor:NpcId(DataToColor.C.unitTarget), 56) -- target id
                 Pixel(int, DataToColor:getGuidFromUnit(DataToColor.C.unitTarget), 57)
             end
@@ -1253,6 +1407,8 @@ function DataToColor:CreateFrames()
             end
 
             Pixel(int, DataToColor.trainerQueue:shift(globalTick) or 0, 115)
+            end)
+            local okB4 = pcall(function()
 
             Pixel(int, DataToColor:CustomTrigger(DataToColor.customTrigger1), 74)
             Pixel(int, DataToColor:getMeleeAttackSpeed(DataToColor.C.unitPlayer), 75)
@@ -1356,8 +1512,9 @@ function DataToColor:CreateFrames()
                 Pixel(int, 0, 93)
             end
 
-            local mouseoverLevel = UnitLevelSafe(DataToColor.C.unitmouseover, playerLevel)
-            Pixel(int, mouseoverLevel * 100 + DataToColor.C.unitClassification[UnitClassification(DataToColor.C.unitmouseover)], 85)
+            local mouseoverLevel = DataToColor.PlainOr(UnitLevelSafe(DataToColor.C.unitmouseover, playerLevel), 0)
+            local mCls = DataToColor.PlainOr(UnitClassification(DataToColor.C.unitmouseover), "normal")
+            Pixel(int, (type(mouseoverLevel) == "number" and mouseoverLevel or 0) * 100 + (DataToColor.C.unitClassification[mCls] or 0), 85)
 
             Pixel(int, DataToColor:NpcId(DataToColor.C.unitmouseover), 86)
             Pixel(int, DataToColor:getGuidFromUnit(DataToColor.C.unitmouseover), 87)
@@ -1392,22 +1549,44 @@ function DataToColor:CreateFrames()
                 DataToColor.globalTime - DataToColor.lastLootResetStart >= LOOT_RESET_RATE then
                 DataToColor.lastLoot = DataToColor.C.Loot.Corpse
             end
-            local lootItemCount = GetNumLootItems()
-            Pixel(int, lootItemCount * 10 + DataToColor.lastLoot, 97)
+            local lootItemCount = min(GetNumLootItems() or 0, 99)
+            local lootSeq = (DataToColor.lootOpenSeq or 0) % 16000
+            Pixel(int, lootSeq * 1000 + lootItemCount * 10 + (DataToColor.lastLoot % 10), 97)
 
-            -- TextQueue output (UTF-8 text transfer for totem names, chat, etc.)
-            local textEntry = DataToColor.TextQueue:peek()
+            -- TextQueue + Latest-Value Mailbox output (UTF-8 text transfer)
+            if not textQueueCurrentEntry then
+                local fifoEntry = DataToColor.TextQueue:peek()
+                if fifoEntry then
+                    textQueueCurrentEntry = fifoEntry
+                    DataToColor._tqIsMailbox = false
+                    textQueueHead = 1
+                    textQueueHold = 0
+                else
+                    local order = DataToColor._latestTextOrder
+                    local mb = DataToColor._latestTextMailbox
+                    for k = 1, #order do
+                        DataToColor._latestTextRrIdx = (DataToColor._latestTextRrIdx % #order) + 1
+                        local cmdKey = order[DataToColor._latestTextRrIdx]
+                        local mbEntry = mb[cmdKey]
+                        if mbEntry then
+                            mb[cmdKey] = nil
+                            textQueueCurrentEntry = mbEntry
+                            DataToColor._tqIsMailbox = true
+                            textQueueHead = 1
+                            textQueueHold = 0
+                            break
+                        end
+                    end
+                end
+            end
+
+            local textEntry = textQueueCurrentEntry
             if not textEntry then
                 Pixel(int, 0, 98)
                 Pixel(int, 0, 99)
                 textQueueHead = 0
-                textQueueCurrentEntry = nil
+                textQueueHold = 0
             else
-                if textQueueCurrentEntry ~= textEntry then
-                    textQueueCurrentEntry = textEntry
-                    textQueueHead = 1
-                end
-
                 -- Pack 3 UTF-8 bytes into data cell (no allocation)
                 local data = DataToColor:PackUTF8Bytes(textEntry.text, textQueueHead)
 
@@ -1418,15 +1597,23 @@ function DataToColor:CreateFrames()
                 Pixel(int, data, 98)
                 Pixel(int, meta, 99)
 
-                textQueueHead = textQueueHead + 3
-                if textQueueHead > textEntry.len then
-                    -- Release entry back to pool before shifting
-                    local completed = DataToColor.TextQueue:shift(globalTick)
-                    if completed then
-                        releaseTextEntry(completed)
+                textQueueHold = textQueueHold + 1
+                if textQueueHold >= 3 then
+                    textQueueHold = 0
+                    textQueueHead = textQueueHead + 3
+                    if textQueueHead > textEntry.len then
+                        if DataToColor._tqIsMailbox then
+                            releaseTextEntry(textEntry)
+                        else
+                            local completed = DataToColor.TextQueue:shift(globalTick)
+                            if completed then
+                                releaseTextEntry(completed)
+                            end
+                        end
+                        textQueueHead = 0
+                        textQueueCurrentEntry = nil
+                        DataToColor._tqIsMailbox = false
                     end
-                    textQueueHead = 0
-                    textQueueCurrentEntry = nil
                 end
             end
 
@@ -1479,7 +1666,18 @@ function DataToColor:CreateFrames()
             Pixel(int, DataToColor.EnemySummonQueue:shift(globalTick) or 0, 110)
 
             local _, playerRunSpeed = GetUnitSpeed(DataToColor.C.unitPlayer)
-            Pixel(fixed20, playerRunSpeed or 0, 111)
+            playerRunSpeed = DataToColor.PlainOr(playerRunSpeed, 0)
+            Pixel(fixed20, type(playerRunSpeed) == "number" and playerRunSpeed or 0, 111)
+            end)
+            if DataToColor.customTrigger1 then
+                local anyErr = (not okB1) or (not okB2) or (not okB3) or (not okB4)
+                if anyErr then DataToColor.customTrigger1[15] = 2 end
+                if not okB1 then DataToColor.customTrigger1[16] = 2 end
+                if not okB2 then DataToColor.customTrigger1[17] = 2 end
+                if not okB3 then DataToColor.customTrigger1[18] = 2 end
+                if not okB4 then DataToColor.customTrigger1[19] = 2 end
+                Pixel(int, DataToColor:CustomTrigger(DataToColor.customTrigger1), 74)
+            end
 
             UpdateGlobalTime()
             -- NUMBER_OF_FRAMES - 1 reserved for validation
@@ -1490,6 +1688,10 @@ function DataToColor:CreateFrames()
 
             DataToColor:Update()
         elseif not SETUP_SEQUENCE then
+            if frames[11].healthTex then frames[11].healthTex:Hide() end
+            if frames[13].healthTex then frames[13].healthTex:Hide() end
+            if frames[15].healthTex then frames[15].healthTex:Hide() end
+            if frames[19].healthTex then frames[19].healthTex:Hide() end
             if globalTick < initPhase then
                 for i = 1, NUMBER_OF_FRAMES - 1 do
                     Pixel(int, 0, i)
@@ -1500,6 +1702,10 @@ function DataToColor:CreateFrames()
         end
 
         if SETUP_SEQUENCE then
+            if frames[11].healthTex then frames[11].healthTex:Hide() end
+            if frames[13].healthTex then frames[13].healthTex:Hide() end
+            if frames[15].healthTex then frames[15].healthTex:Hide() end
+            if frames[19].healthTex then frames[19].healthTex:Hide() end
             -- Emits meta data in data square index 0 concerning our estimated cell size, number of rows, and the numbers of frames
             Pixel(int, CELL_SPACING * 10000000 + CELL_SIZE * 100000 + 1000 * FRAME_ROWS + NUMBER_OF_FRAMES, 0)
             -- Assign pixel squares a value equivalent to their respective indices.
@@ -1527,6 +1733,7 @@ function DataToColor:CreateFrames()
             insets = { top = 0, left = 0, bottom = 0, right = 0 },
         })
         f:SetFrameStrata("TOOLTIP")
+        f:SetFrameLevel(9900)
         f:SetBackdropColor(0, 0, 0, 1)
         return f
     end
@@ -1535,7 +1742,8 @@ function DataToColor:CreateFrames()
     local backgroundframe = genFrame("frame_bg", 0, 0)
     backgroundframe:SetHeight(FRAME_ROWS * (CELL_SIZE + CELL_SPACING))
     backgroundframe:SetWidth(ceil(NUMBER_OF_FRAMES / FRAME_ROWS) * (CELL_SIZE + CELL_SPACING))
-    backgroundframe:SetFrameStrata("FULLSCREEN_DIALOG")
+    backgroundframe:SetFrameStrata("TOOLTIP")
+    backgroundframe:SetFrameLevel(9899)
     backgroundframe:SetBackdropColor(0, 0, 0, 1)
 
     for frame = 0, NUMBER_OF_FRAMES - 1 do
@@ -1543,6 +1751,13 @@ function DataToColor:CreateFrames()
         local y = frame % FRAME_ROWS
         local x = floor(frame / FRAME_ROWS)
         frames[frame] = genFrame("frame_" .. tostring(frame), x, y)
+        if frame == 11 or frame == 13 or frame == 15 or frame == 19 then
+            local tex = frames[frame]:CreateTexture(nil, "OVERLAY")
+            tex:SetAllPoints(frames[frame])
+            tex:SetColorTexture(1, 1, 1, 1)
+            tex:Hide()
+            frames[frame].healthTex = tex
+        end
         valueCache[frame] = -1
         updateCount[frame] = 0
     end
@@ -1644,6 +1859,27 @@ end
 -- Usage: /run DataToColor:PS("Immolate",1)
 -- Handles ranked spells like "Immolate(Rank 9)" by matching prefix
 function DataToColor:PS(name, slot)
+    if C_SpellBook and C_SpellBook.GetSpellBookItemName and C_SpellBook.PickupSpellBookItem then
+        local bank = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player or 0
+        local best = nil
+        for i = 1, 500 do
+            local n = C_SpellBook.GetSpellBookItemName(i, bank)
+            if not n then break end
+            if n == name or n:find("^" .. name .. "[%s%(]") then
+                best = i
+            elseif best then
+                break
+            end
+        end
+        if best then
+            C_SpellBook.PickupSpellBookItem(best, bank)
+            PlaceAction(slot)
+            ClearCursor()
+            return true
+        end
+        return false
+    end
+
     local bookType = "spell"
     local best = nil
     for i = 1, 500 do

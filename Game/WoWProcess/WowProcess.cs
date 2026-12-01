@@ -32,6 +32,8 @@ public sealed class WowProcess
 
     private Process process;
 
+    private IntPtr cachedWindowHandle;
+
     private int id = -1;
     public int Id
     {
@@ -39,13 +41,39 @@ public sealed class WowProcess
         set
         {
             id = value;
+            cachedWindowHandle = IntPtr.Zero;
             process = Process.GetProcessById(id);
         }
     }
 
     public string ProcessName => process.ProcessName;
 
-    public IntPtr MainWindowHandle => process.MainWindowHandle;
+    public IntPtr MainWindowHandle
+    {
+        get
+        {
+            WinAPI.NativeMethods.EnsureDefaultDesktop();
+
+            IntPtr h = cachedWindowHandle;
+            if (h != IntPtr.Zero && WinAPI.NativeMethods.IsWindow(h))
+                return h;
+
+            h = process.MainWindowHandle;
+            if (h == IntPtr.Zero)
+            {
+                process.Refresh();
+                h = process.MainWindowHandle;
+            }
+
+            if (h == IntPtr.Zero)
+            {
+                h = WinAPI.NativeMethods.FindMainWindowForProcess(process.Id);
+            }
+
+            cachedWindowHandle = h;
+            return h;
+        }
+    }
 
     public bool IsRunning { get; private set; }
 
@@ -83,6 +111,7 @@ public sealed class WowProcess
                 {
                     process = p;
                     id = process.Id;
+                    cachedWindowHandle = IntPtr.Zero;
                     Path = path;
                     FileVersion = version;
                     IsRunning = true;

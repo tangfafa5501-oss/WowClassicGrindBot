@@ -78,6 +78,7 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     private readonly ApproachThrottle approachThrottle;
 
     private long approachStart;
+    private long lastCombatSwitchAt;
 
     private double nextStuckCheckTime;
 
@@ -168,17 +169,29 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     {
         wait.Update();
 
-        if (bits.Combat() && !bits.Target_Combat() &&
-            !combatLog.ToPull.Contains(playerReader.TargetGuid))
+        bool beingHitByOther = bits.Combat() &&
+            !playerReader.IsInMeleeRange() &&
+            GetElapsedTime(lastCombatSwitchAt).TotalMilliseconds >= 1500 &&
+            (!bits.Target_Combat() ||
+             (combatLog.DamageTakenCount() > 0 &&
+              playerReader.SinceDamageTakenMs() < 3000 &&
+              !combatLog.DamageTaken.Contains(playerReader.TargetGuid) &&
+              playerReader.MinRange() >= 8));
+
+        if (beingHitByOther ||
+            (bits.Combat() && !bits.Target_Combat() &&
+             !combatLog.ToPull.Contains(playerReader.TargetGuid)))
         {
+            lastCombatSwitchAt = GetTimestamp();
             stopMoving.Stop();
 
             LogPreventExtraPull(logger);
+            combatLog.ToPull.Remove(playerReader.TargetGuid);
 
             input.PressClearTarget();
-            wait.Update();
+            wait.Until(200, bits.NoTarget);
 
-            combatTracker.AcquiredTarget(5000);
+            combatTracker.AcquiredTarget(600);
             return;
         }
 
@@ -200,7 +213,7 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
         if (!bits.Combat())
         {
             NonCombatApproach();
-            RandomJump();
+            // Disabled flat-ground random jumping per user feedback (matches FollowRouteGoal).
         }
     }
 
@@ -441,14 +454,9 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
         initialTargetGuid = -1;
     }
 
-    private void RandomJump()
+    private static void RandomJump()
     {
-        if (ApproachDurationMs > MIN_TIME_TILL_IDLE &&
-            input.Jump.SinceLastClickMs > Random.Shared.Next(5000, 25_000))
-        {
-            input.PressJump();
-            wait.Update();
-        }
+        // Disabled per user rule (2026-12-01): no unprovoked random jumping; jump only via StuckDetector unstuck.
     }
 
     private bool HasValidSoftInteract()

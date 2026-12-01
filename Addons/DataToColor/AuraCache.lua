@@ -12,8 +12,8 @@ local Load = select(2, ...)
 local DataToColor = unpack(Load)
 
 -- Cache WoW API locally
-local UnitBuff = UnitBuff
-local UnitDebuff = UnitDebuff
+local UnitBuff = DataToColor.UnitBuff
+local UnitDebuff = DataToColor.UnitDebuff
 local UnitExists = UnitExists
 local UnitGUID = UnitGUID
 local GetTime = GetTime
@@ -90,6 +90,28 @@ local function RefreshBuffCache(unitId)
     local cache = unitCache[unitId]
     if not cache then return end
 
+    -- Forever 1.60.1 (12.0 engine): during combat C_Secrets.ShouldAurasBeSecret() hides
+    -- UnitBuff results. Preserve known non-expired player buffs instead of wiping them to 0!
+    if unitId == "player" and C_Secrets and C_Secrets.ShouldAurasBeSecret and C_Secrets.ShouldAurasBeSecret() then
+        local now = GetTime()
+        local writeIdx = 0
+        for i = 1, cache.buffCount do
+            local e = cache.buffs[i]
+            if e and (not e.expirationTime or e.expirationTime == 0 or e.expirationTime > now) then
+                writeIdx = writeIdx + 1
+                cache.buffs[writeIdx] = e
+            elseif e then
+                ReleaseAuraEntry(e)
+            end
+        end
+        for i = writeIdx + 1, cache.buffCount do
+            cache.buffs[i] = nil
+        end
+        cache.buffCount = writeIdx
+        cache.lastUpdate = now
+        return
+    end
+
     -- Release old entries back to pool
     for i = 1, cache.buffCount do
         if cache.buffs[i] then
@@ -105,15 +127,21 @@ local function RefreshBuffCache(unitId)
         return
     end
 
-    cache.guid = UnitGUID(unitId)
+    cache.guid = DataToColor.PlainOr(UnitGUID(unitId), nil)
     cache.lastUpdate = GetTime()
 
     -- Scan buffs (max 40)
+    local IsSecret = DataToColor.IsSecret
     for i = 1, 40 do
-        local name, texture, count, debuffType, duration, expirationTime = UnitBuff(unitId, i)
-        if not name then
+        local ok, name, texture, count, debuffType, duration, expirationTime = pcall(UnitBuff, unitId, i)
+        if not ok or not name then
             break
         end
+        if IsSecret(name) then name = "" end
+        if IsSecret(texture) then texture = 0 end
+        if IsSecret(count) then count = 0 end
+        if IsSecret(duration) then duration = 0 end
+        if IsSecret(expirationTime) then expirationTime = 0 end
 
         local entry = AcquireAuraEntry()
         entry.name = name
@@ -147,11 +175,17 @@ local function RefreshDebuffCache(unitId)
     end
 
     -- Scan debuffs (max 40)
+    local IsSecret = DataToColor.IsSecret
     for i = 1, 40 do
-        local name, texture, count, debuffType, duration, expirationTime = UnitDebuff(unitId, i)
-        if not name then
+        local ok, name, texture, count, debuffType, duration, expirationTime = pcall(UnitDebuff, unitId, i)
+        if not ok or not name then
             break
         end
+        if IsSecret(name) then name = "" end
+        if IsSecret(texture) then texture = 0 end
+        if IsSecret(count) then count = 0 end
+        if IsSecret(duration) then duration = 0 end
+        if IsSecret(expirationTime) then expirationTime = 0 end
 
         local entry = AcquireAuraEntry()
         entry.name = name

@@ -144,16 +144,6 @@
         ]
       },
       {
-        "Name": "Thunder Clap",
-        "Key": "6",
-        "WhenUsable": true,
-        "Cooldown": 16000,
-        "Requirements": [
-          "!Thunder Clap",
-          "Form:Warrior_BattleStance && MobCount > 1"
-        ]
-      },
-      {
         "Name": "Overpower",
         "Key": "0",
         "WhenUsable": true,

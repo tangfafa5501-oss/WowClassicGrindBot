@@ -45,14 +45,6 @@
         "AfterCastDelay": 25
       },
       {
-        "Name": "Thunder Clap",
-        "Key": "6",
-        "WhenUsable": true,
-        "Requirements": [
-          "!Thunder Clap && MobCount > 1"
-        ]
-      },
-      {
         "Name": "Overpower",
         "Key": "0",
         "WhenUsable": true

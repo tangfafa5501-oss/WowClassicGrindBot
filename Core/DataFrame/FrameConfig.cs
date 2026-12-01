@@ -29,8 +29,8 @@ public static class FrameConfig
 
             bool sameVersion = config.Version == FrameConfigMeta.Version;
             bool sameAddonVersion = config.AddonVersion == addonVersion;
-            bool sameRect = config.Rect.Width == rect.Width && config.Rect.Height == rect.Height;
-            return sameAddonVersion && sameVersion && sameRect && config.Frames.Length > 1;
+            // WowScreenWGC now auto-resyncs DataFrames dynamically on any window resize, so never delete frame_config.json on resize!
+            return sameAddonVersion && sameVersion && config.Frames.Length > 1;
         }
         catch
         {

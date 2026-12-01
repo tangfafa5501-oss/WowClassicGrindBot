@@ -25,11 +25,13 @@ public readonly struct Model
     public readonly float[] vertices;           // 3 per vertex
     public readonly float[] boundingVertices;   // 3 per vertex
     public readonly ushort[] boundingTriangles;
+    public readonly ushort[] visualTriangles;   // 3 per visual triangle (indices into vertices)
 
-    public Model(float[] vertices, ushort[] boundingTriangles, float[] boundingVertices)
+    public Model(float[] vertices, ushort[] boundingTriangles, float[] boundingVertices, ushort[]? visualTriangles = null)
     {
         this.vertices = vertices;
         this.boundingTriangles = boundingTriangles;
         this.boundingVertices = boundingVertices;
+        this.visualTriangles = visualTriangles ?? [];
     }
 }

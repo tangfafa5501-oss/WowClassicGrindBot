@@ -23,7 +23,7 @@ public sealed class SafeSpotCollector : IDisposable
         this.playerReader = playerReader;
         this.bits = bits;
 
-        timer = new(Update, null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+        timer = new(Update, null, TimeSpan.Zero, TimeSpan.FromSeconds(1));
     }
 
     public void Dispose()
@@ -36,17 +36,27 @@ public sealed class SafeSpotCollector : IDisposable
         if (bits.Combat())
             return;
 
-        if (MapLocations.TryPeek(out Vector3 lastMapPos) &&
-            lastMapPos == playerReader.MapPosNoZ)
+        Vector3 pos = playerReader.MapPosNoZ;
+        if (pos == Vector3.Zero)
             return;
 
-        MapLocations.Push(playerReader.MapPosNoZ);
+        lock (MapLocations)
+        {
+            if (MapLocations.TryPeek(out Vector3 lastMapPos) &&
+                lastMapPos == pos)
+                return;
+
+            MapLocations.Push(pos);
+        }
     }
 
     public void Reduce(Vector3 mapPosition)
     {
         lock (MapLocations)
         {
+            if (MapLocations.Count <= 1)
+                return;
+
             Vector3 closestM = default;
             float distanceM = float.MaxValue;
 
@@ -60,7 +70,7 @@ public sealed class SafeSpotCollector : IDisposable
                 }
             }
 
-            while (MapLocations.TryPeek(out var p) && p != closestM)
+            while (MapLocations.Count > 1 && MapLocations.TryPeek(out var p) && p != closestM)
             {
                 MapLocations.Pop();
             }

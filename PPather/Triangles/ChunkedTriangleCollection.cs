@@ -45,6 +45,8 @@ public sealed class ChunkedTriangleCollection
     private readonly ILogger logger;
     private readonly MPQTriangleSupplier supplier;
     private readonly SparseMatrix2D<TriangleCollection> chunks;
+    private readonly Dictionary<int, (TriangleCollection tc, long touch)> visualChunks = [];
+    private const int maxVisualCache = 4;
 
     /// <summary>
     /// Most ADT chunks kept resident. Each cached chunk is a whole ADT's
@@ -88,6 +90,11 @@ public sealed class ChunkedTriangleCollection
 
             chunks.Clear();
             touch.Clear();
+            foreach (var vc in visualChunks.Values)
+            {
+                vc.tc.Clear();
+            }
+            visualChunks.Clear();
         }
     }
 
@@ -233,6 +240,61 @@ public sealed class ChunkedTriangleCollection
     public TriangleCollection GetChunkAt(float x, float y)
     {
         return LoadChunkAt(x, y);
+    }
+
+    /// <summary>
+    /// Loads a 1:1 visual CASC ADT chunk (terrain + WMO render/detail + M2 visual .skin meshes)
+    /// into a small 4-chunk LRU cache without modifying Navmesh collision chunks.
+    /// </summary>
+    public TriangleCollection GetVisualChunkAt(float x, float y)
+    {
+        GetGridStartAt(x, y, out int grid_x, out int grid_y);
+        int key = chunks.GetKey(grid_x, grid_y);
+
+        lock (cacheLock)
+        {
+            if (visualChunks.TryGetValue(key, out var cached))
+            {
+                visualChunks[key] = (cached.tc, ++touchSeq);
+                return cached.tc;
+            }
+        }
+
+        GetGridLimits(grid_x, grid_y, out float min_x, out float min_y, out float max_x, out float max_y);
+        TriangleCollection tc = new(logger);
+        tc.SetLimits(min_x - 1, min_y - 1, -1E30f, max_x + 1, max_y + 1, 1E30f);
+        supplier.GetVisualTriangles(tc, min_x, min_y, max_x, max_y);
+
+        lock (cacheLock)
+        {
+            if (visualChunks.TryGetValue(key, out var raced))
+            {
+                tc.Clear();
+                visualChunks[key] = (raced.tc, ++touchSeq);
+                return raced.tc;
+            }
+
+            visualChunks[key] = (tc, ++touchSeq);
+            while (visualChunks.Count > maxVisualCache)
+            {
+                int oldestKey = 0;
+                long oldestTouch = long.MaxValue;
+                foreach ((int k, var entry) in visualChunks)
+                {
+                    if (entry.touch < oldestTouch)
+                    {
+                        oldestTouch = entry.touch;
+                        oldestKey = k;
+                    }
+                }
+                if (visualChunks.Remove(oldestKey, out var evicted))
+                {
+                    evicted.tc.Clear();
+                }
+            }
+        }
+
+        return tc;
     }
 
     /// <summary>

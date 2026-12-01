@@ -12,4 +12,5 @@ public sealed class GoapAgentState
     public bool Gathering { get; set; }
 
     public HashSet<int> RecentlyLooted { get; } = [];
+    public HashSet<int> SoftLootAttempted { get; } = [];
 }

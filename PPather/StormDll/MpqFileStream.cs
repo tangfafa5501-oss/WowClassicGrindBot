@@ -12,6 +12,7 @@ public sealed class MpqFileStream : Stream
     public const int MaxStackLimit = 1024;
 
     private readonly long length;
+    private readonly byte[]? memoryBuffer;
 
     private nint fileHandle;
     private long position;
@@ -22,6 +23,12 @@ public sealed class MpqFileStream : Stream
 
         long low = Archive.SFileGetFileSize(fileHandle, out long high);
         length = (high << 32) | low;
+    }
+
+    public MpqFileStream(byte[] memoryBuffer)
+    {
+        this.memoryBuffer = memoryBuffer;
+        length = memoryBuffer.Length;
     }
 
     public sealed override bool CanRead => true;
@@ -46,6 +53,17 @@ public sealed class MpqFileStream : Stream
         if (count < 0)
             throw new ArgumentOutOfRangeException(nameof(count));
 
+        if (memoryBuffer != null)
+        {
+            int avail = (int)Math.Min(count, length - position);
+            if (avail <= 0)
+                return 0;
+
+            Buffer.BlockCopy(memoryBuffer, (int)position, buffer, offset, avail);
+            position += avail;
+            return avail;
+        }
+
         Span<byte> span = buffer.AsSpan(offset);
         bool success = Archive.SFileReadFile(fileHandle, span, count, out long bytesRead);
         position += bytesRead;
@@ -62,6 +80,17 @@ public sealed class MpqFileStream : Stream
 
     public sealed override int Read(Span<byte> buffer)
     {
+        if (memoryBuffer != null)
+        {
+            int avail = (int)Math.Min(buffer.Length, length - position);
+            if (avail <= 0)
+                return 0;
+
+            memoryBuffer.AsSpan((int)position, avail).CopyTo(buffer);
+            position += avail;
+            return avail;
+        }
+
         // Never ask StormLib for more than the caller's span can hold - it
         // writes straight into the buffer, so passing the file length would
         // overrun any span shorter than the file.
@@ -85,6 +114,19 @@ public sealed class MpqFileStream : Stream
 
     public sealed override long Seek(long offset, SeekOrigin origin)
     {
+        if (memoryBuffer != null)
+        {
+            long target = origin switch
+            {
+                SeekOrigin.Begin => offset,
+                SeekOrigin.Current => position + offset,
+                SeekOrigin.End => length + offset,
+                _ => throw new ArgumentOutOfRangeException(nameof(origin))
+            };
+            position = Math.Clamp(target, 0, length);
+            return position;
+        }
+
         if (origin == SeekOrigin.Current && offset < 0)
         {
             offset = Position + offset;
@@ -116,15 +158,22 @@ public sealed class MpqFileStream : Stream
     {
         base.Close();
 
-        if (fileHandle == nint.Zero)
+        if (memoryBuffer != null || fileHandle == nint.Zero)
             return;
 
-        Archive.SFileCloseFile(fileHandle);
+        _ = Archive.SFileCloseFile(fileHandle);
         fileHandle = nint.Zero;
     }
 
     public void ReadAllBytesTo(byte[] buffer)
     {
-        Read(buffer, 0, (int)Length);
+        if (memoryBuffer != null)
+        {
+            Buffer.BlockCopy(memoryBuffer, 0, buffer, 0, (int)length);
+            position = length;
+            return;
+        }
+
+        _ = Read(buffer, 0, (int)length);
     }
 }

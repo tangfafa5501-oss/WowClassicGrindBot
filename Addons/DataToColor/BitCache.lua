@@ -30,8 +30,8 @@ local IsFalling = IsFalling
 local IsFlying = IsFlying
 local IsIndoors = IsIndoors
 local IsStealthed = IsStealthed
-local IsAutoRepeatSpell = IsAutoRepeatSpell
-local IsCurrentSpell = IsCurrentSpell
+local IsAutoRepeatSpell = DataToColor.IsAutoRepeatSpell
+local IsCurrentSpell = DataToColor.IsCurrentSpell
 local GetMirrorTimerInfo = GetMirrorTimerInfo
 local HasPetUI = HasPetUI
 local GetPetHappiness = GetPetHappiness
@@ -142,9 +142,10 @@ local BITCACHE_ENABLED = true
 --------------------------------------------------------------------------------
 
 local function IsUnitHostile(unit, target)
-    return UnitExists(target) and
-           (UnitReaction(unit, target) or 0) <= 4 and
-           not UnitIsFriend(unit, target)
+    if not UnitExists(target) then return false end
+    local reaction = DataToColor.PlainOr(UnitReaction(unit, target), 5)
+    local isFriend = DataToColor.PlainOr(UnitIsFriend(unit, target), false)
+    return (reaction or 0) <= 4 and not isFriend
 end
 
 local function IsUnitsTargetIsPlayerOrPet(unit, unitTarget)
@@ -269,7 +270,7 @@ local function UpdatePetCache()
     bits1Cache.petIsAlive = petVisible and not petDead
 
     -- Pet happiness (Classic only)
-    if DataToColor:IsClassicPreCata() then
+    if DataToColor:IsClassicPreCata() and GetPetHappiness then
         bits1Cache.petIsHappy = GetPetHappiness() == 3
     else
         bits1Cache.petIsHappy = true
@@ -318,7 +319,11 @@ end
 
 -- Update player combat state
 local function UpdatePlayerCombatCache()
-    bits1Cache.playerInCombat = UnitAffectingCombat(DataToColor.C.unitPlayer) or false
+    if DataToColor.PlayerInCombatSafe then
+        bits1Cache.playerInCombat = DataToColor:PlayerInCombatSafe()
+    else
+        bits1Cache.playerInCombat = UnitAffectingCombat(DataToColor.C.unitPlayer) or false
+    end
 end
 
 -- Update player death state
@@ -362,7 +367,8 @@ end
 
 -- Update talent points
 local function UpdateTalentCache()
-    bits1Cache.hasUnspentTalents = UnitCharacterPoints(DataToColor.C.unitPlayer) > 0
+    local pts = DataToColor.PlainOr(UnitCharacterPoints(DataToColor.C.unitPlayer), 0)
+    bits1Cache.hasUnspentTalents = (pts or 0) > 0
 end
 
 -- Update auto-attack/spell states
@@ -418,7 +424,7 @@ end
 -- reports what is on screen right now: the bot uses it to decide whether interacting
 -- again would close a window that is already open.
 local function UpdateMerchantFrameCache()
-    bits3Cache.merchantFrameShown = MerchantFrame:IsShown() or false
+    bits3Cache.merchantFrameShown = (DataToColor.merchantOpen == true) or (MerchantFrame and MerchantFrame:IsShown()) or false
 end
 
 --------------------------------------------------------------------------------
@@ -428,7 +434,19 @@ end
 --------------------------------------------------------------------------------
 
 local function UpdatePolledValues()
-    -- Movement/position states - must be real-time for accurate bot behavior
+    -- Movement/position/combat states - must be real-time for accurate bot behavior
+    if DataToColor.PlayerInCombatSafe then
+        -- Forever 1.60.1: combine REGEN event state with secret-safe API reads
+        bits1Cache.playerInCombat = DataToColor:PlayerInCombatSafe()
+        bits1Cache.playerIsDeadOrGhost = DataToColor.SafeFlag(UnitIsDeadOrGhost, DataToColor.C.unitPlayer) or false
+    else
+        bits1Cache.playerInCombat = UnitAffectingCombat(DataToColor.C.unitPlayer) or false
+        bits1Cache.playerIsDeadOrGhost = UnitIsDeadOrGhost(DataToColor.C.unitPlayer) or false
+    end
+    -- Forever 1.60.1: kill credit fallback (target death / XP gain) when combat log is secret
+    if DataToColor.ForeverKillPoll then
+        pcall(DataToColor.ForeverKillPoll, DataToColor)
+    end
     bits1Cache.isSwimming = IsSwimming() or false
     bits1Cache.isFalling = IsFalling() or false
     bits2Cache.isIndoors = IsIndoors() or false
@@ -440,6 +458,14 @@ local function UpdatePolledValues()
     bits3Cache.chatInputActive = DataToColor:IsChatInputActive() or false
     UpdateMailFrameCache()
     UpdateMerchantFrameCache()
+
+    -- Target tap-denied / combat / target-of-target can flip mid-approach when another player tags our target
+    if bits1Cache.targetExists then
+        local t = DataToColor.C.unitTarget
+        bits1Cache.targetIsTapDenied = DataToColor:UnitIsTapDenied(t) or false
+        bits1Cache.targetInCombat = UnitAffectingCombat(t) or false
+        bits1Cache.targetTargetsPlayer = IsUnitsTargetIsPlayerOrPet(t, DataToColor.C.unitTargetTarget)
+    end
 
     -- Focus target combat state - UNIT_FLAGS doesn't fire for derived units
     -- like "focustarget" / "party1target", so we must poll
@@ -463,32 +489,32 @@ end
 
 local function InitializeCache()
     -- Update all caches
-    UpdateTargetCache()
-    UpdateTargetTargetCache()
-    UpdateMouseoverCache()
-    UpdateFocusCache()
-    UpdatePetCache()
-    UpdatePlayerCombatCache()
-    UpdatePlayerDeathCache()
-    UpdateMountCache()
-    UpdateTaxiCache()
-    UpdateStealthCache()
-    UpdateWeaponEnchantCache()
-    UpdateEquipmentCache()
-    UpdateTalentCache()
-    UpdateMirrorTimerCache()
-    UpdateSoftInteractCache()
-    UpdateLootFrameCache()
-    UpdateMailFrameCache()
-    UpdateMerchantFrameCache()
+    pcall(UpdateTargetCache)
+    pcall(UpdateTargetTargetCache)
+    pcall(UpdateMouseoverCache)
+    pcall(UpdateFocusCache)
+    pcall(UpdatePetCache)
+    pcall(UpdatePlayerCombatCache)
+    pcall(UpdatePlayerDeathCache)
+    pcall(UpdateMountCache)
+    pcall(UpdateTaxiCache)
+    pcall(UpdateStealthCache)
+    pcall(UpdateWeaponEnchantCache)
+    pcall(UpdateEquipmentCache)
+    pcall(UpdateTalentCache)
+    pcall(UpdateMirrorTimerCache)
+    pcall(UpdateSoftInteractCache)
+    pcall(UpdateLootFrameCache)
+    pcall(UpdateMailFrameCache)
+    pcall(UpdateMerchantFrameCache)
 
-    bits3Cache.anyBagOpen = DataToColor:AnyBagOpen()
-    bits3Cache.characterFrameOpen = DataToColor:CharacterFrameOpen()
-    bits3Cache.spellBookFrameOpen = DataToColor:SpellBookFrameOpen()
-    bits3Cache.friendsFrameOpen = DataToColor:FriendsFrameOpen()
+    local ok1, v1 = pcall(DataToColor.AnyBagOpen, DataToColor); bits3Cache.anyBagOpen = ok1 and v1 or false
+    local ok2, v2 = pcall(DataToColor.CharacterFrameOpen, DataToColor); bits3Cache.characterFrameOpen = ok2 and v2 or false
+    local ok3, v3 = pcall(DataToColor.SpellBookFrameOpen, DataToColor); bits3Cache.spellBookFrameOpen = ok3 and v3 or false
+    local ok4, v4 = pcall(DataToColor.FriendsFrameOpen, DataToColor); bits3Cache.friendsFrameOpen = ok4 and v4 or false
 
     -- Initialize polled values (includes UpdateSpellStateCache)
-    UpdatePolledValues()
+    pcall(UpdatePolledValues)
 
     cacheInitialized = true
 end

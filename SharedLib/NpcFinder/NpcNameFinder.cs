@@ -24,20 +24,22 @@ public sealed partial class NpcNameFinder
 
     private const int bytesPerPixel = 4;
 
-    public readonly int screenMid;
-    public readonly int screenTargetBuffer;
-    public readonly int screenMidBuffer;
-    public readonly int screenAddBuffer;
+    public int screenMid;
+    public int screenTargetBuffer;
+    public int screenMidBuffer;
+    public int screenAddBuffer;
 
-    public readonly Rectangle Area;
+    public Rectangle Area;
 
     private const float refWidth = 1920;
     private const float refHeight = 1080;
 
     private const long RemoveAddThreatAfterMS = 1500;
 
-    public readonly float ScaleToRefWidth = 1;
-    public readonly float ScaleToRefHeight = 1;
+    public float ScaleToRefWidth = 1;
+    public float ScaleToRefHeight = 1;
+    private int lastImgWidth;
+    private int lastImgHeight;
 
     private SearchMode searchMode = SearchMode.Fuzzy;
     public NpcNames nameType { private set; get; } =
@@ -77,16 +79,28 @@ public sealed partial class NpcNameFinder
         ConfigureProvider();
 
         npcPosComparer = new(bitmapProvider);
+        SyncScreenMetrics(force: true);
+    }
+
+    private void SyncScreenMetrics(bool force = false)
+    {
+        int imgW = bitmapProvider.ScreenImage.Width;
+        int imgH = bitmapProvider.ScreenImage.Height;
+        if (!force && imgW == lastImgWidth && imgH == lastImgHeight)
+            return;
+
+        lastImgWidth = imgW;
+        lastImgHeight = imgH;
 
         ScaleToRefWidth = ScaleWidth(1);
         ScaleToRefHeight = ScaleHeight(1);
 
         CalculateHeightMultipiler();
 
-        Area = new Rectangle(new Point(0, (int)ScaleHeight(topOffset)),
-            new Size(
-                (int)(bitmapProvider.ScreenImage.Width * 0.87f),
-                (int)(bitmapProvider.ScreenImage.Height * 0.6f)));
+        int top = Math.Clamp((int)ScaleHeight(topOffset), 0, Math.Max(0, imgH - 1));
+        int areaW = Math.Clamp((int)(imgW * 0.87f), 1, Math.Max(1, imgW));
+        int areaH = Math.Clamp((int)(imgH * 0.6f), 1, Math.Max(1, imgH - top));
+        Area = new Rectangle(new Point(0, top), new Size(areaW, areaH));
 
         int screenWidth = bitmapProvider.ScreenRect.Width;
         screenMid = screenWidth / 2;
@@ -162,6 +176,8 @@ public sealed partial class NpcNameFinder
     {
         resetEvent.ChangeReset();
         resetEvent.Reset();
+
+        SyncScreenMetrics();
 
         float minLength = ScaleWidth(MinHeight);
         float minEndLength = minLength - ScaleWidth(WidthDiff);

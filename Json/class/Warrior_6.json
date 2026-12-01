@@ -30,15 +30,6 @@
         ]
       },
       {
-        "Name": "Thunder Clap",
-        "Key": "6",
-        "WhenUsable": true,
-        "Requirements": [
-          "MobCount > 1",
-          "!Thunder Clap"
-        ]
-      },
-      {
         "Name": "Heroic Strike",
         "Key": "2",
         "WhenUsable": true,

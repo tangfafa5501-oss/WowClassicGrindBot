@@ -41,12 +41,20 @@ public sealed class WMOManager : Manager<WMORoot>
 
         WmoRootFile.Load(archive, path, wmoRoot, modelmanager);
 
-        ReadOnlySpan<char> part = path[..^4];
+        ReadOnlySpan<char> part = path.Length >= 4 ? path[..^4] : path;
 
         for (int i = 0; i < wmoRoot.groups.Length; i++)
         {
-            ReadOnlySpan<char> name = $"{part}_{i,3:000}.wmo";
-            WmoGroupFile.Load(archive, name, wmoRoot, wmoRoot.groups[i]);
+            if (wmoRoot.groupFdids != null && i < wmoRoot.groupFdids.Length && wmoRoot.groupFdids[i] != 0)
+            {
+                ReadOnlySpan<char> fdidName = $"{CascArchive.FdidPrefix}{wmoRoot.groupFdids[i]}";
+                WmoGroupFile.Load(archive, fdidName, wmoRoot, wmoRoot.groups[i]);
+            }
+            else
+            {
+                ReadOnlySpan<char> name = $"{part}_{i,3:000}.wmo";
+                WmoGroupFile.Load(archive, name, wmoRoot, wmoRoot.groups[i]);
+            }
         }
         return true;
     }

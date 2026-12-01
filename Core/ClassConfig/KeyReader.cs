@@ -74,17 +74,16 @@ public static class KeyReader
         // Combat
         { BindingID.PETATTACK, ConsoleKey.Subtract },
 
-        // Interaction (ALT-HOME and ALT-END - modifiers come from runtime)
-        { BindingID.INTERACTTARGET, ConsoleKey.Home },
+        // Interaction (plain F9 for background PostMessage reliability)
+        { BindingID.INTERACTTARGET, ConsoleKey.F9 },
         { BindingID.INTERACTMOUSEOVER, ConsoleKey.End },
 
         // Follow
         { BindingID.FOLLOWTARGET, ConsoleKey.PageDown },
 
-        // Custom Actions (secure buttons)
-        // Using ALT-DELETE/ALT-INSERT - modifiers come from runtime game bindings
-        { BindingID.CUSTOM_STOPATTACK, ConsoleKey.Delete },
-        { BindingID.CUSTOM_CLEARTARGET, ConsoleKey.Insert },
+        // Custom Actions (standalone secure buttons on unmodified F6/F7)
+        { BindingID.CUSTOM_STOPATTACK, ConsoleKey.F7 },
+        { BindingID.CUSTOM_CLEARTARGET, ConsoleKey.F6 },
         // Using SHIFT-PAGEUP/SHIFT-PAGEDOWN - modifiers come from runtime game bindings
         { BindingID.CUSTOM_CONFIG, ConsoleKey.PageUp },
         { BindingID.CUSTOM_FLUSH, ConsoleKey.PageDown },
@@ -422,12 +421,13 @@ public static class KeyReader
             return true;
         }
 
-        // Fall back to KeyBindingDefaults (before GameBindings is populated)
+        // Fall back to KeyBindingDefaults (before GameBindings is populated).
+        // Preserve WoW default modifiers so bare Home/End never toggle first-person camera (NEXTVIEW/PREVVIEW).
         var defaultBinding = KeyBindingDefaults.GetByBindingID(key.BindingID);
         if (defaultBinding.HasValue)
         {
             key.ConsoleKey = defaultBinding.Value.ConsoleKey;
-            key.Modifier = ModifierKey.None; // Defaults don't have modifiers
+            key.Modifier = GetDefaultModifier(key.BindingID);
             if (defaultBinding.Value.Slot.HasValue)
                 key.Slot = defaultBinding.Value.Slot.Value;
             return true;
@@ -435,6 +435,14 @@ public static class KeyReader
 
         return false;
     }
+
+    private static ModifierKey GetDefaultModifier(BindingID bindingId) => bindingId switch
+    {
+        BindingID.INTERACTMOUSEOVER => ModifierKey.Alt,
+        BindingID.CUSTOM_CONFIG or
+        BindingID.CUSTOM_FLUSH => ModifierKey.Shift,
+        _ => ModifierKey.None
+    };
 
     /// <summary>
     /// Resolves ConsoleKey and Modifier from Slot number.
@@ -454,12 +462,19 @@ public static class KeyReader
             return true;
         }
 
-        // Fall back to KeyBindingDefaults
+        // Fall back to KeyBindingDefaults (preserving WoW default modifiers so bare Home/End
+        // never trigger WoW's NEXTVIEW/PREVVIEW camera zoom before GameBindings arrives)
         var defaultBinding = KeyBindingDefaults.GetByBindingID(bindingId);
         if (defaultBinding.HasValue)
         {
             key.ConsoleKey = defaultBinding.Value.ConsoleKey;
-            key.Modifier = ModifierKey.None; // Defaults don't have modifiers
+            key.Modifier = bindingId switch
+            {
+                BindingID.INTERACTMOUSEOVER => ModifierKey.Alt,
+                BindingID.CUSTOM_CONFIG or
+                BindingID.CUSTOM_FLUSH => ModifierKey.Shift,
+                _ => ModifierKey.None
+            };
             return true;
         }
 
@@ -843,11 +858,21 @@ public static class KeyReader
         var decoded = DecodeBinding(encodedValue);
         if (decoded.HasValue)
         {
-            if (decoded.Value.key1 != ConsoleKey.NoName)
-                GameBindings[decoded.Value.bindingId] = (decoded.Value.key1, decoded.Value.mod1);
+            // Prefer unmodified key as primary when secondary is unmodified and primary has a modifier,
+            // since background PostMessage does not reliably deliver Alt/Ctrl/Shift modifiers to WoW.
+            var (primaryKey, primaryMod) = (decoded.Value.key1, decoded.Value.mod1);
+            var (secondaryKey, secondaryMod) = (decoded.Value.key2, decoded.Value.mod2);
+            if (primaryKey != ConsoleKey.NoName && primaryMod != ModifierKey.None &&
+                secondaryKey != ConsoleKey.NoName && secondaryMod == ModifierKey.None)
+            {
+                (primaryKey, primaryMod, secondaryKey, secondaryMod) = (secondaryKey, secondaryMod, primaryKey, primaryMod);
+            }
 
-            if (decoded.Value.key2 != ConsoleKey.NoName)
-                GameBindingsSecondary[decoded.Value.bindingId] = (decoded.Value.key2, decoded.Value.mod2);
+            if (primaryKey != ConsoleKey.NoName)
+                GameBindings[decoded.Value.bindingId] = (primaryKey, primaryMod);
+
+            if (secondaryKey != ConsoleKey.NoName)
+                GameBindingsSecondary[decoded.Value.bindingId] = (secondaryKey, secondaryMod);
         }
     }
 

@@ -575,6 +575,108 @@ public sealed partial class BotController : IBotController, IDisposable
         ProfileLoaded?.Invoke();
     }
 
+    /// <summary>
+    /// Automatically selects a class profile matching the currently logged-in character (class/race/level)
+    /// and binds Universal_CurrentZone.json when the character is on any map not covered by the default starter route,
+    /// enabling immediate start on any character/map without manual profile editing.
+    /// </summary>
+    public (bool Ok, string ClassFile, string PathMode, string Detail) AutoLoadForCurrentPlayer(bool forceUniversalPath = false, string? customPathFile = null)
+    {
+        UnitClass cls = playerReader.Class;
+        UnitRace race = playerReader.Race;
+        int level = Math.Max(1, playerReader.Level.Value);
+        int uiMapId = playerReader.UIMapId.Value;
+
+        if (cls == UnitClass.None)
+            return (false, string.Empty, string.Empty, "player class not ready");
+
+        string clsName = cls.ToString();
+        string raceName = race.ToString();
+        List<string> candidates = ClassFiles()
+            .Where(f => f.EndsWith(".json", StringComparison.OrdinalIgnoreCase) &&
+                        Path.GetFileName(f).StartsWith(clsName + "_", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        if (candidates.Count == 0)
+            return (false, string.Empty, string.Empty, $"no class profile matching {clsName}_*.json");
+
+        static int ParseProfileLevel(string fileName)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(Path.GetFileNameWithoutExtension(fileName), @"_(\d+)");
+            return m.Success && int.TryParse(m.Groups[1].Value, out int lv) ? lv : 1;
+        }
+
+        // Prefer matching starter race profile at low level, else closest level <= player level.
+        string? best = null;
+        if (level <= 10)
+        {
+            best = candidates.FirstOrDefault(f =>
+                f.Contains(raceName, StringComparison.OrdinalIgnoreCase) ||
+                (race == UnitRace.NightElf && f.Contains("Teldrassil", StringComparison.OrdinalIgnoreCase)) ||
+                (race == UnitRace.Human && f.Contains("Human", StringComparison.OrdinalIgnoreCase)));
+        }
+
+        best ??= candidates
+            .OrderBy(f =>
+            {
+                int plv = ParseProfileLevel(f);
+                int diff = level - plv;
+                return diff >= 0 ? diff : 1000 + Math.Abs(diff);
+            })
+            .ThenBy(f => f.Length)
+            .First();
+
+        // Decide whether the profile's default starter route fits the player's current zone.
+        bool useUniversal = forceUniversalPath;
+        if (!useUniversal)
+        {
+            // Starter race profiles only match their home zone at low levels; anywhere else uses Universal_CurrentZone.
+            bool inHumanStart = uiMapId == 1429 && race == UnitRace.Human && level < 8 && best.Contains("Human", StringComparison.OrdinalIgnoreCase);
+            bool inNightElfStart = uiMapId == 1438 && race == UnitRace.NightElf && level < 8 && best.Contains("Teldrassil", StringComparison.OrdinalIgnoreCase);
+            bool inDwarfStart = uiMapId == 1426 && (race == UnitRace.Dwarf || race == UnitRace.Gnome) && level < 8 && best.Contains("Warrior_1.json", StringComparison.OrdinalIgnoreCase);
+            if (!inHumanStart && !inNightElfStart && !inDwarfStart)
+            {
+                string universalFile = Path.Join(dataConfig.Path, "Universal_CurrentZone.json");
+                if (File.Exists(universalFile))
+                    useUniversal = true;
+            }
+        }
+
+        string? customZonePath = null;
+        if (!string.IsNullOrWhiteSpace(customPathFile))
+        {
+            string safeName = Path.GetFileName(customPathFile.Trim());
+            string candidate = Path.Join(dataConfig.Path, safeName);
+            if (File.Exists(candidate))
+                customZonePath = safeName;
+        }
+        if (customZonePath == null && uiMapId == 2521)
+        {
+            string zephrasFile = Path.Join(dataConfig.Path, "1-6_Zephras_ThendalMeadow.json");
+            if (File.Exists(zephrasFile))
+                customZonePath = "1-6_Zephras_ThendalMeadow.json";
+        }
+
+        Dictionary<int, string> paths = !string.IsNullOrEmpty(customZonePath)
+            ? new Dictionary<int, string> { [0] = customZonePath }
+            : useUniversal
+                ? new Dictionary<int, string> { [0] = "Universal_CurrentZone.json" }
+                : new Dictionary<int, string>();
+
+        bool ok = InitialiseFromFile(best, paths);
+        if (ok)
+        {
+            SelectedClassFilename = best;
+            SelectedPathFilename = paths;
+            ProfileLoaded?.Invoke();
+        }
+
+        string pathMode = !string.IsNullOrEmpty(customZonePath)
+            ? customZonePath
+            : (useUniversal ? "Universal_CurrentZone.json" : "ProfileDefault");
+        return (ok, best, pathMode, $"class={clsName} race={raceName} lv={level} uiMapId={uiMapId}");
+    }
+
     public void OverrideClassConfig(ClassConfiguration classConfig)
     {
         this.ClassConfig = classConfig;

@@ -28,5 +28,8 @@ public sealed class NavmeshQueryOptions
     public bool SkipWidenShortRoutes { get; set; } = true;
 
     /// <summary>Road-attractor core half-width, yards.</summary>
-    public float RoadCore { get; set; } = 8f;
+    public float RoadCore { get; set; } = 5f;
+
+    /// <summary>Road cost ratio relative to off-road grass/forest (0.20 => off-road costs 5x).</summary>
+    public float RoadFactor { get; set; } = 0.20f;
 }

@@ -43,6 +43,9 @@ internal static class WmoRootFile
         using MemoryStream stream = new(buffer, 0, (int)mpq.Length, false);
         using BinaryReader file = new(stream);
 
+        long moddPos = -1;
+        uint moddSize = 0;
+
         do
         {
             uint type = file.ReadUInt32();
@@ -61,15 +64,30 @@ internal static class WmoRootFile
                     HandleMODS(file, wmo);
                     break;
                 case ChunkReader.MODD:
-                    HandleMODD(file, wmo, modelmanager, size);
+                    // Defer MODD until after the loop because MODI (FileDataID table in modern WMOs)
+                    // appears AFTER MODD in the file.
+                    moddPos = file.BaseStream.Position;
+                    moddSize = size;
                     break;
                 case ChunkReader.MODN:
                     HandleMODN(file, wmo, size);
+                    break;
+                case ChunkReader.GFID:
+                    HandleGFID(file, wmo, size);
+                    break;
+                case ChunkReader.MODI:
+                    HandleMODI(file, wmo, size);
                     break;
             }
 
             file.BaseStream.Seek(nextPos, SeekOrigin.Begin);
         } while (!file.EOF());
+
+        if (moddPos >= 0 && moddSize > 0)
+        {
+            file.BaseStream.Seek(moddPos, SeekOrigin.Begin);
+            HandleMODD(file, wmo, modelmanager, moddSize);
+        }
 
         pooler.Return(buffer);
     }
@@ -143,12 +161,43 @@ internal static class WmoRootFile
             //file.ReadUInt32(); // lighning crap 0x24
             file.BaseStream.Seek(sizeof(UInt32), SeekOrigin.Current);
 
-            string name = ChunkReader.ExtractString(wmo.MODNraw, (int)nameOffsetInMODN);
-            Model m = modelmanager.AddAndLoadIfNeeded(name);
+            string name;
+            if (wmo.modiFdids != null && wmo.modiFdids.Length > 0)
+            {
+                uint fdid = nameOffsetInMODN < (uint)wmo.modiFdids.Length ? wmo.modiFdids[nameOffsetInMODN] : 0;
+                name = fdid != 0 ? $"{CascArchive.FdidPrefix}{fdid}" : string.Empty;
+            }
+            else
+            {
+                name = wmo.MODNraw != null
+                    ? ChunkReader.ExtractString(wmo.MODNraw, (int)nameOffsetInMODN)
+                    : string.Empty;
+            }
+
+            Model m = !string.IsNullOrEmpty(name)
+                ? modelmanager.AddAndLoadIfNeeded(name)
+                : new Model([], [], []);
 
             ModelInstance mi = new(m, pos, dir, scale, quatw);
             wmo.doodadInstances[i] = mi;
         }
+    }
+
+    private static void HandleGFID(BinaryReader file, WMORoot wmo, uint size)
+    {
+        // Note: GFID may contain multiple LOD levels; the first nGroups entries are LOD 0 (full detail).
+        int count = (int)(size / 4);
+        wmo.groupFdids = new uint[count];
+        for (int i = 0; i < count; i++)
+            wmo.groupFdids[i] = file.ReadUInt32();
+    }
+
+    private static void HandleMODI(BinaryReader file, WMORoot wmo, uint size)
+    {
+        int count = (int)(size / 4);
+        wmo.modiFdids = new uint[count];
+        for (int i = 0; i < count; i++)
+            wmo.modiFdids[i] = file.ReadUInt32();
     }
 
     private static void HandleMODN(BinaryReader file, WMORoot wmo, uint size)

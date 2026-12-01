@@ -86,7 +86,12 @@ public sealed partial class WalkToCorpseGoal : GoapGoal, IGoapEventListener, IRo
     {
         if (e.GetType() == typeof(ResumeEvent))
         {
+            playerReader.WorldPosZ = 0;
             navigation.ResetStuckParameters();
+            if (bits.Dead() && playerReader.CorpseMapPos != Vector3.Zero)
+            {
+                navigation.SetWayPoints([playerReader.CorpseMapPos]);
+            }
         }
     }
 
@@ -101,7 +106,7 @@ public sealed partial class WalkToCorpseGoal : GoapGoal, IGoapEventListener, IRo
 
         Log($"Player teleported to the graveyard! {worldPos}");
 
-        playerReader.WorldPosZ = worldPos.Z;
+        playerReader.WorldPosZ = worldPos.Z > 1f ? worldPos.Z : 0f;
 
         Vector3 corpseLocation = playerReader.CorpseMapPos;
         Log($"Corpse location is {corpseLocation}");
@@ -129,19 +134,12 @@ public sealed partial class WalkToCorpseGoal : GoapGoal, IGoapEventListener, IRo
             navigation.ResetStuckParameters();
         }
 
-        RandomJump();
-
         wait.Update();
     }
 
-    private void RandomJump()
+    private static void RandomJump()
     {
-        if ((DateTime.UtcNow - onEnterTime).TotalSeconds > 5 &&
-            input.Jump.SinceLastClickMs > Random.Shared.Next(10_000, 25_000))
-        {
-            Log("Random jump");
-            input.PressJump();
-        }
+        // Disabled per user rule (2026-12-01): no unprovoked random jumping; jump only via StuckDetector unstuck.
     }
 
     private bool AliveOrLoadingScreen()

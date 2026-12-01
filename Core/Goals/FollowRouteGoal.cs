@@ -60,6 +60,7 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
 
     private DateTime onEnterTime;
     private bool refillByOther;
+    private int consecutiveSkippedWaypoints;
 
     #region IRouteProvider
 
@@ -134,6 +135,7 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
         navigation.OnPathCalculated += Navigation_OnPathCalculated;
         navigation.OnDestinationReached += Navigation_OnDestinationReached;
         navigation.OnWayPointReached += Navigation_OnWayPointReached;
+        navigation.OnNoPathFound += Navigation_OnNoPathFound;
 
         if (classConfig.GatheringMode)
         {
@@ -174,6 +176,7 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
 
     public void Dispose()
     {
+        navigation.OnNoPathFound -= Navigation_OnNoPathFound;
         navigation.Dispose();
 
         sideActivityCts.Cancel();
@@ -241,13 +244,13 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
 
     public override void Update()
     {
-        if (bits.Target() && bits.Target_Dead())
+        if (bits.Target() && (bits.Target_Dead() || !bits.Target_Hostile()))
         {
-            Log("Has target but its dead.");
+            Log(bits.Target_Dead() ? "Has target but its dead." : "Has non-hostile target, clearing target.");
             input.PressClearTarget();
             wait.Update();
 
-            if (bits.Target())
+            if (bits.Target() && (bits.Target_Dead() || !bits.Target_Hostile()))
             {
                 SendGoapEvent(ScreenCaptureEvent.Default);
                 LogWarning("Unable to clear target! Check Bindpad settings!");
@@ -264,18 +267,26 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
         if (!sideActivityCts.IsCancellationRequested)
         {
             navigation.Update(sideActivityCts.Token);
+
+            if (navigation.IsUnreachable)
+            {
+                SkipUnreachableWaypoint("unreachable");
+            }
         }
         else
         {
-            if (!bits.Target())
+            if (!bits.Target() || !bits.Target_Hostile())
             {
+                if (bits.Target() && !bits.Target_Hostile())
+                    input.PressClearTarget();
                 LogWarning("sideActivityCts is cancelled but needs to be restarted!");
                 sideActivityCts = new();
                 sideActivityManualReset.Set();
             }
         }
 
-        RandomJump();
+        // Disabled flat-ground random jumping per user feedback (avoid unnatural hops on level terrain).
+        // RandomJump();
 
         wait.Update();
     }
@@ -289,15 +300,15 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
             if (pathSettings.CanRunSideActivity() &&
                 targetFinder.Search(npcNameToFind, bits.Target_NotDead, sideActivityCts.Token))
             {
-                if (bits.Target() && targetBlacklist.Is())
+                if (bits.Target() && (targetBlacklist.Is() || !bits.Target_Hostile()))
                 {
-                    Log("Blacklisted target found, clearing target");
+                    Log("Blacklisted or non-hostile target found, clearing target");
                     input.PressClearTarget();
                     wait.Update();
                     continue; // Don't fall through - loop again to find a valid target
                 }
 
-                if (bits.Target())
+                if (bits.Target() && bits.Target_Hostile())
                 {
                     Log("Found target!");
                     sideActivityCts.Cancel();
@@ -378,7 +389,29 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
 
     private void Navigation_OnWayPointReached()
     {
+        consecutiveSkippedWaypoints = 0;
         MountIfPossible();
+    }
+
+    private void Navigation_OnNoPathFound()
+    {
+        SkipUnreachableWaypoint("no_path_found");
+    }
+
+    private void SkipUnreachableWaypoint(string reason)
+    {
+        consecutiveSkippedWaypoints++;
+        int maxSkips = Math.Max(3, mapRoute.Length);
+        if (consecutiveSkippedWaypoints <= maxSkips && navigation.SkipCurrentWaypoint())
+        {
+            LogWarning($"Waypoint {reason} ({consecutiveSkippedWaypoints}/{maxSkips}) - skipped to next waypoint.");
+            return;
+        }
+
+        LogWarning($"Route {reason} after {consecutiveSkippedWaypoints} skipped waypoint(s) - stopping movement.");
+        navigation.StopMovement();
+        navigation.Stop();
+        navigation.SetWayPoints(Span<Vector3>.Empty);
     }
 
     /// <summary>
@@ -431,6 +464,7 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
 
     public void RefillWaypoints(bool onlyClosest)
     {
+        consecutiveSkippedWaypoints = 0;
         Log($"{nameof(RefillWaypoints)} - findClosest:{onlyClosest} - ThereAndBack:{pathSettings.PathThereAndBack}");
 
         // A Wander route is not walked twice. Re-sampling costs a cached component lookup
@@ -453,6 +487,11 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
                 ApplyWaypointDensity();
                 Log($"{nameof(RefillWaypoints)} - regenerated {fresh.Length} waypoints for lap {pathSettings.Lap}");
             }
+        }
+
+        if (mapRoute.Length == 0)
+        {
+            return;
         }
 
         Span<Vector3> path = stackalloc Vector3[mapRoute.Length];
@@ -575,15 +614,9 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
         }
     }
 
-    private void RandomJump()
+    private static void RandomJump()
     {
-        if (bits.Grounded() &&
-            (DateTime.UtcNow - onEnterTime).TotalSeconds > 5 &&
-            classConfig.Jump.SinceLastClickMs > Random.Shared.Next(10_000, 25_000))
-        {
-            Log("Random jump");
-            input.PressJump();
-        }
+        // Disabled per user rule (2026-12-01): no unprovoked random jumping; jump only via StuckDetector unstuck.
     }
 
     private void LogDebug(string text)

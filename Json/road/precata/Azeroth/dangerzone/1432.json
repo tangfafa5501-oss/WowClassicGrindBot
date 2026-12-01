@@ -1,0 +1,981 @@
+{
+  "Circles": [
+    {
+      "Name": "Tunnel Rat Vermin#1172_0",
+      "CenterX": -5021.0,
+      "CenterY": -2658.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_1",
+      "CenterX": -4831.5,
+      "CenterY": -3072.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_2",
+      "CenterX": -5094.6,
+      "CenterY": -2697.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_3",
+      "CenterX": -5282.2,
+      "CenterY": -2752.3,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_4",
+      "CenterX": -4791.0,
+      "CenterY": -2972.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_5",
+      "CenterX": -4989.7,
+      "CenterY": -3019.8,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_6",
+      "CenterX": -4710.1,
+      "CenterY": -3039.1,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_7",
+      "CenterX": -4925.3,
+      "CenterY": -3086.0,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_8",
+      "CenterX": -4700.9,
+      "CenterY": -2931.6,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_9",
+      "CenterX": -4671.5,
+      "CenterY": -3110.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Scout#1173_0",
+      "CenterX": -5028.3,
+      "CenterY": -2669.5,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Scout#1173_1",
+      "CenterX": -5076.2,
+      "CenterY": -2733.0,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Scout#1173_2",
+      "CenterX": -4956.6,
+      "CenterY": -3011.5,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Scout#1173_3",
+      "CenterX": -4982.4,
+      "CenterY": -2724.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Scout#1173_4",
+      "CenterX": -4824.1,
+      "CenterY": -3003.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Geomancer#1174_0",
+      "CenterX": -4916.1,
+      "CenterY": -2981.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Geomancer#1174_1",
+      "CenterX": -5000.7,
+      "CenterY": -2975.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Digger#1175_0",
+      "CenterX": -4941.9,
+      "CenterY": -2975.7,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Digger#1175_1",
+      "CenterX": -4875.7,
+      "CenterY": -2984.0,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Forager#1176_0",
+      "CenterX": -5291.4,
+      "CenterY": -2716.4,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Forager#1176_1",
+      "CenterX": -4785.5,
+      "CenterY": -2989.5,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Forager#1176_2",
+      "CenterX": -4934.5,
+      "CenterY": -3011.5,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Surveyor#1177_0",
+      "CenterX": -4980.5,
+      "CenterY": -2953.6,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Ogre#1178_0",
+      "CenterX": -4976.8,
+      "CenterY": -3916.3,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Ogre#1178_1",
+      "CenterX": -4884.9,
+      "CenterY": -3899.8,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Ogre#1178_2",
+      "CenterX": -4914.3,
+      "CenterY": -3748.0,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Ogre#1178_3",
+      "CenterX": -5092.7,
+      "CenterY": -3866.7,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Ogre#1178_4",
+      "CenterX": -4940.0,
+      "CenterY": -4004.6,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Ogre#1178_5",
+      "CenterX": -4884.9,
+      "CenterY": -3814.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Ogre#1178_6",
+      "CenterX": -5081.7,
+      "CenterY": -4081.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Enforcer#1179_0",
+      "CenterX": -4916.1,
+      "CenterY": -3908.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Enforcer#1179_1",
+      "CenterX": -4767.1,
+      "CenterY": -4117.7,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Enforcer#1179_2",
+      "CenterX": -5055.9,
+      "CenterY": -3852.9,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Enforcer#1179_3",
+      "CenterX": -4859.1,
+      "CenterY": -3960.4,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Enforcer#1179_4",
+      "CenterX": -4947.4,
+      "CenterY": -4007.3,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Enforcer#1179_5",
+      "CenterX": -4853.6,
+      "CenterY": -3783.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Enforcer#1179_6",
+      "CenterX": -5017.3,
+      "CenterY": -4018.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Enforcer#1179_7",
+      "CenterX": -5101.9,
+      "CenterY": -4026.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Brute#1180_0",
+      "CenterX": -4805.8,
+      "CenterY": -4076.3,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Brute#1180_1",
+      "CenterX": -4756.1,
+      "CenterY": -4170.1,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Brute#1180_2",
+      "CenterX": -4860.9,
+      "CenterY": -3891.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Brute#1180_3",
+      "CenterX": -4951.1,
+      "CenterY": -4054.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Shaman#1181_0",
+      "CenterX": -4881.2,
+      "CenterY": -3841.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Shaman#1181_1",
+      "CenterX": -4859.1,
+      "CenterY": -4010.1,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Shaman#1181_2",
+      "CenterX": -4809.4,
+      "CenterY": -4101.1,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Shaman#1181_3",
+      "CenterX": -5043.1,
+      "CenterY": -4059.7,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Shaman#1181_4",
+      "CenterX": -4814.9,
+      "CenterY": -3932.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Shaman#1181_5",
+      "CenterX": -4949.2,
+      "CenterY": -4021.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Shaman#1181_6",
+      "CenterX": -4770.8,
+      "CenterY": -4178.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Mystic#1183_0",
+      "CenterX": -4833.3,
+      "CenterY": -3883.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Mystic#1183_1",
+      "CenterX": -4947.4,
+      "CenterY": -4070.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mo'grosh Mystic#1183_2",
+      "CenterX": -4750.6,
+      "CenterY": -4112.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_0",
+      "CenterX": -5823.0,
+      "CenterY": -3317.7,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_1",
+      "CenterX": -5490.1,
+      "CenterY": -3739.8,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_2",
+      "CenterX": -5692.4,
+      "CenterY": -3560.5,
+      "Radius": 19.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_3",
+      "CenterX": -5911.4,
+      "CenterY": -3626.7,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_4",
+      "CenterX": -5438.6,
+      "CenterY": -3828.0,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_5",
+      "CenterX": -5429.4,
+      "CenterY": -3938.4,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_6",
+      "CenterX": -5845.1,
+      "CenterY": -3386.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_7",
+      "CenterX": -5927.9,
+      "CenterY": -3519.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cliff Lurker#1184_8",
+      "CenterX": -5666.7,
+      "CenterY": -3720.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wood Lurker#1185_0",
+      "CenterX": -5166.3,
+      "CenterY": -4068.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wood Lurker#1185_1",
+      "CenterX": -5230.7,
+      "CenterY": -4200.4,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wood Lurker#1185_2",
+      "CenterX": -5136.9,
+      "CenterY": -4137.0,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wood Lurker#1185_3",
+      "CenterX": -4916.1,
+      "CenterY": -3629.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Buzzard#1194_0",
+      "CenterX": -5826.7,
+      "CenterY": -4095.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Buzzard#1194_1",
+      "CenterX": -5548.9,
+      "CenterY": -4137.0,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Buzzard#1194_2",
+      "CenterX": -5854.3,
+      "CenterY": -3932.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Buzzard#1194_3",
+      "CenterX": -5887.4,
+      "CenterY": -4145.3,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Buzzard#1194_4",
+      "CenterX": -5677.7,
+      "CenterY": -4156.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Buzzard#1194_5",
+      "CenterX": -5701.6,
+      "CenterY": -4051.5,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Buzzard#1194_6",
+      "CenterX": -5416.5,
+      "CenterY": -3880.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mountain Buzzard#1194_7",
+      "CenterX": -5455.1,
+      "CenterY": -3949.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_0",
+      "CenterX": -4835.2,
+      "CenterY": -2785.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_1",
+      "CenterX": -5425.7,
+      "CenterY": -2810.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_2",
+      "CenterX": -5076.2,
+      "CenterY": -3011.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_3",
+      "CenterX": -5324.5,
+      "CenterY": -2821.2,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_4",
+      "CenterX": -5052.3,
+      "CenterY": -2818.5,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_5",
+      "CenterX": -5068.8,
+      "CenterY": -2892.9,
+      "Radius": 27.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_6",
+      "CenterX": -5236.2,
+      "CenterY": -2923.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_7",
+      "CenterX": -5471.7,
+      "CenterY": -2959.1,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_8",
+      "CenterX": -5845.1,
+      "CenterY": -3083.3,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_9",
+      "CenterX": -6023.6,
+      "CenterY": -2526.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_10",
+      "CenterX": -5804.7,
+      "CenterY": -2578.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_11",
+      "CenterX": -5182.9,
+      "CenterY": -2691.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_12",
+      "CenterX": -5258.3,
+      "CenterY": -2760.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_13",
+      "CenterX": -5536.1,
+      "CenterY": -2782.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_14",
+      "CenterX": -4903.2,
+      "CenterY": -2818.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_15",
+      "CenterX": -5252.8,
+      "CenterY": -2851.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_16",
+      "CenterX": -4802.1,
+      "CenterY": -2879.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Forest Lurker#1195_17",
+      "CenterX": -5847.0,
+      "CenterY": -3011.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Kobold#1202_0",
+      "CenterX": -5287.7,
+      "CenterY": -2702.6,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Kobold#1202_1",
+      "CenterX": -4798.4,
+      "CenterY": -2992.2,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Kobold#1202_2",
+      "CenterX": -4717.4,
+      "CenterY": -3083.3,
+      "Radius": 19.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Kobold#1202_3",
+      "CenterX": -4941.9,
+      "CenterY": -3014.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Chok'sul#1210_0",
+      "CenterX": -4757.9,
+      "CenterY": -4189.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Saean#1380_0",
+      "CenterX": -5760.5,
+      "CenterY": -3439.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_0",
+      "CenterX": -5479.0,
+      "CenterY": -3513.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_1",
+      "CenterX": -5164.5,
+      "CenterY": -3543.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_2",
+      "CenterX": -5216.0,
+      "CenterY": -3477.7,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_3",
+      "CenterX": -5289.6,
+      "CenterY": -3676.3,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_4",
+      "CenterX": -4908.8,
+      "CenterY": -3588.1,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_5",
+      "CenterX": -5129.5,
+      "CenterY": -3406.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_6",
+      "CenterX": -5068.8,
+      "CenterY": -3577.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_7",
+      "CenterX": -5166.3,
+      "CenterY": -3615.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_8",
+      "CenterX": -5547.1,
+      "CenterY": -3615.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Loch Crocolisk#1693_9",
+      "CenterX": -5434.9,
+      "CenterY": -3714.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Large Loch Crocolisk#2476_0",
+      "CenterX": -5059.6,
+      "CenterY": -3618.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Large Loch Crocolisk#2476_1",
+      "CenterX": -5216.0,
+      "CenterY": -3657.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Shadowforge Surveyor#4844_0",
+      "CenterX": -6065.9,
+      "CenterY": -3218.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Shadowforge Digger#4846_0",
+      "CenterX": -6058.5,
+      "CenterY": -3179.8,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Shadowforge Digger#4846_1",
+      "CenterX": -6067.7,
+      "CenterY": -3254.3,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Obsidian Golem#4872_0",
+      "CenterX": -6192.8,
+      "CenterY": -3064.0,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Shanda the Spinner#14266_0",
+      "CenterX": -5451.5,
+      "CenterY": -4148.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Emogg the Crusher#14267_0",
+      "CenterX": -4906.9,
+      "CenterY": -3872.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Emogg the Crusher#14267_1",
+      "CenterX": -4927.2,
+      "CenterY": -3941.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Emogg the Crusher#14267_2",
+      "CenterX": -4862.8,
+      "CenterY": -4001.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Emogg the Crusher#14267_3",
+      "CenterX": -4984.2,
+      "CenterY": -4010.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Condar#14268_0",
+      "CenterX": -5841.4,
+      "CenterY": -4137.0,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Condar#14268_1",
+      "CenterX": -5931.6,
+      "CenterY": -3720.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Condar#14268_2",
+      "CenterX": -5789.9,
+      "CenterY": -4051.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Lord Condar#14268_3",
+      "CenterX": -5718.2,
+      "CenterY": -4054.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

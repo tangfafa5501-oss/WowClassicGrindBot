@@ -94,6 +94,9 @@ internal sealed class WDTFile
                 case ChunkReader.MAIN:
                     HandleMAIN(file, size);
                     break;
+                case ChunkReader.MAID:
+                    HandleMAID(file, size);
+                    break;
                 default:
                     //logger.LogWarning($"WDT Unknown {type} - {file.BaseStream.Length} - {curpos} - {size}");
                     break;
@@ -114,6 +117,20 @@ internal sealed class WDTFile
         if (!wdt.maps[index])
             return;
 
+        uint rootFdid = wdt.rootAdtFdid[index];
+        uint obj0Fdid = wdt.obj0AdtFdid[index];
+
+        if (rootFdid != 0 && archive.IsCasc)
+        {
+            ReadOnlySpan<char> fdidName = $"{CascArchive.FdidPrefix}{rootFdid}";
+            if (logger.IsEnabled(LogLevel.Trace))
+                logger.LogTrace("Reading CASC adt: {Filename} (obj0={Obj0})", fdidName.ToString(), obj0Fdid);
+
+            wdt.maptiles[index] = MapTileFile.Read(archive, fdidName, wmomanager, modelmanager, obj0Fdid);
+            wdt.loaded[index] = true;
+            return;
+        }
+
         ReadOnlySpan<char> path = pathName.AsSpan();
         ReadOnlySpan<char> filename = $"World\\Maps\\{path}\\{path}_{x}_{y}.adt";
 
@@ -122,6 +139,18 @@ internal sealed class WDTFile
 
         wdt.maptiles[index] = MapTileFile.Read(archive, filename, wmomanager, modelmanager);
         wdt.loaded[index] = true;
+    }
+
+    private void HandleMAID(BinaryReader file, uint size)
+    {
+        // 64x64 entries, 8 uint32s (32 bytes) each: [0]=rootADT, [1]=obj0ADT, ...
+        int count = Math.Min((int)(size / 32), WDT.SIZE * WDT.SIZE);
+        for (int i = 0; i < count; i++)
+        {
+            wdt.rootAdtFdid[i] = file.ReadUInt32();
+            wdt.obj0AdtFdid[i] = file.ReadUInt32();
+            file.BaseStream.Seek(24, SeekOrigin.Current);
+        }
     }
 
     private static void HandleMODF(BinaryReader file, WDT wdt, Span<string> gwmos, WMOManager wmomanager, uint size)

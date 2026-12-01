@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Numerics;
 
+using static System.Diagnostics.Stopwatch;
 using static System.MathF;
 
 namespace Core.Goals;
@@ -31,6 +32,8 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
     private float lastDirection;
     private float lastMinDistance;
     private float lastMaxDistance;
+    private int lastFacingErrTime = -1;
+    private long lastFacingTurnAt;
 
     public CombatGoal(ILogger<CombatGoal> logger, ConfigurableInput input,
         Wait wait, PlayerReader playerReader, StopMoving stopMoving, AddonBits bits,
@@ -121,9 +124,56 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             return;
         }
 
-        if (bits.SoftInteract_Enabled())
+        // Only clear dead soft-target lock when we do NOT already have a living target in melee range;
+        // otherwise spinning 120deg away from a corpse at our feet spins us AWAY from the living attacker!
+        if (bits.SoftInteract_Enabled() && !(bits.Target_Alive() && playerReader.IsInMeleeRange()))
         {
             threatFinder.UnstuckDeadSoftTargetLock();
+        }
+
+        // Never fight with back to an enemy: on ERR_BADATTACKFACING, first try native F9 snap-face
+        // ONLY when SoftInteract is not hijacked by a corpse/ground object (~50ms instant face!).
+        // If F9 cannot snap-face, take a tiny micro-step back (140ms, <1yd) + 120deg turn so even
+        // an enemy directly behind lands in the front 180deg melee cone in ~0.5s (not 3x 2.5s swings).
+        if (playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING)
+        {
+            int errTime = playerReader.UIErrorTime.Value;
+            playerReader.LastUIError = UI_ERROR.NONE;
+            bool isDup = errTime != 0 && errTime == lastFacingErrTime;
+            bool inCd = lastFacingTurnAt != 0 && GetElapsedTime(lastFacingTurnAt).TotalMilliseconds < 650;
+            if (!isDup && !inCd)
+            {
+                lastFacingErrTime = errTime;
+                lastFacingTurnAt = GetTimestamp();
+                stopMoving.Stop();
+
+                bool softSafe = !bits.SoftInteract_CombatBlocker() &&
+                    (playerReader.SoftInteract_Id == 0 || playerReader.SoftInteract_Id == playerReader.TargetId);
+                bool snapped = false;
+                if (softSafe)
+                {
+                    float beforeDir = playerReader.Direction;
+                    input.PressFastInteract();
+                    wait.Update();
+                    snapped = wait.UntilCount(3, () => beforeDir != playerReader.Direction) >= 0;
+                }
+
+                if (!snapped)
+                {
+                    if (playerReader.MinRange() == 0)
+                    {
+                        input.StartBackward(true);
+                        wait.Fixed(140);
+                        input.StopBackward(true);
+                    }
+                    input.PressFixed(input.TurnRightKey, 560, default);
+                }
+
+                wait.Update();
+                if (playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING)
+                    playerReader.LastUIError = UI_ERROR.NONE;
+                return;
+            }
         }
 
         if (classConfig.AutoPetAttack &&
@@ -139,6 +189,16 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         for (int i = 0; bits.Target_Alive() && i < span.Length; i++)
         {
             KeyAction keyAction = span[i];
+
+            // Never fire Approach (F9 / Interact) when already in melee range of a living target:
+            // near quest ground objects (e.g. grape crates), F9 tries to loot/gather mid-combat
+            // and gets interrupted endlessly instead of hitting the mob!
+            if (keyAction.ConsoleKey == input.Approach.ConsoleKey &&
+                keyAction.Name == "Approach" &&
+                playerReader.IsInMeleeRange())
+            {
+                continue;
+            }
 
             if (castingHandler.SpellInQueue() && !keyAction.BaseAction)
             {

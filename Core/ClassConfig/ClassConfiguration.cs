@@ -39,7 +39,7 @@ public sealed partial class ClassConfiguration
     public bool Log { get; set; } = true;
     public bool LogBagChanges { get; set; } = true;
     public bool Loot { get; set; } = true;
-    public bool Skin { get; set; }
+    public bool Skin { get; set; } = true;
     public bool Herb { get; set; }
     public bool Mine { get; set; }
     public bool Salvage { get; set; }
@@ -255,6 +255,39 @@ public sealed partial class ClassConfiguration
             else
             {
                 logger.LogWarning("Mail config file not found: {MailPath}", mailPath);
+            }
+        }
+
+        if (overridePathFile.Count == 1 &&
+            overridePathFile.TryGetValue(0, out string? singleOverride) &&
+            !string.IsNullOrEmpty(singleOverride))
+        {
+            string fullOverridePath = Path.Join(dataConfig.Path, singleOverride);
+            if (File.Exists(fullOverridePath))
+            {
+                string rawOverride = File.ReadAllText(fullOverridePath);
+                bool looksLikeGroup = rawOverride.Contains("\"Generate\"", StringComparison.OrdinalIgnoreCase) ||
+                                      rawOverride.Contains("\"Requirements\"", StringComparison.OrdinalIgnoreCase);
+                if (looksLikeGroup)
+                {
+                    PathsFilenames = [singleOverride];
+                    Paths = [];
+                }
+                else
+                {
+                    PathsFilenames = [];
+                    Paths =
+                    [
+                        new PathSettings()
+                        {
+                            PathFilename = singleOverride,
+                            OverridePathFilename = singleOverride,
+                            PathThereAndBack = false,
+                            PathReduceSteps = false,
+                            SideActivityRequirements = ["PathDist <= 40"]
+                        }
+                    ];
+                }
             }
         }
 

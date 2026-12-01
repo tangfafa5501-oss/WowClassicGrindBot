@@ -210,7 +210,9 @@ public sealed class BagReader : IDisposable, IReader
 
     public int SlotCount => Bags.Sum(BagSlotCount);
 
-    public bool BagsFull() => Bags.Sum(BagFreeSlotCount) == 0;
+    // Guard: Bag 0 (default Backpack) must have synced SlotCount > 0; otherwise BlazorServer restarted
+    // mid-session without /reload and partial Bag 1..4 updates must NEVER false-trigger BagsFull().
+    public bool BagsFull() => Bags[0].SlotCount > 0 && SlotCount > 0 && Bags.Sum(BagFreeSlotCount) == 0;
 
     public bool AnyGreyItem() => BagItems.Any(BagItemCommonQuality);
 

@@ -1,0 +1,1949 @@
+{
+  "Circles": [
+    {
+      "Name": "Bluegill Murloc#1024_0",
+      "CenterX": -3233.9,
+      "CenterY": -1030.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Murloc#1024_1",
+      "CenterX": -3283.5,
+      "CenterY": -947.9,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Murloc#1024_2",
+      "CenterX": -3250.4,
+      "CenterY": -881.7,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Murloc#1024_3",
+      "CenterX": -3267.0,
+      "CenterY": -1167.1,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Murloc#1024_4",
+      "CenterX": -3209.1,
+      "CenterY": -1167.1,
+      "Radius": 23.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Murloc#1024_5",
+      "CenterX": -3283.5,
+      "CenterY": -1245.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Puddlejumper#1025_0",
+      "CenterX": -3137.4,
+      "CenterY": -894.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Puddlejumper#1025_1",
+      "CenterX": -3189.8,
+      "CenterY": -947.9,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Puddlejumper#1025_2",
+      "CenterX": -3181.5,
+      "CenterY": -823.8,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Puddlejumper#1025_3",
+      "CenterX": -3096.1,
+      "CenterY": -985.1,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Puddlejumper#1025_4",
+      "CenterX": -3236.6,
+      "CenterY": -1146.4,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Puddlejumper#1025_5",
+      "CenterX": -3283.5,
+      "CenterY": -952.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Puddlejumper#1025_6",
+      "CenterX": -3209.1,
+      "CenterY": -1018.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Forager#1026_0",
+      "CenterX": -3228.4,
+      "CenterY": -1435.9,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Forager#1026_1",
+      "CenterX": -3203.6,
+      "CenterY": -947.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Forager#1026_2",
+      "CenterX": -3126.4,
+      "CenterY": -989.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Forager#1026_3",
+      "CenterX": -3278.0,
+      "CenterY": -1311.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Warrior#1027_0",
+      "CenterX": -2911.4,
+      "CenterY": -910.7,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Warrior#1027_1",
+      "CenterX": -2795.6,
+      "CenterY": -927.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Warrior#1027_2",
+      "CenterX": -3087.8,
+      "CenterY": -960.3,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Warrior#1027_3",
+      "CenterX": -2985.8,
+      "CenterY": -1067.8,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Warrior#1027_4",
+      "CenterX": -2724.0,
+      "CenterY": -1005.8,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Warrior#1027_5",
+      "CenterX": -2732.2,
+      "CenterY": -1105.0,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Warrior#1027_6",
+      "CenterX": -3052.0,
+      "CenterY": -1183.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Warrior#1027_7",
+      "CenterX": -3153.9,
+      "CenterY": -1278.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_0",
+      "CenterX": -3162.2,
+      "CenterY": -1253.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_1",
+      "CenterX": -3068.5,
+      "CenterY": -848.6,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_2",
+      "CenterX": -3145.7,
+      "CenterY": -1059.5,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_3",
+      "CenterX": -3214.6,
+      "CenterY": -1336.6,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_4",
+      "CenterX": -3002.4,
+      "CenterY": -869.3,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_5",
+      "CenterX": -3018.9,
+      "CenterY": -1047.1,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_6",
+      "CenterX": -3104.3,
+      "CenterY": -1303.5,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_7",
+      "CenterX": -3162.2,
+      "CenterY": -1406.9,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Muckdweller#1028_8",
+      "CenterX": -3052.0,
+      "CenterY": -931.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Oracle#1029_0",
+      "CenterX": -2991.3,
+      "CenterY": -1063.7,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_0",
+      "CenterX": -4306.1,
+      "CenterY": -2928.7,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_1",
+      "CenterX": -4151.7,
+      "CenterY": -2651.7,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_2",
+      "CenterX": -3983.6,
+      "CenterY": -2684.7,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_3",
+      "CenterX": -4176.5,
+      "CenterY": -2755.0,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_4",
+      "CenterX": -4132.4,
+      "CenterY": -2833.6,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_5",
+      "CenterX": -3843.0,
+      "CenterY": -3110.7,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_6",
+      "CenterX": -3537.1,
+      "CenterY": -2593.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_7",
+      "CenterX": -4314.4,
+      "CenterY": -2639.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_8",
+      "CenterX": -3655.6,
+      "CenterY": -2659.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_9",
+      "CenterX": -3887.1,
+      "CenterY": -2680.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_10",
+      "CenterX": -4328.1,
+      "CenterY": -2734.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_11",
+      "CenterX": -3964.3,
+      "CenterY": -2755.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_12",
+      "CenterX": -4055.3,
+      "CenterY": -2846.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_13",
+      "CenterX": -3956.0,
+      "CenterY": -2862.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_14",
+      "CenterX": -3950.5,
+      "CenterY": -2937.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Slime#1030_15",
+      "CenterX": -3760.3,
+      "CenterY": -3094.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Crimson Ooze#1031_0",
+      "CenterX": -2831.5,
+      "CenterY": -2221.6,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_0",
+      "CenterX": -2853.5,
+      "CenterY": -2213.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_1",
+      "CenterX": -2859.0,
+      "CenterY": -2341.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_2",
+      "CenterX": -2927.9,
+      "CenterY": -2188.5,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_3",
+      "CenterX": -2983.1,
+      "CenterY": -2742.6,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_4",
+      "CenterX": -3396.5,
+      "CenterY": -3048.7,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_5",
+      "CenterX": -3586.7,
+      "CenterY": -1270.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_6",
+      "CenterX": -3787.9,
+      "CenterY": -1336.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_7",
+      "CenterX": -3481.9,
+      "CenterY": -1378.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_8",
+      "CenterX": -3407.5,
+      "CenterY": -1559.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_9",
+      "CenterX": -2839.7,
+      "CenterY": -2705.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_10",
+      "CenterX": -3076.8,
+      "CenterY": -2738.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_11",
+      "CenterX": -3374.5,
+      "CenterY": -2750.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_12",
+      "CenterX": -3385.5,
+      "CenterY": -2821.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_13",
+      "CenterX": -2944.5,
+      "CenterY": -2825.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_14",
+      "CenterX": -3253.2,
+      "CenterY": -2854.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_15",
+      "CenterX": -3368.9,
+      "CenterY": -2941.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_16",
+      "CenterX": -3181.5,
+      "CenterY": -2949.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_17",
+      "CenterX": -3517.8,
+      "CenterY": -3044.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Ooze#1032_18",
+      "CenterX": -3570.2,
+      "CenterY": -3102.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_0",
+      "CenterX": -2831.5,
+      "CenterY": -2221.6,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_1",
+      "CenterX": -3429.6,
+      "CenterY": -3172.7,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_2",
+      "CenterX": -3578.4,
+      "CenterY": -3267.8,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_3",
+      "CenterX": -3115.4,
+      "CenterY": -2978.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_4",
+      "CenterX": -3165.0,
+      "CenterY": -3073.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_5",
+      "CenterX": -3308.3,
+      "CenterY": -3085.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_6",
+      "CenterX": -3330.4,
+      "CenterY": -3164.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_7",
+      "CenterX": -3346.9,
+      "CenterY": -3280.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Monstrous Ooze#1033_8",
+      "CenterX": -3451.6,
+      "CenterY": -3280.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_0",
+      "CenterX": -3198.1,
+      "CenterY": -1518.6,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_1",
+      "CenterX": -2911.4,
+      "CenterY": -1154.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_2",
+      "CenterX": -2930.7,
+      "CenterY": -1249.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_3",
+      "CenterX": -2974.8,
+      "CenterY": -1320.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_4",
+      "CenterX": -3029.9,
+      "CenterY": -1365.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_5",
+      "CenterX": -3126.4,
+      "CenterY": -1435.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_6",
+      "CenterX": -3027.2,
+      "CenterY": -1460.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_7",
+      "CenterX": -2712.9,
+      "CenterY": -1584.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_8",
+      "CenterX": -2856.3,
+      "CenterY": -1754.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_9",
+      "CenterX": -3071.3,
+      "CenterY": -1861.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_10",
+      "CenterX": -3068.5,
+      "CenterY": -1936.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_11",
+      "CenterX": -3054.7,
+      "CenterY": -2068.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_12",
+      "CenterX": -2952.7,
+      "CenterY": -2308.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_13",
+      "CenterX": -3052.0,
+      "CenterY": -2358.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_14",
+      "CenterX": -3153.9,
+      "CenterY": -2589.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_15",
+      "CenterX": -3289.0,
+      "CenterY": -2622.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_16",
+      "CenterX": -3173.2,
+      "CenterY": -2664.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Creeper#1040_17",
+      "CenterX": -3426.8,
+      "CenterY": -2664.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Lord#1041_0",
+      "CenterX": -2925.2,
+      "CenterY": -1613.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Lord#1041_1",
+      "CenterX": -2762.6,
+      "CenterY": -1679.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Fen Lord#1041_2",
+      "CenterX": -2883.8,
+      "CenterY": -1725.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Dwarf#1051_0",
+      "CenterX": -2613.7,
+      "CenterY": -2382.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Dwarf#1051_1",
+      "CenterX": -2812.2,
+      "CenterY": -2870.8,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Dwarf#1051_2",
+      "CenterX": -2955.5,
+      "CenterY": -2974.2,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Saboteur#1052_0",
+      "CenterX": -2608.2,
+      "CenterY": -2353.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Saboteur#1052_1",
+      "CenterX": -2900.4,
+      "CenterY": -2970.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Saboteur#1052_2",
+      "CenterX": -2373.9,
+      "CenterY": -2494.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Saboteur#1052_3",
+      "CenterX": -2823.2,
+      "CenterY": -2866.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Tunneler#1053_0",
+      "CenterX": -2616.5,
+      "CenterY": -2300.2,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Tunneler#1053_1",
+      "CenterX": -2870.1,
+      "CenterY": -2949.4,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Tunneler#1053_2",
+      "CenterX": -2655.1,
+      "CenterY": -2349.8,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Tunneler#1053_3",
+      "CenterX": -2566.9,
+      "CenterY": -2362.2,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Tunneler#1053_4",
+      "CenterX": -2820.4,
+      "CenterY": -2870.8,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Demolitionist#1054_0",
+      "CenterX": -2903.1,
+      "CenterY": -2957.7,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Demolitionist#1054_1",
+      "CenterX": -2558.6,
+      "CenterY": -2353.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Demolitionist#1054_2",
+      "CenterX": -2663.3,
+      "CenterY": -2312.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Demolitionist#1054_3",
+      "CenterX": -2820.4,
+      "CenterY": -2875.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Stalker#1111_0",
+      "CenterX": -3925.7,
+      "CenterY": -2635.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Stalker#1111_1",
+      "CenterX": -3873.3,
+      "CenterY": -2523.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Stalker#1111_2",
+      "CenterX": -3870.6,
+      "CenterY": -2316.7,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Stalker#1111_3",
+      "CenterX": -3856.8,
+      "CenterY": -2717.8,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Stalker#1111_4",
+      "CenterX": -3975.3,
+      "CenterY": -2734.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Stalker#1111_5",
+      "CenterX": -3837.5,
+      "CenterY": -2399.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Stalker#1111_6",
+      "CenterX": -3796.2,
+      "CenterY": -2465.6,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Stalker#1111_7",
+      "CenterX": -3785.1,
+      "CenterY": -2300.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Leech Widow#1112_0",
+      "CenterX": -3779.6,
+      "CenterY": -2345.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Sailor#1157_0",
+      "CenterX": -2977.5,
+      "CenterY": -960.3,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Sailor#1157_1",
+      "CenterX": -2801.1,
+      "CenterY": -1009.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Marine#1158_0",
+      "CenterX": -2809.4,
+      "CenterY": -993.4,
+      "Radius": 40.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Cursed Marine#1158_1",
+      "CenterX": -2961.0,
+      "CenterY": -964.4,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "First Mate Snellig#1159_0",
+      "CenterX": -2980.3,
+      "CenterY": -960.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Captain Halyndor#1160_0",
+      "CenterX": -2798.4,
+      "CenterY": -1030.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tunnel Rat Vermin#1172_0",
+      "CenterX": -4672.7,
+      "CenterY": -3110.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gobbler#1259_0",
+      "CenterX": -3291.8,
+      "CenterY": -1018.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gobbler#1259_1",
+      "CenterX": -3244.9,
+      "CenterY": -1138.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Balgaras the Foul#1364_0",
+      "CenterX": -2994.1,
+      "CenterY": -2937.0,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Balgaras the Foul#1364_1",
+      "CenterX": -2616.5,
+      "CenterY": -2333.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Balgaras the Foul#1364_2",
+      "CenterX": -2561.3,
+      "CenterY": -2415.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Balgaras the Foul#1364_3",
+      "CenterX": -2864.5,
+      "CenterY": -2870.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Balgaras the Foul#1364_4",
+      "CenterX": -2930.7,
+      "CenterY": -2974.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_0",
+      "CenterX": -2983.1,
+      "CenterY": -1799.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_1",
+      "CenterX": -3644.6,
+      "CenterY": -1121.6,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_2",
+      "CenterX": -3713.5,
+      "CenterY": -1196.0,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_3",
+      "CenterX": -2872.8,
+      "CenterY": -1584.7,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_4",
+      "CenterX": -2897.6,
+      "CenterY": -1795.6,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_5",
+      "CenterX": -2927.9,
+      "CenterY": -1899.0,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_6",
+      "CenterX": -3024.4,
+      "CenterY": -2031.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_7",
+      "CenterX": -2966.5,
+      "CenterY": -1398.6,
+      "Radius": 28.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_8",
+      "CenterX": -3018.9,
+      "CenterY": -1911.4,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_9",
+      "CenterX": -2897.6,
+      "CenterY": -1969.3,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_10",
+      "CenterX": -3076.8,
+      "CenterY": -2097.5,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_11",
+      "CenterX": -3145.7,
+      "CenterY": -2126.5,
+      "Radius": 23.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_12",
+      "CenterX": -3564.6,
+      "CenterY": -1142.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_13",
+      "CenterX": -2897.6,
+      "CenterY": -1220.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_14",
+      "CenterX": -3749.3,
+      "CenterY": -1270.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_15",
+      "CenterX": -2853.5,
+      "CenterY": -1287.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_16",
+      "CenterX": -2889.3,
+      "CenterY": -1415.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_17",
+      "CenterX": -3377.2,
+      "CenterY": -1440.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_18",
+      "CenterX": -3046.5,
+      "CenterY": -1609.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_19",
+      "CenterX": -2845.2,
+      "CenterY": -1712.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_20",
+      "CenterX": -2961.0,
+      "CenterY": -2014.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_21",
+      "CenterX": -2930.7,
+      "CenterY": -2085.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_22",
+      "CenterX": -3057.5,
+      "CenterY": -2200.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_23",
+      "CenterX": -3137.4,
+      "CenterY": -2234.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_24",
+      "CenterX": -2988.6,
+      "CenterY": -2250.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_25",
+      "CenterX": -3162.2,
+      "CenterY": -2300.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_26",
+      "CenterX": -3071.3,
+      "CenterY": -2316.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_27",
+      "CenterX": -3010.6,
+      "CenterY": -2353.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wetlands Crocolisk#1400_28",
+      "CenterX": -3104.3,
+      "CenterY": -2399.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_0",
+      "CenterX": -4137.9,
+      "CenterY": -3090.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_1",
+      "CenterX": -3432.3,
+      "CenterY": -1191.9,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_2",
+      "CenterX": -3065.7,
+      "CenterY": -1539.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_3",
+      "CenterX": -3052.0,
+      "CenterY": -2585.5,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_4",
+      "CenterX": -3636.3,
+      "CenterY": -2899.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_5",
+      "CenterX": -3859.6,
+      "CenterY": -2924.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_6",
+      "CenterX": -4209.6,
+      "CenterY": -3011.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_7",
+      "CenterX": -3148.4,
+      "CenterY": -1812.2,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_8",
+      "CenterX": -3137.4,
+      "CenterY": -1952.8,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_9",
+      "CenterX": -3184.3,
+      "CenterY": -2531.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_10",
+      "CenterX": -3537.1,
+      "CenterY": -2825.4,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_11",
+      "CenterX": -3636.3,
+      "CenterY": -968.6,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_12",
+      "CenterX": -3578.4,
+      "CenterY": -1005.8,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_13",
+      "CenterX": -3446.1,
+      "CenterY": -1030.6,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_14",
+      "CenterX": -3539.8,
+      "CenterY": -1158.8,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_15",
+      "CenterX": -3228.4,
+      "CenterY": -1564.1,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_16",
+      "CenterX": -3054.7,
+      "CenterY": -2473.8,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_17",
+      "CenterX": -3134.7,
+      "CenterY": -2544.1,
+      "Radius": 22.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_18",
+      "CenterX": -3261.4,
+      "CenterY": -2573.1,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_19",
+      "CenterX": -3316.6,
+      "CenterY": -2602.0,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_20",
+      "CenterX": -3462.7,
+      "CenterY": -2755.0,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_21",
+      "CenterX": -3967.1,
+      "CenterY": -3015.6,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_22",
+      "CenterX": -4047.0,
+      "CenterY": -3081.7,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_23",
+      "CenterX": -3798.9,
+      "CenterY": -985.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_24",
+      "CenterX": -3583.9,
+      "CenterY": -1088.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_25",
+      "CenterX": -3377.2,
+      "CenterY": -1274.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_26",
+      "CenterX": -3283.5,
+      "CenterY": -1485.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_27",
+      "CenterX": -3145.7,
+      "CenterY": -1576.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_28",
+      "CenterX": -3222.9,
+      "CenterY": -1646.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_29",
+      "CenterX": -3142.9,
+      "CenterY": -2056.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_30",
+      "CenterX": -3007.9,
+      "CenterY": -2651.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_31",
+      "CenterX": -3407.5,
+      "CenterY": -2668.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_32",
+      "CenterX": -3713.5,
+      "CenterY": -2945.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wetlands Crocolisk#1417_33",
+      "CenterX": -3785.1,
+      "CenterY": -2978.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_0",
+      "CenterX": -4060.8,
+      "CenterY": -761.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_1",
+      "CenterX": -3920.2,
+      "CenterY": -910.7,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_2",
+      "CenterX": -3972.6,
+      "CenterY": -852.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_3",
+      "CenterX": -4118.7,
+      "CenterY": -807.3,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_4",
+      "CenterX": -2627.5,
+      "CenterY": -1440.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_5",
+      "CenterX": -2517.2,
+      "CenterY": -1588.9,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_6",
+      "CenterX": -2649.5,
+      "CenterY": -1212.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_7",
+      "CenterX": -2649.5,
+      "CenterY": -1324.2,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_8",
+      "CenterX": -2602.7,
+      "CenterY": -1531.0,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bluegill Raider#1418_9",
+      "CenterX": -2484.2,
+      "CenterY": -1688.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_0",
+      "CenterX": -3809.9,
+      "CenterY": -1117.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_1",
+      "CenterX": -2809.4,
+      "CenterY": -1200.1,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_2",
+      "CenterX": -2878.3,
+      "CenterY": -1076.1,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_3",
+      "CenterX": -2922.4,
+      "CenterY": -1134.0,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_4",
+      "CenterX": -2710.2,
+      "CenterY": -1303.5,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_5",
+      "CenterX": -2952.7,
+      "CenterY": -1022.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_6",
+      "CenterX": -3741.0,
+      "CenterY": -1105.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_7",
+      "CenterX": -2795.6,
+      "CenterY": -1113.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_8",
+      "CenterX": -2770.8,
+      "CenterY": -1468.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Giant Wetlands Crocolisk#2089_9",
+      "CenterX": -2682.6,
+      "CenterY": -1506.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Daggerspine Raider#2595_0",
+      "CenterX": -2299.5,
+      "CenterY": -1522.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Daggerspine Raider#2595_1",
+      "CenterX": -2305.0,
+      "CenterY": -1696.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Daggerspine Raider#2595_2",
+      "CenterX": -2321.5,
+      "CenterY": -1779.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_0",
+      "CenterX": -3016.1,
+      "CenterY": -1084.3,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_1",
+      "CenterX": -2801.1,
+      "CenterY": -1208.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_2",
+      "CenterX": -3043.7,
+      "CenterY": -1233.2,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_3",
+      "CenterX": -3016.1,
+      "CenterY": -1514.4,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_4",
+      "CenterX": -2883.8,
+      "CenterY": -1109.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_5",
+      "CenterX": -2983.1,
+      "CenterY": -1154.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_6",
+      "CenterX": -2908.6,
+      "CenterY": -1200.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_7",
+      "CenterX": -3123.6,
+      "CenterY": -1266.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_8",
+      "CenterX": -2952.7,
+      "CenterY": -1278.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_9",
+      "CenterX": -2726.7,
+      "CenterY": -1295.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_10",
+      "CenterX": -2845.2,
+      "CenterY": -1311.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_11",
+      "CenterX": -3129.1,
+      "CenterY": -1361.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_12",
+      "CenterX": -2961.0,
+      "CenterY": -1369.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_13",
+      "CenterX": -2870.1,
+      "CenterY": -1390.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_14",
+      "CenterX": -3189.8,
+      "CenterY": -1440.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Mirelow#14424_15",
+      "CenterX": -2911.4,
+      "CenterY": -1452.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Sludginn#14433_0",
+      "CenterX": -4008.4,
+      "CenterY": -910.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

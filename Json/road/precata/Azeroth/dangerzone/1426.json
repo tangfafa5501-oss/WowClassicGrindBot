@@ -1,0 +1,157 @@
+{
+  "Circles": [
+    {
+      "Name": "Young Wendigo#1134_0",
+      "CenterX": -5682.9,
+      "CenterY": -281.2,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wendigo#1134_1",
+      "CenterX": -5495.8,
+      "CenterY": -128.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Young Wendigo#1134_2",
+      "CenterX": -5394.0,
+      "CenterY": -182.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wendigo#1135_0",
+      "CenterX": -5449.8,
+      "CenterY": -148.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wendigo#1135_1",
+      "CenterX": -5502.3,
+      "CenterY": -241.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wendigo#1135_2",
+      "CenterX": -5400.6,
+      "CenterY": -256.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wendigo#1135_3",
+      "CenterX": -5600.8,
+      "CenterY": -276.3,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wendigo#1135_4",
+      "CenterX": -5505.6,
+      "CenterY": -315.7,
+      "Radius": 36.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wendigo#1135_5",
+      "CenterX": -5669.8,
+      "CenterY": -281.2,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wendigo#1135_6",
+      "CenterX": -5400.6,
+      "CenterY": -128.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Wendigo#1135_7",
+      "CenterX": -5627.1,
+      "CenterY": -177.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Edan the Howler#1137_0",
+      "CenterX": -5436.7,
+      "CenterY": -118.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Edan the Howler#1137_1",
+      "CenterX": -5499.1,
+      "CenterY": -276.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Old Icebeard#1271_0",
+      "CenterX": -5656.6,
+      "CenterY": -94.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Vagash#1388_0",
+      "CenterX": -5390.7,
+      "CenterY": -1281.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Elder Crag Coyote#2729_0",
+      "CenterX": -6681.0,
+      "CenterY": -2783.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Spy#6123_0",
+      "CenterX": -5906.2,
+      "CenterY": -2019.7,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dark Iron Spy#6123_1",
+      "CenterX": -5843.8,
+      "CenterY": -2014.8,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Captain Beld#6124_0",
+      "CenterX": -5919.3,
+      "CenterY": -2034.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

@@ -29,12 +29,32 @@ public sealed partial class ArchiveSet
     [GeneratedRegex(@"^(?:wow-update-|patch)[a-z\-]*?(\d*)\.mpq$", RegexOptions.IgnoreCase)]
     private static partial Regex UpdateArchiveRegex();
 
+    public const string CascPrefix = "casc:";
+
     private readonly Archive[] archives;
+    private readonly CascArchive? casc;
     private readonly ILogger logger;
+
+    public bool IsCasc => casc != null;
 
     public ArchiveSet(ILogger logger, string[] files)
     {
         this.logger = logger;
+
+        // Check for CASC descriptor ("casc:<baseDir>|<product>")
+        for (int i = 0; i < files.Length; i++)
+        {
+            if (files[i].StartsWith(CascPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                string spec = files[i][CascPrefix.Length..];
+                int sep = spec.LastIndexOf('|');
+                string baseDir = sep >= 0 ? spec[..sep] : spec;
+                string product = sep >= 0 ? spec[(sep + 1)..] : "wowf";
+                casc = new CascArchive(logger, baseDir, product);
+                archives = [];
+                return;
+            }
+        }
 
         // Split before opening anything: patch archives are chained onto the
         // bases, and the build number in the name is their apply order.
@@ -182,6 +202,9 @@ public sealed partial class ArchiveSet
 
     public MpqFileStream GetStream(ReadOnlySpan<char> fileName)
     {
+        if (casc != null)
+            return casc.GetStream(fileName);
+
         for (int i = 0; i < archives.Length; i++)
         {
             Archive a = archives[i];
@@ -195,6 +218,9 @@ public sealed partial class ArchiveSet
 
     public bool Exists(ReadOnlySpan<char> fileName)
     {
+        if (casc != null)
+            return casc.HasFile(fileName);
+
         for (int i = 0; i < archives.Length; i++)
         {
             Archive a = archives[i];
@@ -206,6 +232,8 @@ public sealed partial class ArchiveSet
 
     public void Close()
     {
+        if (casc != null)
+            CascArchive.Close();
         for (int i = 0; i < archives.Length; i++)
             archives[i].SFileCloseArchive();
     }

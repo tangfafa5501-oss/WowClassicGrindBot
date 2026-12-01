@@ -1,4 +1,4 @@
-## Interface: 11300, 11400, 11500, 11509, 20500, 20506, 30400, 30405, 40400, 40402, 50500, 50504
+## Interface: 11300, 11400, 11500, 11509, 16001, 20500, 20506, 30400, 30405, 40400, 40402, 50500, 50504
 ## Title: DataToColor
 ## Author: FreeHongKongMMO
 ## Notes: Displays data as colors (Classic)

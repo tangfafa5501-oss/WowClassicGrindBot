@@ -79,16 +79,67 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
     public float CorpseMapY => reader.GetFixed24(7);
 
     public int HealthMax() => reader.GetInt(10);
-    public int HealthCurrent() => reader.GetInt(11);
-    public int HealthPercent() => (1 + HealthCurrent()) * 100 / (1 + HealthMax());
+    public int HealthCurrent()
+    {
+        int raw = reader.GetInt(11);
+        if ((raw & 0xFFFF00) == 0xFE0000)
+        {
+            int max = HealthMax();
+            return max > 0 ? (int)Math.Round((raw & 0xFF) / 255.0 * max) : (raw & 0xFF);
+        }
+        return raw;
+    }
+    public int HealthPercent()
+    {
+        int raw = reader.GetInt(11);
+        if ((raw & 0xFFFF00) == 0xFE0000)
+        {
+            return (int)Math.Round((raw & 0xFF) * 100.0 / 255.0);
+        }
+        return (1 + HealthCurrent()) * 100 / (1 + HealthMax());
+    }
 
     public int PTMax() => reader.GetInt(12); // Maximum amount of Power Type (dynamic)
-    public int PTCurrent() => reader.GetInt(13); // Current amount of Power Type (dynamic)
-    public int PTPercentage() => PTCurrent() * 100 / PTMax(); // Power Type (dynamic) in terms of a percentage
+    public int PTCurrent()
+    {
+        int raw = reader.GetInt(13);
+        if ((raw & 0xFFFF00) == 0xFE0000)
+        {
+            int max = PTMax();
+            return max > 0 ? (int)Math.Round((raw & 0xFF) / 255.0 * max) : (raw & 0xFF);
+        }
+        return raw;
+    }
+    public int PTPercentage()
+    {
+        int raw = reader.GetInt(13);
+        if ((raw & 0xFFFF00) == 0xFE0000)
+        {
+            return (int)Math.Round((raw & 0xFF) * 100.0 / 255.0);
+        }
+        return PTMax() > 0 ? PTCurrent() * 100 / PTMax() : 0; // Power Type (dynamic) in terms of a percentage
+    }
 
     public int ManaMax() => reader.GetInt(14);
-    public int ManaCurrent() => reader.GetInt(15);
-    public int ManaPercent() => (1 + ManaCurrent()) * 100 / (1 + ManaMax());
+    public int ManaCurrent()
+    {
+        int raw = reader.GetInt(15);
+        if ((raw & 0xFFFF00) == 0xFE0000)
+        {
+            int max = ManaMax();
+            return max > 0 ? (int)Math.Round((raw & 0xFF) / 255.0 * max) : (raw & 0xFF);
+        }
+        return raw;
+    }
+    public int ManaPercent()
+    {
+        int raw = reader.GetInt(15);
+        if ((raw & 0xFFFF00) == 0xFE0000)
+        {
+            return (int)Math.Round((raw & 0xFF) * 100.0 / 255.0);
+        }
+        return (1 + ManaCurrent()) * 100 / (1 + ManaMax());
+    }
 
     public int MaxRune() => reader.GetInt(14);
 
@@ -97,8 +148,25 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
     public int UnholyRune() => reader.GetInt(15) % 10;
 
     public int TargetMaxHealth() => reader.GetInt(18);
-    public int TargetHealth() => reader.GetInt(19);
-    public int TargetHealthPercent() => (1 + TargetHealth()) * 100 / (1 + TargetMaxHealth());
+    public int TargetHealth()
+    {
+        int raw = reader.GetInt(19);
+        if ((raw & 0xFFFF00) == 0xFE0000)
+        {
+            int max = TargetMaxHealth();
+            return max > 0 ? (int)Math.Round((raw & 0xFF) / 255.0 * max) : (raw & 0xFF);
+        }
+        return raw;
+    }
+    public int TargetHealthPercent()
+    {
+        int raw = reader.GetInt(19);
+        if ((raw & 0xFFFF00) == 0xFE0000)
+        {
+            return (int)Math.Round((raw & 0xFF) * 100.0 / 255.0);
+        }
+        return (1 + TargetHealth()) * 100 / (1 + TargetMaxHealth());
+    }
 
     public int PetMaxHealth() => reader.GetInt(38);
     public int PetHealth() => reader.GetInt(39);
@@ -205,6 +273,9 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
 
     public BitVector32 CustomTrigger1;
 
+    // Bits 8..14 of Cell 74 carry Forever level-weighted combat ThreatScore (0..127, 10 = 1.0 same-level mob).
+    public int ThreatScore() => (reader.GetInt(74) >> 8) & 0x7F;
+
     // 10000 * off * 100 + main * 100
     public int MainHandSpeedMs() => reader.GetInt(75) % 10000 * 10;
     public int OffHandSpeed => reader.GetInt(75) / 10000 * 10;
@@ -248,9 +319,10 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
 
     public int HalfSpellQueueTimeMs => SpellQueueTimeMs / 2;
 
-    // Formula (10 * LootWindowCount) + LootEvent(0-9)
+    // Formula: (LootOpenSeq % 16000) * 1000 + min(LootWindowCount, 99) * 10 + LootEvent(0-9)
     public RecordInt LootEvent { get; } = new(97);
     public RecordInt LootWindowCount { get; } = new(97);
+    public RecordInt LootOpenSeq { get; } = new(97);
 
     public int FocusGuid => reader.GetInt(77);
     public int FocusTargetGuid => reader.GetInt(78);
@@ -294,8 +366,10 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
         CastEvent.Update(reader);
         CastSpellId.Update(reader);
 
-        LootEvent.UpdateIncludeLeastSignificantDigit(reader, 10);
-        LootWindowCount.UpdateExcludingLeastSignificantDigits(reader, 10);
+        int rawLootCell = reader.GetInt(97);
+        LootEvent.UpdateValue(rawLootCell % 10);
+        LootWindowCount.UpdateValue((rawLootCell / 10) % 100);
+        LootOpenSeq.UpdateValue(rawLootCell / 1000);
 
         Money.Update(reader);
 
@@ -329,6 +403,7 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
 
         LootEvent.Reset();
         LootWindowCount.Reset();
+        LootOpenSeq.Reset();
         UIErrorTime.Reset();
 
         GCD.Reset();

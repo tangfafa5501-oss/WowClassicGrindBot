@@ -30,6 +30,8 @@ public sealed class WMORoot
     public Vector3 v1, v2; // bounding box
 
     public byte[] MODNraw;
+    public uint[]? groupFdids;
+    public uint[]? modiFdids;
     public uint nModels;
     public uint nDoodads;
     public uint nDoodadSets;

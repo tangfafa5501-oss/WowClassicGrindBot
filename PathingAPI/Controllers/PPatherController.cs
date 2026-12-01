@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using DotRecast.Detour;
+
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 using PathingAPI.RateLimit;
@@ -7,6 +9,9 @@ using PPather;
 using PPather.Data;
 using PPather.Graph;
 using PPather.Navmesh;
+using PPather.Triangles;
+
+using WowTriangles;
 
 using SharedLib;
 using SharedLib.Data;
@@ -633,4 +638,159 @@ public sealed class PPatherController : ControllerBase
         service.Reset();
         return Accepted();
     }
+
+    /// <summary>
+    /// Returns raw 1:1 3D world triangles (Terrain/Object/Model/Water) within radius yards around map coordinate (x, y in 0..100).
+    /// </summary>
+    [HttpGet("LocalMesh")]
+    [ProducesResponseType(typeof(LocalMeshResponse), StatusCodes.Status200OK, "application/json")]
+    [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+    public IActionResult LocalMesh(int uimap, float x, float y, float radius = 35f)
+    {
+        float r = Math.Clamp(radius, 5f, 80f);
+        Vector4 worldPos = service.ToWorld(uimap, x, y);
+        service.SetLocations(worldPos, worldPos);
+        if (service.NavmeshPathfinder == null)
+        {
+            service.DoSearch(eSearch);
+        }
+
+        float cx = worldPos.X;
+        float cy = worldPos.Y;
+        float minX = cx - r;
+        float maxX = cx + r;
+        float minY = cy - r;
+        float maxY = cy + r;
+
+        List<float> vertsOut = new(4096);
+        List<int> flagsOut = new(512);
+        double centerZSum = 0;
+        int centerZCount = 0;
+
+        NavmeshPathfinder? nav = service.NavmeshPathfinder;
+        if (nav != null)
+        {
+            NavmeshTileCache tiles = nav.Tiles;
+            tiles.EnsureTilesForSegment(new Vector3(minX, minY, worldPos.Z), new Vector3(maxX, maxY, worldPos.Z));
+            NavmeshCoords.GetTileIndex(minX, minY, out int minTx, out int minTz);
+            NavmeshCoords.GetTileIndex(maxX, maxY, out int maxTx, out int maxTz);
+            if (minTx > maxTx) (minTx, maxTx) = (maxTx, minTx);
+            if (minTz > maxTz) (minTz, maxTz) = (maxTz, minTz);
+
+            tiles.Lock.EnterReadLock();
+            try
+            {
+                for (int tx = minTx; tx <= maxTx; tx++)
+                {
+                    for (int tz = minTz; tz <= maxTz; tz++)
+                    {
+                        long tileRef = tiles.NavMesh.GetTileRefAt(tx, tz, 0);
+                        if (tileRef == 0) continue;
+                        DtMeshTile? tile = tiles.NavMesh.GetTileByRef(tileRef);
+                        DtMeshData? data = tile?.data;
+                        if (data == null || data.header == null) continue;
+
+                        int polyCount = data.header.polyCount;
+                        for (int pi = 0; pi < polyCount; pi++)
+                        {
+                            DtPoly poly = data.polys[pi];
+                            if (poly.GetPolyType() == DtPolyTypes.DT_POLYTYPE_OFFMESH_CONNECTION) continue;
+                            int area = poly.GetArea();
+
+                            if (data.detailMeshes != null && pi < data.detailMeshes.Length)
+                            {
+                                DtPolyDetail pd = data.detailMeshes[pi];
+                                for (int ti = 0; ti < pd.triCount; ti++)
+                                {
+                                    int triBase = (pd.triBase + ti) * 4;
+                                    Vector3 v0 = GetDetailVert(data, poly, pd.vertBase, data.detailTris[triBase]);
+                                    Vector3 v1 = GetDetailVert(data, poly, pd.vertBase, data.detailTris[triBase + 1]);
+                                    Vector3 v2 = GetDetailVert(data, poly, pd.vertBase, data.detailTris[triBase + 2]);
+                                    TryAppendWorldTri(v0, v1, v2, area);
+                                }
+                            }
+                            else
+                            {
+                                for (int vi = 2; vi < poly.vertCount; vi++)
+                                {
+                                    Vector3 v0 = GetPolyVert(data, poly.verts[0]);
+                                    Vector3 v1 = GetPolyVert(data, poly.verts[vi - 1]);
+                                    Vector3 v2 = GetPolyVert(data, poly.verts[vi]);
+                                    TryAppendWorldTri(v0, v1, v2, area);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                tiles.Lock.ExitReadLock();
+            }
+        }
+        else
+        {
+            return Problem("NavmeshPathfinder not loaded for continent.", statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
+
+        float cz = centerZCount > 0 ? MathF.Round((float)(centerZSum / centerZCount), 2) : MathF.Round(worldPos.Z, 2);
+        return new JsonResult(new LocalMeshResponse(
+            [MathF.Round(cx, 2), MathF.Round(cy, 2), cz],
+            r,
+            flagsOut.Count,
+            vertsOut.ToArray(),
+            flagsOut.ToArray()));
+
+        static Vector3 GetPolyVert(DtMeshData d, int idx)
+        {
+            int o = idx * 3;
+            return NavmeshCoords.ToWow(new Vector3(d.verts[o], d.verts[o + 1], d.verts[o + 2]));
+        }
+
+        static Vector3 GetDetailVert(DtMeshData d, DtPoly p, int vertBase, int vertIdx)
+        {
+            if (vertIdx < p.vertCount)
+            {
+                return GetPolyVert(d, p.verts[vertIdx]);
+            }
+            int o = (vertBase + vertIdx - p.vertCount) * 3;
+            return NavmeshCoords.ToWow(new Vector3(d.detailVerts[o], d.detailVerts[o + 1], d.detailVerts[o + 2]));
+        }
+
+        void TryAppendWorldTri(in Vector3 v0, in Vector3 v1, in Vector3 v2, int flag)
+        {
+            if (MathF.Max(v0.X, MathF.Max(v1.X, v2.X)) < minX ||
+                MathF.Min(v0.X, MathF.Min(v1.X, v2.X)) > maxX ||
+                MathF.Max(v0.Y, MathF.Max(v1.Y, v2.Y)) < minY ||
+                MathF.Min(v0.Y, MathF.Min(v1.Y, v2.Y)) > maxY)
+            {
+                return;
+            }
+            vertsOut.Add(MathF.Round(v0.X, 2));
+            vertsOut.Add(MathF.Round(v0.Y, 2));
+            vertsOut.Add(MathF.Round(v0.Z, 2));
+            vertsOut.Add(MathF.Round(v1.X, 2));
+            vertsOut.Add(MathF.Round(v1.Y, 2));
+            vertsOut.Add(MathF.Round(v1.Z, 2));
+            vertsOut.Add(MathF.Round(v2.X, 2));
+            vertsOut.Add(MathF.Round(v2.Y, 2));
+            vertsOut.Add(MathF.Round(v2.Z, 2));
+            flagsOut.Add(flag);
+
+            float mx = (v0.X + v1.X + v2.X) / 3f;
+            float my = (v0.Y + v1.Y + v2.Y) / 3f;
+            if (MathF.Abs(mx - cx) < 3.5f && MathF.Abs(my - cy) < 3.5f)
+            {
+                centerZSum += (v0.Z + v1.Z + v2.Z) / 3.0;
+                centerZCount++;
+            }
+        }
+    }
+
+    public sealed record LocalMeshResponse(
+        float[] Center,
+        float Radius,
+        int TriCount,
+        float[] Verts,
+        int[] Flags);
 }

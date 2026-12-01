@@ -40,6 +40,7 @@ public sealed partial class AddonReader : IAddonReader
     public RecordInt GlobalTime { get; }
 
     private int previousGlobalTime;
+    private int consecutiveResetTicks;
 
     private int lastTargetGuid = -1;
     public string TargetName { get; private set; } = string.Empty;
@@ -91,11 +92,19 @@ public sealed partial class AddonReader : IAddonReader
 
         if (GlobalTime.Value < AddonTicks.INIT_PHASE || GlobalTime.Value < previousGlobalTime)
         {
-            previousGlobalTime = GlobalTime.Value;
-            FullReset();
+            // Debounce transient 1-2 frame pixel misreads during live WoW window resize:
+            // real /reload or login holds GlobalTime < INIT_PHASE for many consecutive ticks.
+            consecutiveResetTicks++;
+            if (consecutiveResetTicks >= 3)
+            {
+                consecutiveResetTicks = 0;
+                previousGlobalTime = GlobalTime.Value;
+                FullReset();
+            }
             return;
         }
 
+        consecutiveResetTicks = 0;
         previousGlobalTime = GlobalTime.Value;
 
         ReadOnlySpan<IReader> span = readers.AsSpan();
@@ -125,16 +134,28 @@ public sealed partial class AddonReader : IAddonReader
 
         // After FullReset, wait for queue-based readers to reinitialize
         // before signaling DataReady. This pauses the GOAP agent until
-        // spell book, bindings, and textures have been repopulated.
+        // spell book, bindings, and textures have been repopulated, with a
+        // bounded fallback timeout so a dropped capture frame can never deadlock DataReady.
         if (awaitingReinitialization)
         {
+            float elapsed = (float)GetElapsedTime(reinitStartTime).TotalSeconds;
             if (spellBookReader.IsInitialized &&
                 keyBindingsReader.IsInitialized &&
                 textureReader.IsInitialized)
             {
                 awaitingReinitialization = false;
-                float elapsed = (float)GetElapsedTime(reinitStartTime).TotalSeconds;
                 LogReinitComplete(logger, elapsed);
+            }
+            else if (elapsed >= 8f || (elapsed >= 2.0f && GlobalTime.Value >= AddonTicks.INIT_PHASE + 15 &&
+                spellBookReader.ReceivedCount == 0 && keyBindingsReader.ReceivedCount == 0 && textureReader.ReceivedCount == 0))
+            {
+                awaitingReinitialization = false;
+                logger.LogWarning(
+                    "FullReset reinit timed out after {Elapsed:F1}s (spells={Sp}/{SpE}, bindings={Bi}/{BiE}, textures={Tx}/{TxE}) - resuming bot",
+                    elapsed,
+                    spellBookReader.ReceivedCount, spellBookReader.ExpectedCount,
+                    keyBindingsReader.ReceivedCount, keyBindingsReader.ExpectedCount,
+                    textureReader.ReceivedCount, textureReader.ExpectedCount);
             }
             else
             {

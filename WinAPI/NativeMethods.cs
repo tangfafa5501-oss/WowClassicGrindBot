@@ -1,5 +1,6 @@
 using SixLabors.ImageSharp;
 
+using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -310,11 +311,13 @@ public static partial class NativeMethods
 
     public static void GetPosition(nint hWnd, ref Point point)
     {
+        EnsureDefaultDesktop();
         ClientToScreen(hWnd, ref point);
     }
 
     public static void GetWindowRect(nint hWnd, out Rectangle rect)
     {
+        EnsureDefaultDesktop();
         GetClientRect(hWnd, out RECT nRect);
         rect = Rectangle.FromLTRB(nRect.left, nRect.top, nRect.right, nRect.bottom);
 
@@ -336,6 +339,7 @@ public static partial class NativeMethods
     /// <returns>Point containing (borderWidth, titleBarHeight + borderWidth).</returns>
     public static Point GetClientAreaOffset(nint hWnd)
     {
+        EnsureDefaultDesktop();
         // Get the visible window bounds (what WGC captures)
         // DWM extended frame bounds excludes the invisible drop shadow
         int hr = DwmGetWindowAttribute(hWnd, DWMWA_EXTENDED_FRAME_BOUNDS,
@@ -380,4 +384,114 @@ public static partial class NativeMethods
 
     [LibraryImport("user32.dll")]
     public static partial nint MonitorFromWindow(nint hWnd, uint dwFlags);
+
+    private const uint DESKTOP_ALL = 0x01FF;
+    private const int UOI_NAME = 2;
+
+    [LibraryImport("kernel32.dll")]
+    private static partial uint GetCurrentThreadId();
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    private static partial nint GetThreadDesktop(uint dwThreadId);
+
+    [LibraryImport("user32.dll", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    private static partial nint OpenDesktopW(string lpszDesktop, uint dwFlags, [MarshalAs(UnmanagedType.Bool)] bool fInherit, uint dwDesiredAccess);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetThreadDesktop(nint hDesktop);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static unsafe partial bool GetUserObjectInformationW(nint hObj, int nIndex, void* pvInfo, uint nLength, out uint lpnLengthNeeded);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool IsWindow(nint hWnd);
+
+    [LibraryImport("user32.dll")]
+    private static partial int IsWindowVisible(nint hWnd);
+
+    [LibraryImport("user32.dll")]
+    private static unsafe partial int GetClassNameW(nint hWnd, char* lpClassName, int nMaxCount);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static unsafe partial bool EnumDesktopWindows(nint hDesktop, delegate* unmanaged[Stdcall]<nint, nint, int> lpfn, nint lParam);
+
+    private static readonly nint s_defaultDesktop = OpenDesktopW("Default", 0, false, DESKTOP_ALL);
+
+    [ThreadStatic]
+    private static bool t_onDefaultDesktop;
+
+    public static unsafe void EnsureDefaultDesktop()
+    {
+        if (t_onDefaultDesktop)
+            return;
+
+        nint cur = GetThreadDesktop(GetCurrentThreadId());
+        if (cur != nint.Zero)
+        {
+            char* nameBuf = stackalloc char[128];
+            if (GetUserObjectInformationW(cur, UOI_NAME, nameBuf, 256, out uint bytesNeeded) && bytesNeeded >= 2)
+            {
+                int charLen = (int)(bytesNeeded / 2) - 1;
+                if (charLen > 0 && new ReadOnlySpan<char>(nameBuf, charLen).Equals("Default", StringComparison.OrdinalIgnoreCase))
+                {
+                    t_onDefaultDesktop = true;
+                    return;
+                }
+            }
+        }
+
+        if (s_defaultDesktop != nint.Zero && SetThreadDesktop(s_defaultDesktop))
+        {
+            t_onDefaultDesktop = true;
+        }
+    }
+
+    private struct EnumWindowState
+    {
+        public uint TargetPid;
+        public nint BestHwnd;
+        public nint PreferredHwnd;
+    }
+
+    [UnmanagedCallersOnly(CallConvs = [typeof(CallConvStdcall)])]
+    private static unsafe int EnumDesktopWindowCallback(nint hWnd, nint lParam)
+    {
+        if (IsWindowVisible(hWnd) == 0)
+            return 1;
+
+        GetWindowThreadProcessId(hWnd, out uint pid);
+        EnumWindowState* state = (EnumWindowState*)lParam;
+        if (pid != state->TargetPid)
+            return 1;
+
+        if (!GetWindowRectNative(hWnd, out RECT r) ||
+            (r.right - r.left) <= 200 || (r.bottom - r.top) <= 200)
+            return 1;
+
+        if (state->BestHwnd == nint.Zero)
+            state->BestHwnd = hWnd;
+
+        char* cls = stackalloc char[128];
+        int len = GetClassNameW(hWnd, cls, 128);
+        if (len > 0 && new ReadOnlySpan<char>(cls, len).SequenceEqual("waApplication Window"))
+        {
+            state->PreferredHwnd = hWnd;
+            return 0;
+        }
+
+        return 1;
+    }
+
+    public static unsafe nint FindMainWindowForProcess(int processId)
+    {
+        EnsureDefaultDesktop();
+        nint hDesk = s_defaultDesktop != nint.Zero ? s_defaultDesktop : GetThreadDesktop(GetCurrentThreadId());
+        EnumWindowState state = new() { TargetPid = (uint)processId };
+        EnumDesktopWindows(hDesk, &EnumDesktopWindowCallback, (nint)(&state));
+        return state.PreferredHwnd != nint.Zero ? state.PreferredHwnd : state.BestHwnd;
+    }
 }

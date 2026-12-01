@@ -103,19 +103,52 @@ public sealed class MPQTriangleSupplier
 
     public static string[] GetArchiveNames(DataConfig dataConfig)
     {
-        // No MPQ directory is a normal install now, not an error: the navmesh answers
-        // from baked tiles and needs no game files, so a user who only downloaded
-        // tiles has nothing here. Directory.GetFiles would throw
-        // DirectoryNotFoundException, and because PPatherService calls this from its
-        // constructor (via MPQSelfTest) that failure takes the whole service down -
-        // every request 500s rather than falling back to disk-only. Callers already
-        // treat an empty result as "no archives".
-        if (!Directory.Exists(dataConfig.MPQ))
+        if (Directory.Exists(dataConfig.MPQ))
         {
-            return [];
+            string[] mpqs = Directory.GetFiles(dataConfig.MPQ, "*.MPQ");
+            if (mpqs.Length > 0)
+                return mpqs;
         }
 
-        return Directory.GetFiles(dataConfig.MPQ, "*.MPQ");
+        // Fall back to local CASC storage (.build.info + Data/) when no legacy MPQ exists.
+        string? cascDir = FindLocalCascDir(dataConfig);
+        if (cascDir != null)
+        {
+            string product = Environment.GetEnvironmentVariable("WOW_CASC_PRODUCT") ?? "wowf";
+            return [$"{StormDll.ArchiveSet.CascPrefix}{cascDir}|{product}"];
+        }
+
+        return [];
+    }
+
+    private static string? FindLocalCascDir(DataConfig dataConfig)
+    {
+        string? envDir = Environment.GetEnvironmentVariable("WOW_CASC_DIR");
+        if (IsCascDir(envDir))
+            return envDir;
+
+        // Walk up from DataConfig.Root (e.g. E:\World of Warcraft\wowclassicgrindbot\Json -> E:\World of Warcraft)
+        try
+        {
+            DirectoryInfo? dir = new(Path.GetFullPath(dataConfig.Root));
+            for (int depth = 0; depth < 6 && dir != null; depth++, dir = dir.Parent)
+            {
+                if (IsCascDir(dir.FullName))
+                    return dir.FullName;
+            }
+        }
+        catch { }
+
+        const string defaultWowDir = @"E:\World of Warcraft";
+        if (IsCascDir(defaultWowDir))
+            return defaultWowDir;
+
+        return null;
+
+        static bool IsCascDir(string? path) =>
+            !string.IsNullOrEmpty(path) &&
+            File.Exists(Path.Combine(path, ".build.info")) &&
+            Directory.Exists(Path.Combine(path, "Data"));
     }
 
     [SkipLocalsInit]
@@ -161,6 +194,64 @@ public sealed class MPQTriangleSupplier
             //AddBoundingTriangles(triangles, mapTile.modelis[i]);
 
             AddDetailedTriangles(triangles, mapTile.modelis[i]);
+        }
+
+        wdt.loaded[index] = false;
+    }
+
+    /// <summary>
+    /// Extracts 1:1 visual CASC geometry (terrain + WMO render/detail faces + M2 visual .skin meshes)
+    /// without altering Navmesh collision geometry.
+    /// </summary>
+    [SkipLocalsInit]
+    public void GetVisualTriangles(TriangleCollection tc, float min_x, float min_y, float max_x, float max_y)
+    {
+        for (int i = 0; i < wdt.gwmois.Length; i++)
+        {
+            AddTriangles(tc, wdt.gwmois[i], visualOnly: true);
+        }
+
+        for (float x = min_x; x < max_x; x += ChunkReader.TILESIZE)
+        {
+            for (float y = min_y; y < max_y; y += ChunkReader.TILESIZE)
+            {
+                GetChunkCoordIndex(x, y, out int chunk_x, out int chunk_y);
+                GetVisualChunkData(tc, chunk_x, chunk_y);
+            }
+        }
+    }
+
+    [SkipLocalsInit]
+    private void GetVisualChunkData(TriangleCollection triangles, int chunk_x, int chunk_y)
+    {
+        if (triangles == null || wdtf == null || wdt == null)
+            return;
+        if (chunk_x < 0 || chunk_y < 0 || chunk_x > 63 || chunk_y > 63)
+            return;
+
+        int index = chunk_y * WDT.SIZE + chunk_x;
+        if (wdt.loaded[index])
+            return;
+
+        wdtf.LoadMapTile(chunk_x, chunk_y, index);
+        MapTile mapTile = wdt.maptiles[index];
+        if (!wdt.loaded[index])
+            return;
+
+        for (int i = 0; i < MapTile.SIZE * MapTile.SIZE; i++)
+        {
+            if (mapTile.hasChunk[i])
+                AddTriangles(triangles, mapTile.chunks[i]);
+        }
+
+        for (int i = 0; i < mapTile.wmois.Length; i++)
+        {
+            AddTriangles(triangles, mapTile.wmois[i], visualOnly: true);
+        }
+
+        for (int i = 0; i < mapTile.modelis.Length; i++)
+        {
+            AddVisualModelTriangles(triangles, mapTile.modelis[i]);
         }
 
         wdt.loaded[index] = false;
@@ -379,7 +470,7 @@ public sealed class MPQTriangleSupplier
     }
 
     [SkipLocalsInit]
-    private static void AddTriangles(TriangleCollection tc, WMOInstance wi)
+    private static void AddTriangles(TriangleCollection tc, WMOInstance wi, bool visualOnly = false)
     {
         float dx = wi.pos.X;
         float dy = wi.pos.Y;
@@ -455,12 +546,24 @@ public sealed class MPQTriangleSupplier
 
             for (int i = 0; i < g.nTriangles; i++)
             {
-                Mopy flag = (Mopy)g.materials[i];
+                ushort rawMat = g.materials[i];
+                Mopy flag = (Mopy)(rawMat & 0xFF);
 
-                bool isRenderFace = (flag & Mopy.WMO_MATERIAL_RENDER) != 0 && (flag & Mopy.WMO_MATERIAL_DETAIL) == 0;
-                bool isCollision = (flag & Mopy.WMO_MATERIAL_COLLISION) != 0 || isRenderFace;
+                bool keep;
+                if (visualOnly)
+                {
+                    // In MOPY, high byte is materialId (0xFF = invisible collision-only);
+                    // keeping all non-0xFF non-hint faces renders 100% of stairs, arches, floors, and trim!
+                    byte matId = (byte)(rawMat >> 8);
+                    keep = matId != 0xFF && (flag & Mopy.WMO_MATERIAL_HINT) == 0;
+                }
+                else
+                {
+                    bool isRenderFace = (flag & Mopy.WMO_MATERIAL_RENDER) != 0 && (flag & Mopy.WMO_MATERIAL_DETAIL) == 0;
+                    keep = (flag & Mopy.WMO_MATERIAL_COLLISION) != 0 || isRenderFace;
+                }
 
-                if (!isCollision)
+                if (!keep)
                     continue;
 
                 int off = i * 3;
@@ -477,25 +580,102 @@ public sealed class MPQTriangleSupplier
             ArrayPool<int>.Shared.Return(verticesRented);
         }
 
-        /*
-        int doodadset = wi.doodadset;
-        if (doodadset < wmo.nDoodadSets)
+        // Visual white-model only: include WMO interior/exterior M2 doodads (candles, bookshelves, benches, tables, chandeliers)
+        if (visualOnly && wmo.doodads != null && wmo.doodadInstances != null && wmo.nDoodadSets > 0)
         {
-            uint firstDoodad = wmo.doodads[doodadset].firstInstance;
-            uint nDoodads = wmo.doodads[doodadset].nInstances;
-
-            for (uint i = 0; i < nDoodads; i++)
+            int activeSet = wi.doodadset;
+            AddWmoDoodadSetVisual(tc, wmo, 0, dx, dy, dz, cosX, sinX, cosZ, sinZ, cosY, sinY);
+            if (activeSet > 0 && activeSet < wmo.nDoodadSets)
             {
-                uint d = firstDoodad + i;
-                ModelInstance mi = wmo.doodadInstances[d];
-                if (mi != null)
-                {
-                    //logger.WriteLine("I got model " + mi.model.fileName + " at " + mi.pos);
-                    //AddTrianglesGroupDoodads(s, mi, wi.dir, wi.pos, 0.0f); // DOes not work :(
-                }
+                AddWmoDoodadSetVisual(tc, wmo, activeSet, dx, dy, dz, cosX, sinX, cosZ, sinZ, cosY, sinY);
             }
         }
-        */
+    }
+
+    [SkipLocalsInit]
+    private static void AddWmoDoodadSetVisual(
+        TriangleCollection tc,
+        WMORoot wmo,
+        int doodadSetIndex,
+        float dx, float dy, float dz,
+        float cosX, float sinX, float cosZ, float sinZ, float cosY, float sinY)
+    {
+        if (doodadSetIndex < 0 || doodadSetIndex >= wmo.doodads.Length)
+            return;
+
+        uint firstDoodad = wmo.doodads[doodadSetIndex].firstInstance;
+        uint nDoodads = wmo.doodads[doodadSetIndex].nInstances;
+        int maxLen = wmo.doodadInstances.Length;
+
+        for (uint i = 0; i < nDoodads; i++)
+        {
+            uint d = firstDoodad + i;
+            if (d >= (uint)maxLen)
+                break;
+
+            ModelInstance mi = wmo.doodadInstances[d];
+            Model m = mi.model;
+            bool hasVisual = m.visualTriangles != null && m.visualTriangles.Length >= 3 && m.vertices != null && m.vertices.Length >= 9;
+            float[] srcVerts = hasVisual ? m.vertices : m.boundingVertices;
+            ushort[] srcTris = hasVisual ? m.visualTriangles : m.boundingTriangles;
+            if (srcVerts == null || srcTris == null || srcVerts.Length < 9 || srcTris.Length < 3)
+                continue;
+
+            // WmoRootFile.HandleMODD reads pos as ReadVector3_XZY (swapping Y/Z) and orientation (qx,qy,qz,qw) as (mi.w, mi.dir.X, mi.dir.Y, mi.dir.Z)
+            Quaternion q = new(mi.w, mi.dir.X, mi.dir.Y, mi.dir.Z);
+            if (q.LengthSquared() < 1e-6f)
+                q = Quaternion.Identity;
+            else
+                q = Quaternion.Normalize(q);
+            Vector3 dPos = new(mi.pos.X, mi.pos.Z, mi.pos.Y);
+
+            int nVerts = srcVerts.Length / 3;
+            int[] rented = ArrayPool<int>.Shared.Rent(nVerts);
+            try
+            {
+                for (int v = 0; v < nVerts; v++)
+                {
+                    int off = v * 3;
+                    Vector3 pLocal = new(srcVerts[off] * mi.scale, srcVerts[off + 1] * mi.scale, srcVerts[off + 2] * mi.scale);
+                    Vector3 pWmo = Vector3.Transform(pLocal, q) + dPos;
+
+                    float x = pWmo.X;
+                    float y = pWmo.Z;
+                    float z = pWmo.Y;
+
+                    RotateBy(z, y, cosX, sinX, out z, out y);
+                    RotateBy(x, y, cosZ, sinZ, out x, out y);
+                    RotateBy(x, z, cosY, sinY, out x, out z);
+
+                    float xx = x + dx;
+                    float yy = y + dy;
+                    float zz = -z + dz;
+
+                    float finalx = ChunkReader.ZEROPOINT - zz;
+                    float finaly = ChunkReader.ZEROPOINT - xx;
+                    float finalz = yy;
+
+                    rented[v] = tc.AddVertex(finalx, finaly, finalz);
+                }
+
+                int nTris = srcTris.Length / 3;
+                for (int t = 0; t < nTris; t++)
+                {
+                    int off = t * 3;
+                    int i0 = srcTris[off];
+                    int i1 = srcTris[off + 1];
+                    int i2 = srcTris[off + 2];
+                    if (i0 < nVerts && i1 < nVerts && i2 < nVerts)
+                    {
+                        tc.AddTriangle(rented[i0], rented[i1], rented[i2], TriangleType.Model);
+                    }
+                }
+            }
+            finally
+            {
+                ArrayPool<int>.Shared.Return(rented);
+            }
+        }
     }
 
     private static void AddTrianglesGroupDoodads(TriangleCollection s, ModelInstance mi, Vector3 world_dir, Vector3 world_off, float rot)
@@ -633,6 +813,77 @@ public sealed class MPQTriangleSupplier
             int v1 = vertices[m.boundingTriangles[off + 1]];
             int v2 = vertices[m.boundingTriangles[off + 2]];
             s.AddTriangle(v0, v1, v2, TriangleType.Model);
+        }
+    }
+
+    [SkipLocalsInit]
+    private static void AddVisualModelTriangles(TriangleCollection s, ModelInstance mi)
+    {
+        Model m = mi.model;
+        bool hasVisual = m.visualTriangles != null && m.visualTriangles.Length >= 3 && m.vertices != null && m.vertices.Length >= 9;
+        float[] srcVerts = hasVisual ? m.vertices : m.boundingVertices;
+        ushort[] srcTris = hasVisual ? m.visualTriangles : m.boundingTriangles;
+        if (srcVerts == null || srcTris == null || srcVerts.Length < 9 || srcTris.Length < 3)
+            return;
+
+        float dx = mi.pos.X;
+        float dy = mi.pos.Y;
+        float dz = mi.pos.Z;
+
+        float dir_x = mi.dir.Z;
+        float dir_y = mi.dir.Y - 90;
+        float dir_z = -mi.dir.X;
+
+        int nVerts = srcVerts.Length / 3;
+        int[] rented = ArrayPool<int>.Shared.Rent(nVerts);
+        try
+        {
+            (float sinX, float cosX) = SinCos(dir_x / 360.0f * Tau);
+            (float sinZ, float cosZ) = SinCos(dir_z / 360.0f * Tau);
+            (float sinY, float cosY) = SinCos(dir_y / 360.0f * Tau);
+
+            for (int i = 0; i < nVerts; i++)
+            {
+                int off = i * 3;
+                float x = srcVerts[off];
+                float y = srcVerts[off + 2];
+                float z = srcVerts[off + 1];
+
+                RotateBy(z, y, cosX, sinX, out z, out y);
+                RotateBy(x, y, cosZ, sinZ, out x, out y);
+                RotateBy(x, z, cosY, sinY, out x, out z);
+
+                x *= mi.scale;
+                y *= mi.scale;
+                z *= mi.scale;
+
+                float xx = x + dx;
+                float yy = y + dy;
+                float zz = -z + dz;
+
+                float finalx = ChunkReader.ZEROPOINT - zz;
+                float finaly = ChunkReader.ZEROPOINT - xx;
+                float finalz = yy;
+
+                rented[i] = s.AddVertex(finalx, finaly, finalz);
+            }
+
+            int nTris = srcTris.Length / 3;
+            for (int i = 0; i < nTris; i++)
+            {
+                int off = i * 3;
+                int i0 = srcTris[off];
+                int i1 = srcTris[off + 1];
+                int i2 = srcTris[off + 2];
+                if (i0 < nVerts && i1 < nVerts && i2 < nVerts)
+                {
+                    s.AddTriangle(rented[i0], rented[i1], rented[i2], TriangleType.Model);
+                }
+            }
+        }
+        finally
+        {
+            ArrayPool<int>.Shared.Return(rented);
         }
     }
 

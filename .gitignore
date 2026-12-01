@@ -323,3 +323,8 @@ PPather/MPQ/libstorm.so
 
 # Rendered route pictures from `run.ps1 routegen --output`. Regenerated in seconds.
 CoreTests/routegen-out/
+
+# 本地忽略（2026-12-01 方案C）：运行时缓存与备份不进库
+PathingAPI/cache/
+*.bak
+*.bak_*

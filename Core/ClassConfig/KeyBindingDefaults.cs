@@ -51,20 +51,18 @@ public static class KeyBindingDefaults
         { BindingID.STARTATTACK, new(BindingID.STARTATTACK, "Add",      ConsoleKey.Add,      "NUMPADPLUS",  107) },
         { BindingID.PETATTACK,   new(BindingID.PETATTACK,   "Subtract", ConsoleKey.Subtract, "NUMPADMINUS", 109) },
 
-        // ===== Interaction (ALT-HOME/ALT-END - modifiers come from runtime) =====
-        { BindingID.INTERACTTARGET,    new(BindingID.INTERACTTARGET,    "Home",     ConsoleKey.Home,     "HOME",     36) },
+        // ===== Interaction (plain F9 for reliable background PostMessage) =====
+        { BindingID.INTERACTTARGET,    new(BindingID.INTERACTTARGET,    "F9",       ConsoleKey.F9,       "F9",       120) },
         { BindingID.INTERACTMOUSEOVER, new(BindingID.INTERACTMOUSEOVER, "End",      ConsoleKey.End,      "END",      35) },
 
         // ===== Follow =====
         { BindingID.FOLLOWTARGET, new(BindingID.FOLLOWTARGET, "PageDown", ConsoleKey.PageDown, "PAGEDOWN", 34) },
 
-        // ===== Custom Actions (secure buttons - no macro slots used) =====
-        // These replace WoW's limited built-in commands with macro-powered versions
-        // CUSTOM_STOPATTACK: /stopattack + /stopcasting + /petfollow (better than built-in STOPATTACK)
-        // CUSTOM_CLEARTARGET: /cleartarget (no built-in binding exists)
-        // Using ALT-DELETE/ALT-INSERT - modifiers come from runtime game bindings
-        { BindingID.CUSTOM_STOPATTACK,   new(BindingID.CUSTOM_STOPATTACK,   "Delete",   ConsoleKey.Delete,   "DELETE",   46) },
-        { BindingID.CUSTOM_CLEARTARGET,  new(BindingID.CUSTOM_CLEARTARGET,  "Insert",   ConsoleKey.Insert,   "INSERT",   45) },
+        // ===== Custom Actions (standalone secure buttons on unmodified F6/F7) =====
+        // CUSTOM_STOPATTACK: /stopattack + /stopcasting (plain F7)
+        // CUSTOM_CLEARTARGET: /cleartarget (plain F6)
+        { BindingID.CUSTOM_STOPATTACK,   new(BindingID.CUSTOM_STOPATTACK,   "F7",       ConsoleKey.F7,       "F7",       118) },
+        { BindingID.CUSTOM_CLEARTARGET,  new(BindingID.CUSTOM_CLEARTARGET,  "F6",       ConsoleKey.F6,       "F6",       117) },
         // CUSTOM_CONFIG: /dc (SHIFT-PAGEUP) - opens addon config
         // CUSTOM_FLUSH: /dcflush (SHIFT-PAGEDOWN) - flushes addon state
         { BindingID.CUSTOM_CONFIG,       new(BindingID.CUSTOM_CONFIG,       "PageUp",   ConsoleKey.PageUp,   "PAGEUP",   33) },

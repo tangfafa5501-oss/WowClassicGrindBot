@@ -23,6 +23,7 @@
     <ProjectReference Include="..\external\DotRecast\src\DotRecast.Core\DotRecast.Core.csproj" />
     <ProjectReference Include="..\external\DotRecast\src\DotRecast.Recast\DotRecast.Recast.csproj" />
     <ProjectReference Include="..\external\DotRecast\src\DotRecast.Detour\DotRecast.Detour.csproj" />
+    <ProjectReference Include="..\external\TACTSharp\TACTSharp.csproj" />
   </ItemGroup>
 
   <ItemGroup>

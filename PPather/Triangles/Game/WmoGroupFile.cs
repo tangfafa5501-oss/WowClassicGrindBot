@@ -77,6 +77,9 @@ internal static class WmoGroupFile
                 case ChunkReader.MOPY:
                     HandleMOPY(file, g, size);
                     break;
+                case ChunkReader.MPY2:
+                    HandleMPY2(file, g, size);
+                    break;
                 case ChunkReader.MOVI:
                     HandleMOVI(file, g, size);
                     break;
@@ -94,7 +97,7 @@ internal static class WmoGroupFile
         pooler.Return(buffer);
     }
 
-    // MopyFlags
+    // MopyFlags (legacy 2-byte per triangle: byte flags, byte materialId)
     private static void HandleMOPY(BinaryReader file, WMOGroup g, uint size)
     {
         g.nTriangles = size / 2;
@@ -102,8 +105,26 @@ internal static class WmoGroupFile
         file.Read(MemoryMarshal.Cast<ushort, byte>(g.materials.AsSpan()));
     }
 
+    // Modern 4-byte per triangle: ushort flags (same Mopy bitmask), ushort materialId
+    private static void HandleMPY2(BinaryReader file, WMOGroup g, uint size)
+    {
+        g.nTriangles = size / 4;
+        g.materials = new ushort[g.nTriangles];
+        for (int i = 0; i < g.nTriangles; i++)
+        {
+            ushort flags = file.ReadUInt16();
+            _ = file.ReadUInt16(); // materialId
+            g.materials[i] = flags;
+        }
+    }
+
     private static void HandleMOVI(BinaryReader file, WMOGroup g, uint size)
     {
+        if (g.nTriangles == 0 && size >= 6)
+        {
+            g.nTriangles = size / 6;
+            g.materials ??= new ushort[g.nTriangles];
+        }
         g.triangles = new ushort[g.nTriangles * 3];
         file.Read(MemoryMarshal.Cast<ushort, byte>(g.triangles.AsSpan()));
     }

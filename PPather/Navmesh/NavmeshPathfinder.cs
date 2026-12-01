@@ -343,9 +343,13 @@ public sealed class NavmeshPathfinder : IDisposable
         {
             long t1 = Stopwatch.GetTimestamp();
 
+            bool fromHasExplicitZ = wowFrom.Z != 0f;
+            bool toHasExplicitZ = wowTo.Z != 0f;
+
             if (!resolver.TryResolve(wowFrom, startIndoors, out long startRef, out Vector3 resolvedFrom,
                     ContinuityHint(wowFrom)) ||
-                !resolver.TryResolve(wowTo, null, out long endRef, out Vector3 resolvedTo))
+                !resolver.TryResolve(wowTo, null, out long endRef, out Vector3 resolvedTo,
+                    preferZ: (!toHasExplicitZ && startIndoors == true) ? resolvedFrom.Z : null))
             {
                 LastStats.ResolveMs = Stopwatch.GetElapsedTime(t1).TotalMilliseconds;
                 return null;
@@ -358,8 +362,9 @@ public sealed class NavmeshPathfinder : IDisposable
             if (logger.IsEnabled(LogLevel.Debug))
             {
                 logger.LogDebug(
-                    "Navmesh resolve: from ({FromX},{FromY},{FromZ}) -> ({RFromX},{RFromY},{RFromZ}) | " +
+                    "Navmesh resolve (indoors={Indoors}): from ({FromX},{FromY},{FromZ}) -> ({RFromX},{RFromY},{RFromZ}) | " +
                     "to ({ToX},{ToY},{ToZ}) -> ({RToX},{RToY},{RToZ})",
+                    startIndoors,
                     wowFrom.X, wowFrom.Y, wowFrom.Z, resolvedFrom.X, resolvedFrom.Y, resolvedFrom.Z,
                     wowTo.X, wowTo.Y, wowTo.Z, resolvedTo.X, resolvedTo.Y, resolvedTo.Z);
             }
@@ -369,7 +374,7 @@ public sealed class NavmeshPathfinder : IDisposable
 
             long t2 = Stopwatch.GetTimestamp();
             List<long> pointRefs = [];
-            List<Vector3>? rcPoints = FindRcPath(startRef, endRef, ref rcStart, ref rcEnd, pointRefs);
+            List<Vector3>? rcPoints = FindRcPath(startRef, endRef, ref rcStart, ref rcEnd, pointRefs, toHasExplicitZ, fromHasExplicitZ);
             LastStats.FindMs = Stopwatch.GetElapsedTime(t2).TotalMilliseconds;
 
             // A retarget moves an endpoint onto a surface that is actually
@@ -447,7 +452,7 @@ public sealed class NavmeshPathfinder : IDisposable
     }
 
     private List<Vector3>? FindRcPath(long startRef, long endRef, ref Vector3 rcStart, ref Vector3 rcEnd,
-        List<long> pointRefs)
+        List<long> pointRefs, bool toHasExplicitZ = false, bool fromHasExplicitZ = false)
     {
         long[] polyBuffer = ArrayPool<long>.Shared.Rent(MaxPolyPath);
         DtStraightPath[] straightBuffer = ArrayPool<DtStraightPath>.Shared.Rent(MaxStraightPath);
@@ -489,12 +494,28 @@ public sealed class NavmeshPathfinder : IDisposable
                     break;
                 }
 
+                // When the destination carries a trusted 3D Z (e.g. npcspawnlocations),
+                // never retarget the destination onto a roof; snap a guessed (Z==0) start
+                // onto the floor connected to that destination only if start Z was NOT explicit
+                // and corridor widening cannot expand further.
+                bool canWidenMore = corridorWidenEnabled && corridorRadius < maxCorridorTileRadius &&
+                    !(skipWidenOnShortRoutes && Vector3.Distance(rcStart, rcEnd) < corridorRadius * NavmeshSettings.TileWorldSize);
+                bool wrongFloorStall = points.Count > 0 && MathF.Abs(points[^1].Y - rcEnd.Y) > NavmeshEndpointResolver.PreferZToleranceYd;
+                if (!retargeted && !fromHasExplicitZ && !canWidenMore && (toHasExplicitZ || wrongFloorStall) &&
+                    TryRetargetStart(endRef, rcEnd, ref rcStart, ref startRef, polyBuffer))
+                {
+                    retargeted = true;
+                    points.Clear();
+                    pointRefs.Clear();
+                    continue;
+                }
+
                 // A destination that arrived without a trustworthy height can
                 // sit on a roof or ledge stacked over the floor the caller
                 // meant, and no amount of loaded tiles connects to it. Re-aim
                 // at the nearest surface in the same column the start can
                 // actually reach, before spending anything on a wider band.
-                if (!retargeted &&
+                if (!retargeted && !toHasExplicitZ &&
                     TryRetargetReachable(startRef, rcStart, ref rcEnd, ref endRef,
                         polyBuffer, straightBuffer))
                 {
@@ -506,10 +527,9 @@ public sealed class NavmeshPathfinder : IDisposable
 
                 // The caller's own end of the guess is the wrong surface: either
                 // nothing was reachable at all, or the stall gave up while
-                // barely closer to the destination than the start was. A poly
-                // network on the wrong floor produces exactly that - it happily
-                // wanders hundreds of yards, just never towards the goal.
-                if (!retargeted && MadeNoHeadway(points, rcStart, rcEnd) &&
+                // barely closer to the destination than the start was. Never
+                // teleport an explicit-Z start through a floor into under-city voids.
+                if (!retargeted && !fromHasExplicitZ && !canWidenMore && MadeNoHeadway(points, rcStart, rcEnd) &&
                     TryRetargetStart(endRef, rcEnd, ref rcStart, ref startRef, polyBuffer))
                 {
                     retargeted = true;

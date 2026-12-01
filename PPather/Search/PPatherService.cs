@@ -101,6 +101,12 @@ public sealed class PPatherService : IDisposable
     /// (PPATHER_PATH_EDGE_MARGIN); 0 disables the push for the request.
     /// Applied to the next navmesh query.
     /// </summary>
+    /// <summary>
+    /// When true, the next navmesh query ignores authored road/danger CostZones (uniform 1.0 terrain cost),
+    /// producing the true shortest straight-line 3D path (e.g. for ghosts who cannot aggro mobs).
+    /// </summary>
+    public bool IgnoreCostZones { get; set; }
+
     public float? PathEdgeMarginYards { get; set; }
 
     /// <summary>
@@ -122,6 +128,7 @@ public sealed class PPatherService : IDisposable
         // applying it would quietly delete the user's authored zones. Keeping
         // the working set and complaining is the safe failure.
         if (!CostZoneLoader.TryLoad(logger, dataConfig.Road, continent, out CostZones loaded,
+            roadFactor: queryOptions.RoadFactor,
             roadCoreHalfWidth: queryOptions.RoadCore))
         {
             logger.LogWarning(
@@ -513,7 +520,8 @@ public sealed class PPatherService : IDisposable
 
         Initialise(wma.MapID);
 
-        lastStartIndoors = startIndoors;
+        if (startIndoors.HasValue)
+            lastStartIndoors = startIndoors;
 
         return search?.CreateWorldLocation(x, y, z, wma.MapID, startIndoors)
             ?? NavmeshWorldLocation(x, y, z, wma.MapID);
@@ -567,36 +575,722 @@ public sealed class PPatherService : IDisposable
         return path;
     }
 
+    private readonly object navSearchLock = new();
+
     private Path NavmeshSearch()
     {
-        EnsureNavmeshPathfinder();
-
-        navmeshPathfinder.JitterYards = PathJitterYards;
-        navmeshPathfinder.JitterSeed = PathJitterSeed;
-        navmeshPathfinder.EdgeMarginYards = PathEdgeMarginYards ?? queryOptions.EdgeMargin;
-
-        Vector3 from = activeFrom.AsVector3();
-        Vector3 to = activeTarget.AsVector3();
-
-        // Callers that bypass ToWorldZ (raw WorldRoute) pass z=0. The navmesh
-        // column scan alone would pick the highest poly - which can be a tree
-        // canopy or roof. Seed the height with the spot-geometry surface
-        // heuristics (canopy/terrain preference) first; the resolver then only
-        // needs its small vertical extents. Disk-only runs have no geometry to
-        // ask, so they fall back to the navmesh surface via TryGetHeight.
-        if (from.Z == 0)
+        lock (navSearchLock)
         {
-            from = search?.CreateWorldLocation(from.X, from.Y, 0, (int)activeMapId, lastStartIndoors).AsVector3()
-                ?? NavmeshWorldLocation(from.X, from.Y, 0, activeMapId).AsVector3();
+            EnsureNavmeshPathfinder();
+            if (navmeshPathfinder == null)
+            {
+                return null!;
+            }
+
+            navmeshPathfinder.JitterYards = PathJitterYards;
+            navmeshPathfinder.JitterSeed = PathJitterSeed;
+            navmeshPathfinder.EdgeMarginYards = PathEdgeMarginYards ?? queryOptions.EdgeMargin;
+
+            Vector3 from = activeFrom.AsVector3();
+            Vector3 to = activeTarget.AsVector3();
+
+            // Let NavmeshEndpointResolver.TryResolveColumn pick the right floor when
+            // z == 0 (respecting startIndoors and vertical headroom) instead of letting
+            // legacy Search.CreateWorldLocation snap indoor points onto mountain roofs.
+            CostZones savedZones = navmeshPathfinder.Zones;
+            if (IgnoreCostZones)
+                navmeshPathfinder.Zones = CostZones.Empty;
+            try
+            {
+                return FindPathWithStairBridges(navmeshPathfinder, from, to, lastStartIndoors);
+            }
+            finally
+            {
+                navmeshPathfinder.Zones = savedZones;
+            }
+        }
+    }
+
+    private static float DistXY(Vector3 a, Vector3 b) =>
+        MathF.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));
+
+    /// <summary>
+    /// Universal 3D navmesh pathfinder wrapper that automatically bridges narrow spiral staircases,
+    /// doorway archways, or multi-floor thresholds where Recast erosion splits adjacent walkable
+    /// polygons by a few yards (e.g. 4-story underground taverns, towers, keeps) without per-map
+    /// hardcoding or rebaking tiles. Zero overhead when direct Detour FindPath already reaches goal.
+    /// </summary>
+    private Path? FindPathWithStairBridges(NavmeshPathfinder nav, Vector3 from, Vector3 to, bool? startIndoors)
+    {
+        Path? direct = nav.FindPath(from, to, startIndoors);
+        bool startOk = direct != null && direct.locations.Count >= 2 &&
+            (from.Z == 0f || MathF.Abs(direct.locations[0].Z - from.Z) <= 5.0f);
+        if (startOk && direct != null)
+        {
+            Vector3 endPt = direct.locations[^1];
+            bool xyOk = DistXY(endPt, to) <= 6.5f;
+            bool zOk = to.Z == 0f || MathF.Abs(endPt.Z - to.Z) <= 3.5f;
+            if (xyOk && zOk)
+                return direct;
         }
 
-        if (to.Z == 0)
+        // Case A: approaching/entering a multi-floor building near destination (<= 65yd XY)
+        // Case B: trapped inside a disconnected multi-floor building (e.g. spiral basement) trying to exit to a far goal
+        Vector3 anchor = (startOk && direct != null) ? direct.locations[^1] : from;
+        bool enteringBuilding = DistXY(anchor, to) <= 65f;
+        bool exitingBuilding = !enteringBuilding && startIndoors == true && DistXY(from, anchor) <= 55f;
+        if (!enteringBuilding && !exitingBuilding)
+            return direct;
+
+        // Extract local 3D navmesh triangles around the building pinch zone
+        float midX = enteringBuilding ? (anchor.X + to.X) * 0.5f : from.X;
+        float midY = enteringBuilding ? (anchor.Y + to.Y) * 0.5f : from.Y;
+        float radiusYd = enteringBuilding
+            ? Math.Clamp(DistXY(anchor, to) * 0.65f + 28f, 36f, 64f)
+            : 56f;
+
+        List<Vector3> triVerts = new(1024);
+        List<Vector3> centers = new(512);
+        nav.Tiles.Lock.EnterReadLock();
+        try
         {
-            to = search?.CreateWorldLocation(to.X, to.Y, 0, (int)activeMapId, null).AsVector3()
-                ?? NavmeshWorldLocation(to.X, to.Y, 0, activeMapId).AsVector3();
+            DotRecast.Detour.DtNavMesh dtMesh = nav.Tiles.NavMesh;
+            float r2 = radiusYd * radiusYd;
+            int maxTiles = dtMesh.GetMaxTiles();
+            for (int i = 0; i < maxTiles; i++)
+            {
+                DotRecast.Detour.DtMeshTile? tile = dtMesh.GetTile(i);
+                if (tile?.data?.header == null || tile.data.polys == null || tile.data.verts == null)
+                    continue;
+                float[] tverts = tile.data.verts;
+                int polyCount = tile.data.header.polyCount;
+                for (int p = 0; p < polyCount; p++)
+                {
+                    DotRecast.Detour.DtPoly poly = tile.data.polys[p];
+                    if (poly == null || poly.vertCount < 3 || poly.GetPolyType() != 0)
+                        continue;
+                    float cx = 0f, cy = 0f, cz = 0f;
+                    for (int k = 0; k < poly.vertCount; k++)
+                    {
+                        int vi = poly.verts[k] * 3;
+                        cy += tverts[vi + 0];
+                        cz += tverts[vi + 1];
+                        cx += tverts[vi + 2];
+                    }
+                    float inv = 1f / poly.vertCount;
+                    cx *= inv; cy *= inv; cz *= inv;
+                    float dx = cx - midX, dy = cy - midY;
+                    if (dx * dx + dy * dy > r2)
+                        continue;
+
+                    int v0 = poly.verts[0] * 3;
+                    Vector3 p0 = new(tverts[v0 + 2], tverts[v0 + 0], tverts[v0 + 1]);
+                    for (int k = 1; k + 1 < poly.vertCount; k++)
+                    {
+                        int v1 = poly.verts[k] * 3;
+                        int v2 = poly.verts[k + 1] * 3;
+                        Vector3 p1 = new(tverts[v1 + 2], tverts[v1 + 0], tverts[v1 + 1]);
+                        Vector3 p2 = new(tverts[v2 + 2], tverts[v2 + 0], tverts[v2 + 1]);
+                        triVerts.Add(p0); triVerts.Add(p1); triVerts.Add(p2);
+                        centers.Add((p0 + p1 + p2) * (1f / 3f));
+                    }
+                }
+            }
+        }
+        finally
+        {
+            nav.Tiles.Lock.ExitReadLock();
         }
 
-        return navmeshPathfinder.FindPath(from, to, lastStartIndoors);
+        int triCount = centers.Count;
+        if (triCount < 2 || triCount > 4500)
+            return direct;
+
+        static (int, int, int) Quantize(Vector3 p) =>
+            ((int)MathF.Round(p.X * 20f), (int)MathF.Round(p.Y * 20f), (int)MathF.Round(p.Z * 20f));
+
+        Dictionary<(int, int, int), List<int>> vmap = new(triCount * 2);
+        for (int t = 0; t < triCount; t++)
+        {
+            for (int k = 0; k < 3; k++)
+            {
+                var q = Quantize(triVerts[t * 3 + k]);
+                if (!vmap.TryGetValue(q, out var list))
+                {
+                    list = new List<int>(4);
+                    vmap[q] = list;
+                }
+                list.Add(t);
+            }
+        }
+
+        HashSet<int>[] triAdj = new HashSet<int>[triCount];
+        for (int t = 0; t < triCount; t++) triAdj[t] = new HashSet<int>();
+        foreach (var list in vmap.Values)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                for (int j = i + 1; j < list.Count; j++)
+                {
+                    triAdj[list[i]].Add(list[j]);
+                    triAdj[list[j]].Add(list[i]);
+                }
+            }
+        }
+
+        int[] compOf = new int[triCount];
+        Array.Fill(compOf, -1);
+        List<List<int>> comps = new();
+        List<List<(Vector3 pos, int tri)>> compVerts = new();
+        Queue<int> bfs = new();
+
+        for (int i = 0; i < triCount; i++)
+        {
+            if (compOf[i] >= 0) continue;
+            int cid = comps.Count;
+            List<int> comp = new();
+            Dictionary<(int, int, int), (Vector3 pos, int tri)> uniq = new();
+            compOf[i] = cid;
+            bfs.Enqueue(i);
+            while (bfs.Count > 0)
+            {
+                int u = bfs.Dequeue();
+                comp.Add(u);
+                for (int k = 0; k < 3; k++)
+                {
+                    Vector3 vp = triVerts[u * 3 + k];
+                    uniq.TryAdd(Quantize(vp), (vp, u));
+                }
+                foreach (int nb in triAdj[u])
+                {
+                    if (compOf[nb] < 0)
+                    {
+                        compOf[nb] = cid;
+                        bfs.Enqueue(nb);
+                    }
+                }
+            }
+            comps.Add(comp);
+            compVerts.Add(new List<(Vector3, int)>(uniq.Values));
+        }
+
+        int FindNearestTri(Vector3 targetPt, bool useZ)
+        {
+            int bestTri = -1;
+            float bestScore = 14f * 14f;
+            for (int t = 0; t < triCount; t++)
+            {
+                Vector3 c = centers[t];
+                float dx = c.X - targetPt.X;
+                float dy = c.Y - targetPt.Y;
+                float dz = useZ ? (c.Z - targetPt.Z) * 3.0f : 0f;
+                float s = dx * dx + dy * dy + dz * dz;
+                if (s < bestScore)
+                {
+                    bestScore = s;
+                    bestTri = t;
+                }
+            }
+            return bestTri;
+        }
+
+        int anchorTri = FindNearestTri(enteringBuilding ? anchor : from, (enteringBuilding ? anchor.Z : from.Z) != 0f);
+        if (anchorTri < 0)
+            return direct;
+
+        int startComp = compOf[anchorTri];
+        int goalTri = enteringBuilding ? FindNearestTri(to, to.Z != 0f) : -1;
+        int goalComp = (goalTri >= 0) ? compOf[goalTri] : -1;
+        if (enteringBuilding && (goalComp < 0 || startComp == goalComp))
+            return direct;
+
+        // Connect adjacent components across real narrow doorway/stair gaps (dxy <= 5.6yd, |dz| <= 2.6yd)
+        int numComps = comps.Count;
+        List<(int toComp, float cost, Vector3 ptA, int triA, Vector3 ptB, int triB)>[] cAdj =
+            new List<(int, float, Vector3, int, Vector3, int)>[numComps];
+        for (int c = 0; c < numComps; c++) cAdj[c] = new();
+
+        for (int a = 0; a < numComps; a++)
+        {
+            var vaList = compVerts[a];
+            for (int b = a + 1; b < numComps; b++)
+            {
+                var vbList = compVerts[b];
+                float bestD = float.MaxValue;
+                Vector3 bestPa = default, bestPb = default;
+                int bestTa = -1, bestTb = -1;
+                for (int i = 0; i < vaList.Count; i++)
+                {
+                    Vector3 pa = vaList[i].pos;
+                    for (int j = 0; j < vbList.Count; j++)
+                    {
+                        Vector3 pb = vbList[j].pos;
+                        float dz = MathF.Abs(pa.Z - pb.Z);
+                        if (dz > 2.6f) continue;
+                        float dxy = DistXY(pa, pb);
+                        if (dxy > 5.6f) continue;
+                        float d3 = MathF.Sqrt(dxy * dxy + dz * dz);
+                        if (d3 < bestD)
+                        {
+                            bestD = d3;
+                            bestPa = pa; bestTa = vaList[i].tri;
+                            bestPb = pb; bestTb = vbList[j].tri;
+                        }
+                    }
+                }
+                if (bestTa >= 0)
+                {
+                    cAdj[a].Add((b, bestD + 0.5f, bestPa, bestTa, bestPb, bestTb));
+                    cAdj[b].Add((a, bestD + 0.5f, bestPb, bestTb, bestPa, bestTa));
+                }
+            }
+        }
+
+        // Dijkstra shortest component bridge chain
+        float[] dist = new float[numComps];
+        int[] prevC = new int[numComps];
+        (Vector3 ptA, int triA, Vector3 ptB, int triB)[] prevEdge = new (Vector3, int, Vector3, int)[numComps];
+        Array.Fill(dist, float.MaxValue);
+        Array.Fill(prevC, -1);
+        dist[startComp] = 0f;
+        PriorityQueue<int, float> pq = new();
+        pq.Enqueue(startComp, 0f);
+
+        while (pq.Count > 0)
+        {
+            int u = pq.Dequeue();
+            if (enteringBuilding && u == goalComp) break;
+            foreach (var edge in cAdj[u])
+            {
+                float nd = dist[u] + edge.cost;
+                if (nd < dist[edge.toComp])
+                {
+                    dist[edge.toComp] = nd;
+                    prevC[edge.toComp] = u;
+                    prevEdge[edge.toComp] = (edge.ptA, edge.triA, edge.ptB, edge.triB);
+                    pq.Enqueue(edge.toComp, nd);
+                }
+            }
+        }
+
+        // If exiting a disconnected indoor building, pick the closest bridge-reachable exterior/street
+        // component that has a real Detour path all the way to the far destination!
+        Path? exitOuterLeg = null;
+        if (exitingBuilding)
+        {
+            List<(int cid, float d)> reachComps = new();
+            for (int c = 0; c < numComps; c++)
+            {
+                if (c != startComp && prevC[c] >= 0 && comps[c].Count >= 8)
+                    reachComps.Add((c, dist[c]));
+            }
+            reachComps.Sort((a, b) => a.d.CompareTo(b.d));
+            foreach (var (cid, _) in reachComps)
+            {
+                Vector3 rep = prevEdge[cid].ptB;
+                Path? outer = nav.FindPath(rep, to, false);
+                if (outer != null && outer.locations.Count >= 2 &&
+                    MathF.Abs(outer.locations[0].Z - rep.Z) <= 5.0f &&
+                    DistXY(outer.locations[^1], to) <= 8.0f &&
+                    (to.Z == 0f || MathF.Abs(outer.locations[^1].Z - to.Z) <= 4.0f))
+                {
+                    goalComp = cid;
+                    goalTri = prevEdge[cid].triB;
+                    exitOuterLeg = outer;
+                    break;
+                }
+            }
+        }
+
+        if (goalComp < 0 || prevC[goalComp] < 0)
+        {
+            Path? wmoPath = TryFindWmoStairPath(nav, from, to, exitingBuilding);
+            return wmoPath ?? direct;
+        }
+
+        List<(int toComp, Vector3 ptA, int triA, Vector3 ptB, int triB)> chain = new();
+        for (int cur = goalComp; cur != startComp; cur = prevC[cur])
+        {
+            var e = prevEdge[cur];
+            chain.Add((cur, e.ptA, e.triA, e.ptB, e.triB));
+            if (chain.Count > 10) return direct;
+        }
+        chain.Reverse();
+
+        List<Vector3> stitched = new(128);
+        static void AppendDedupe(List<Vector3> dst, Vector3 p)
+        {
+            if (dst.Count == 0 || Vector3.Distance(dst[^1], p) > 0.35f)
+                dst.Add(p);
+        }
+
+        void AppendTriRoute(int startTri, int endTri)
+        {
+            if (startTri == endTri)
+            {
+                AppendDedupe(stitched, centers[endTri]);
+                return;
+            }
+            Dictionary<int, int> parent = new() { [startTri] = -1 };
+            Queue<int> q = new();
+            q.Enqueue(startTri);
+            bool found = false;
+            while (q.Count > 0)
+            {
+                int u = q.Dequeue();
+                if (u == endTri) { found = true; break; }
+                foreach (int nb in triAdj[u])
+                {
+                    if (!parent.ContainsKey(nb))
+                    {
+                        parent[nb] = u;
+                        q.Enqueue(nb);
+                    }
+                }
+            }
+            if (!found) return;
+            List<int> seq = new();
+            for (int cur = endTri; cur >= 0; cur = parent[cur]) seq.Add(cur);
+            seq.Reverse();
+            for (int i = 0; i < seq.Count; i++)
+                AppendDedupe(stitched, centers[seq[i]]);
+        }
+
+        // First leg: from -> interior centroid of first bridge triangle (avoids hugging doorway wall vertices)
+        Vector3 firstGate = centers[chain[0].triA];
+        Path? firstLeg = nav.FindPath(from, firstGate, startIndoors);
+        bool firstLegOk = firstLeg != null && firstLeg.locations.Count >= 2 &&
+            (from.Z == 0f || MathF.Abs(firstLeg.locations[0].Z - from.Z) <= 5.0f) &&
+            DistXY(firstLeg.locations[^1], firstGate) <= 7.0f &&
+            MathF.Abs(firstLeg.locations[^1].Z - firstGate.Z) <= 3.5f;
+        if (firstLegOk && firstLeg != null)
+        {
+            foreach (Vector3 p in firstLeg.locations) AppendDedupe(stitched, p);
+        }
+        else
+        {
+            if (startOk && direct != null)
+            {
+                foreach (Vector3 p in direct.locations) AppendDedupe(stitched, p);
+            }
+            AppendTriRoute(anchorTri, chain[0].triA);
+        }
+
+        // Stitch each bridge hop using INTERIOR triangle centroids (never wall-edge boundary vertices!)
+        // so the character threads dead-center through narrow spiral archways without bouncing on jambs.
+        for (int h = 0; h < chain.Count; h++)
+        {
+            var hop = chain[h];
+            Vector3 cA = centers[hop.triA];
+            Vector3 cB = centers[hop.triB];
+            AppendDedupe(stitched, cA);
+            AppendDedupe(stitched, (cA + cB) * 0.5f);
+            AppendDedupe(stitched, cB);
+
+            if (h + 1 == chain.Count && exitOuterLeg != null)
+            {
+                foreach (Vector3 p in exitOuterLeg.locations) AppendDedupe(stitched, p);
+                break;
+            }
+
+            Vector3 nextPt = (h + 1 < chain.Count) ? centers[chain[h + 1].triA] : to;
+            int nextTri = (h + 1 < chain.Count) ? chain[h + 1].triA : goalTri;
+
+            Path? sub = nav.FindPath(cB, nextPt, true);
+            bool subOk = sub != null && sub.locations.Count >= 2 &&
+                MathF.Abs(sub.locations[0].Z - cB.Z) <= 3.0f &&
+                DistXY(sub.locations[^1], nextPt) <= 6.0f &&
+                (nextPt.Z == 0f || MathF.Abs(sub.locations[^1].Z - nextPt.Z) <= 3.5f);
+            if (subOk && sub != null)
+            {
+                foreach (Vector3 p in sub.locations) AppendDedupe(stitched, p);
+            }
+            else
+            {
+                AppendTriRoute(hop.triB, nextTri);
+            }
+        }
+
+        if (exitOuterLeg == null)
+            AppendDedupe(stitched, to);
+        if (stitched.Count < 2)
+            return direct;
+
+        logger.LogInformation(
+            "Navmesh stair-bridge stitched {Hops} hops ({Pts} pts) from ({FX:F1},{FY:F1},{FZ:F1}) to ({TX:F1},{TY:F1},{TZ:F1})",
+            chain.Count, stitched.Count, from.X, from.Y, from.Z, to.X, to.Y, to.Z);
+        return new Path(stitched);
+    }
+
+    /// <summary>
+    /// Universal wall-free 3D stair pathfinder using 1:1 CASC WMO geometry for narrow spiral
+    /// staircases/towers (both ascending into a tower and descending out to a far destination).
+    /// </summary>
+    private Path? TryFindWmoStairPath(NavmeshPathfinder nav, Vector3 from, Vector3 to, bool exitingBuilding)
+    {
+        if (!exitingBuilding)
+        {
+            if (to.Z == 0f || DistXY(from, to) > 55f)
+                return null;
+            if (from.Z != 0f && MathF.Abs(from.Z - to.Z) < 3.0f)
+                return null;
+        }
+
+        ChunkedTriangleCollection? tw = null;
+        try { tw = RequireGeometry().PathGraph.triangleWorld; }
+        catch { return null; }
+        if (tw == null)
+            return null;
+
+        float midX = exitingBuilding ? from.X : (from.X + to.X) * 0.5f;
+        float midY = exitingBuilding ? from.Y : (from.Y + to.Y) * 0.5f;
+        float radius = exitingBuilding ? 34f : Math.Clamp(DistXY(from, to) * 0.6f + 22f, 26f, 45f);
+        float r2 = radius * radius;
+
+        List<Vector3> walk = new(2048);
+        List<(Vector3 p0, Vector3 p1, Vector3 p2, float minX, float maxX, float minY, float maxY, float minZ, float maxZ)> walls = new(2048);
+        HashSet<TriangleCollection> seen = new();
+        float step = 18f;
+        for (float sx = midX - radius; sx <= midX + radius + step * 0.5f; sx += step)
+        {
+            for (float sy = midY - radius; sy <= midY + radius + step * 0.5f; sy += step)
+            {
+                TriangleCollection tc = tw.GetVisualChunkAt(sx, sy);
+                if (tc == null || !seen.Add(tc))
+                    continue;
+                var tSpan = tc.TrianglesSpan;
+                var vSpan = tc.VerteciesSpan;
+                int triCount = tc.TriangleCount;
+                for (int i = 0; i < triCount; i++)
+                {
+                    TriangleCollection.GetTriangleVertices(tSpan, vSpan, i, out Vector3 v0, out Vector3 v1, out Vector3 v2, out TriangleType tType);
+                    if ((tType & TriangleType.Object) == 0)
+                        continue;
+                    float cx = (v0.X + v1.X + v2.X) * (1f / 3f);
+                    float cy = (v0.Y + v1.Y + v2.Y) * (1f / 3f);
+                    float dx = cx - midX, dy = cy - midY;
+                    if (dx * dx + dy * dy > r2)
+                        continue;
+
+                    Vector3 n = Vector3.Cross(v1 - v0, v2 - v0);
+                    float nl = n.Length();
+                    if (nl < 0.16f)
+                        continue;
+                    float anz = MathF.Abs(n.Z) / nl;
+                    if (anz >= 0.45f)
+                    {
+                        float cz = (v0.Z + v1.Z + v2.Z) * (1f / 3f);
+                        walk.Add(new Vector3(cx, cy, cz));
+                    }
+                    else if (anz < 0.35f && nl > 0.2f)
+                    {
+                        walls.Add((v0, v1, v2,
+                            MathF.Min(v0.X, MathF.Min(v1.X, v2.X)), MathF.Max(v0.X, MathF.Max(v1.X, v2.X)),
+                            MathF.Min(v0.Y, MathF.Min(v1.Y, v2.Y)), MathF.Max(v0.Y, MathF.Max(v1.Y, v2.Y)),
+                            MathF.Min(v0.Z, MathF.Min(v1.Z, v2.Z)), MathF.Max(v0.Z, MathF.Max(v1.Z, v2.Z))));
+                    }
+                }
+            }
+        }
+
+        int count = walk.Count;
+        if (count < 4 || count > 24000)
+            return null;
+
+        int FindNearest(Vector3 target)
+        {
+            int best = -1;
+            float bestD = float.MaxValue;
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 p = walk[i];
+                float d = DistXY(p, target) + (target.Z != 0f ? MathF.Abs(p.Z - target.Z) * 2.0f : 0f);
+                if (d < bestD) { bestD = d; best = i; }
+            }
+            return best;
+        }
+
+        bool useExit = exitingBuilding;
+        int startIdx = FindNearest(from);
+        if (startIdx < 0)
+            return null;
+        int goalIdx = useExit ? -1 : FindNearest(to);
+        if (!useExit)
+        {
+            if (goalIdx < 0 || startIdx == goalIdx ||
+                DistXY(walk[goalIdx], to) > 6.0f ||
+                (to.Z != 0f && MathF.Abs(walk[goalIdx].Z - to.Z) > 3.0f))
+            {
+                // Destination is outside the WMO (e.g. courtyard vendor 40yd away): switch to exit-tower mode!
+                useExit = true;
+                goalIdx = -1;
+            }
+        }
+
+        // Spatial hash (2 yd cells)
+        Dictionary<(int, int), List<int>> grid = new(count / 2);
+        for (int i = 0; i < count; i++)
+        {
+            var key = ((int)MathF.Floor(walk[i].X * 0.5f), (int)MathF.Floor(walk[i].Y * 0.5f));
+            if (!grid.TryGetValue(key, out var list))
+            {
+                list = new List<int>(8);
+                grid[key] = list;
+            }
+            list.Add(i);
+        }
+
+        bool SegHitsWall(Vector3 a, Vector3 b)
+        {
+            Vector3 oa = new(a.X, a.Y, a.Z + 0.9f);
+            Vector3 ob = new(b.X, b.Y, b.Z + 0.9f);
+            Vector3 d = ob - oa;
+            float minX = MathF.Min(oa.X, ob.X), maxX = MathF.Max(oa.X, ob.X);
+            float minY = MathF.Min(oa.Y, ob.Y), maxY = MathF.Max(oa.Y, ob.Y);
+            float minZ = MathF.Min(oa.Z, ob.Z), maxZ = MathF.Max(oa.Z, ob.Z);
+            for (int wi = 0; wi < walls.Count; wi++)
+            {
+                var w = walls[wi];
+                if (maxX < w.minX || minX > w.maxX || maxY < w.minY || minY > w.maxY || maxZ < w.minZ || minZ > w.maxZ)
+                    continue;
+                Vector3 e1 = w.p1 - w.p0;
+                Vector3 e2 = w.p2 - w.p0;
+                Vector3 h = Vector3.Cross(d, e2);
+                float det = Vector3.Dot(e1, h);
+                if (MathF.Abs(det) < 1e-6f) continue;
+                float invD = 1f / det;
+                Vector3 s = oa - w.p0;
+                float u = invD * Vector3.Dot(s, h);
+                if (u < 0f || u > 1f) continue;
+                Vector3 q = Vector3.Cross(s, e1);
+                float v = invD * Vector3.Dot(d, q);
+                if (v < 0f || u + v > 1f) continue;
+                float t = invD * Vector3.Dot(e2, q);
+                if (t > 0.02f && t < 0.98f)
+                    return true;
+            }
+            return false;
+        }
+
+        float[] dist = new float[count];
+        int[] prev = new int[count];
+        Array.Fill(dist, float.MaxValue);
+        Array.Fill(prev, -1);
+        dist[startIdx] = 0f;
+        PriorityQueue<int, float> pq = new();
+        pq.Enqueue(startIdx, 0f);
+
+        while (pq.Count > 0)
+        {
+            int u = pq.Dequeue();
+            float du = dist[u];
+            if (!useExit && u == goalIdx)
+                break;
+            Vector3 pu = walk[u];
+            int gx = (int)MathF.Floor(pu.X * 0.5f);
+            int gy = (int)MathF.Floor(pu.Y * 0.5f);
+            for (int dgx = -1; dgx <= 1; dgx++)
+            {
+                for (int dgy = -1; dgy <= 1; dgy++)
+                {
+                    if (!grid.TryGetValue((gx + dgx, gy + dgy), out var bucket))
+                        continue;
+                    for (int bi = 0; bi < bucket.Count; bi++)
+                    {
+                        int v = bucket[bi];
+                        if (v == u) continue;
+                        Vector3 pv = walk[v];
+                        float dz = MathF.Abs(pv.Z - pu.Z);
+                        if (dz > 0.85f) continue;
+                        float dxy = DistXY(pu, pv);
+                        if (dxy > 2.4f) continue;
+                        float nd = du + MathF.Sqrt(dxy * dxy + dz * dz);
+                        if (nd >= dist[v]) continue;
+                        if (SegHitsWall(pu, pv)) continue;
+                        dist[v] = nd;
+                        prev[v] = u;
+                        pq.Enqueue(v, nd);
+                    }
+                }
+            }
+        }
+
+        Path? outerExitLeg = null;
+        if (useExit)
+        {
+            // Find the lowest reachable WMO ground-floor point (at least 4 yd below start) that connects to `to` via NavMesh!
+            float minZ = float.MaxValue;
+            for (int i = 0; i < count; i++)
+            {
+                if (dist[i] < float.MaxValue && walk[i].Z < minZ)
+                    minZ = walk[i].Z;
+            }
+            if (minZ >= from.Z - 3.5f)
+                return null;
+
+            List<(int idx, float score)> cands = new();
+            for (int i = 0; i < count; i++)
+            {
+                if (dist[i] < float.MaxValue && walk[i].Z <= minZ + 2.5f)
+                {
+                    cands.Add((i, DistXY(walk[i], to) + dist[i] * 0.25f));
+                }
+            }
+            cands.Sort((a, b) => a.score.CompareTo(b.score));
+            HashSet<(int, int)> tried = new();
+            foreach (var (idx, _) in cands)
+            {
+                Vector3 exitPt = walk[idx];
+                var cell = ((int)MathF.Floor(exitPt.X * 0.25f), (int)MathF.Floor(exitPt.Y * 0.25f));
+                if (!tried.Add(cell)) continue;
+                if (tried.Count > 12) break;
+                Path? outer = nav.FindPath(exitPt, to, false);
+                if (outer != null && outer.locations.Count >= 2 &&
+                    MathF.Abs(outer.locations[0].Z - exitPt.Z) <= 5.0f &&
+                    DistXY(outer.locations[^1], to) <= 12.0f)
+                {
+                    goalIdx = idx;
+                    outerExitLeg = outer;
+                    break;
+                }
+            }
+            if (goalIdx < 0)
+                return null;
+        }
+
+        if (goalIdx < 0 || prev[goalIdx] < 0)
+            return null;
+
+        List<Vector3> raw = new(128);
+        for (int cur = goalIdx; cur >= 0; cur = prev[cur])
+            raw.Add(walk[cur]);
+        raw.Reverse();
+
+        List<Vector3> waypoints = new(64) { raw[0] };
+        for (int i = 1; i < raw.Count; i++)
+        {
+            Vector3 p = raw[i];
+            Vector3 last = waypoints[^1];
+            if (DistXY(p, last) >= 1.8f || MathF.Abs(p.Z - last.Z) >= 1.4f)
+                waypoints.Add(p);
+        }
+        if (outerExitLeg != null)
+        {
+            foreach (Vector3 op in outerExitLeg.locations)
+            {
+                if (Vector3.Distance(waypoints[^1], op) > 0.5f)
+                    waypoints.Add(op);
+            }
+        }
+        else if (DistXY(waypoints[^1], to) > 0.5f)
+        {
+            waypoints.Add(to);
+        }
+
+        logger.LogInformation(
+            "WMO 1:1 spiral-stair path solved ({Mode}, {Pts} pts, {Dist:F1}yd) from ({FX:F1},{FY:F1},{FZ:F1}) to ({TX:F1},{TY:F1},{TZ:F1})",
+            useExit ? "exit" : "enter", waypoints.Count, dist[goalIdx], from.X, from.Y, from.Z, to.X, to.Y, to.Z);
+        return new Path(waypoints);
     }
 
     /// <summary>
@@ -956,12 +1650,19 @@ public sealed class PPatherService : IDisposable
 
         navmeshPathfinder?.Dispose();
 
-        string continent = ContinentDB.IdToName[activeMapId];
+        if (!ContinentDB.IdToName.TryGetValue(activeMapId, out string? continent))
+        {
+            navmeshPathfinder = null;
+            navmeshMapId = -1;
+            logger.LogWarning("Navmesh skipped: unknown continent id {MapId} (transient resize/loading frame)", activeMapId);
+            return;
+        }
         string cacheDir = NavmeshCacheDir(continent);
 
         navmeshPathfinder = new NavmeshPathfinder(logger, TriangleWorld, cacheDir, bakeOptions, queryOptions,
             bakeOptions.ResolveMinWorldZ(continent));
         navmeshPathfinder.Zones = CostZoneLoader.Load(logger, dataConfig.Road, continent,
+            roadFactor: queryOptions.RoadFactor,
             roadCoreHalfWidth: queryOptions.RoadCore);
         navmeshPathfinder.Tiles.NotifyTileAdded =
             (x, z, data) => OnNavmeshTileAdded?.Invoke(x, z, data);
@@ -1044,6 +1745,12 @@ public sealed class PPatherService : IDisposable
 
         if (logger.IsEnabled(LogLevel.Trace))
             logger.LogTrace("Saved GraphChunks {ElapsedMs} ms", GetElapsedTime(timestamp).TotalMilliseconds);
+    }
+
+    public void SetLocations(Vector4 from, Vector4 to, bool? startIndoors)
+    {
+        lastStartIndoors = startIndoors;
+        SetLocations(from, to);
     }
 
     public void SetLocations(Vector4 from, Vector4 to)
@@ -1194,6 +1901,31 @@ public sealed class PPatherService : IDisposable
         int minTileZ = System.Math.Min(tz0, tz1) - 1;
         int maxTileZ = System.Math.Max(tz0, tz1) + 1;
 
+        // When client geometry (e.g. local wowf CASC) is available, bake any missing
+        // tiles covering this zone's AABB in parallel so brand-new zones work immediately
+        // without requiring a manual full-continent pre-bake.
+        if (TriangleWorld != null)
+        {
+            List<(int tx, int tz)> toBake = [];
+            for (int tx = minTileX; tx <= maxTileX; tx++)
+            {
+                for (int tz = minTileZ; tz <= maxTileZ; tz++)
+                {
+                    if (NavmeshCoords.IsValidTile(tx, tz) && !nav.Tiles.IsTileOnDisk(tx, tz))
+                    {
+                        toBake.Add((tx, tz));
+                    }
+                }
+            }
+
+            if (toBake.Count > 0)
+            {
+                logger.LogInformation("BuildConnectivity: baking {Count} missing tile(s) for map {MapId} from local client...",
+                    toBake.Count, mapId);
+                nav.Tiles.BakeBatch(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(toBake), CancellationToken.None);
+            }
+        }
+
         for (int tx = minTileX; tx <= maxTileX; tx++)
         {
             for (int tz = minTileZ; tz <= maxTileZ; tz++)
@@ -1204,9 +1936,6 @@ public sealed class PPatherService : IDisposable
                 NavmeshCoords.GetTileWowBounds(tx, tz,
                     out float bMinX, out float bMinY, out float bMaxX, out float bMaxY);
 
-                // Guarded by IsTileOnDisk above, so this only stitches in what is already
-                // baked - it never triggers a bake, which would need the game archives and
-                // would be wildly out of budget here.
                 Vector3 centre = new((bMinX + bMaxX) / 2f, (bMinY + bMaxY) / 2f, 0f);
                 nav.Tiles.EnsureTilesForSegment(centre, centre);
             }
@@ -1229,6 +1958,19 @@ public sealed class PPatherService : IDisposable
             return navmeshPathfinder;
         }
 
+        // When client geometry (e.g. local wowf CASC) is available, use the live
+        // geometry-backed NavmeshPathfinder so missing tiles for new zones/continents
+        // bake on demand directly from the user's actual client instead of returning null.
+        if (MPQTriangleSupplier.GetArchiveNames(dataConfig).Length > 0)
+        {
+            Initialise(mapId);
+            EnsureNavmeshPathfinder();
+            if (navmeshPathfinder != null && navmeshMapId == mapId)
+            {
+                return navmeshPathfinder;
+            }
+        }
+
         lock (areaGridLock)
         {
             if (queryNavmesh.TryGetValue(continent, out NavmeshPathfinder? nav))
@@ -1249,6 +1991,7 @@ public sealed class PPatherService : IDisposable
             nav = new NavmeshPathfinder(logger, null, cacheDir, bakeOptions, queryOptions,
                 bakeOptions.ResolveMinWorldZ(continent));
             nav.Zones = CostZoneLoader.Load(logger, dataConfig.Road, continent,
+                roadFactor: queryOptions.RoadFactor,
                 roadCoreHalfWidth: queryOptions.RoadCore);
             queryNavmesh[continent] = nav;
             return nav;
@@ -1377,5 +2120,563 @@ public sealed class PPatherService : IDisposable
         }
 
         return true;
+    }
+
+    public sealed record LocalNavMeshData(
+        float[] Center,
+        float Radius,
+        int TriCount,
+        float[] Verts,
+        int[] Flags,
+        string Continent,
+        int ResidentTiles);
+
+    /// <summary>
+    /// Extracts walkable 3D triangles from the live local wowf Detour navmesh around a WoW world position.
+    /// Automatically bakes any missing tiles around the player on demand so switching to any map works immediately.
+    /// </summary>
+    public LocalNavMeshData? GetLocalMesh(int uiMapId, float worldX, float worldY, float radiusYd = 52f)
+    {
+        if (!worldMapAreaDB.TryGet(uiMapId, out WorldMapArea wma))
+            return null;
+
+        if (!ContinentDB.IdToName.TryGetValue(wma.MapID, out string? continent))
+            return null;
+
+        NavmeshPathfinder? nav = GetQueryNavmesh(continent, wma.MapID);
+        if (nav == null)
+            return null;
+
+        radiusYd = Math.Clamp(radiusYd, 12f, 180f);
+
+        // Ensure tiles covering [worldX +- radiusYd, worldY +- radiusYd] are baked & loaded.
+        NavmeshCoords.GetTileIndex(worldX - radiusYd, worldY - radiusYd, out int tx0, out int tz0);
+        NavmeshCoords.GetTileIndex(worldX + radiusYd, worldY + radiusYd, out int tx1, out int tz1);
+        int minTx = Math.Min(tx0, tx1);
+        int maxTx = Math.Max(tx0, tx1);
+        int minTz = Math.Min(tz0, tz1);
+        int maxTz = Math.Max(tz0, tz1);
+
+        List<(int tx, int tz)> needed = new();
+        for (int tx = minTx; tx <= maxTx; tx++)
+        {
+            for (int tz = minTz; tz <= maxTz; tz++)
+            {
+                if (NavmeshCoords.IsValidTile(tx, tz))
+                    needed.Add((tx, tz));
+            }
+        }
+
+        if (needed.Count > 0)
+        {
+            nav.Tiles.BakeBatch(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(needed), CancellationToken.None);
+        }
+
+        DotRecast.Detour.DtNavMesh dtMesh = nav.Tiles.NavMesh;
+        float r2 = radiusYd * radiusYd;
+        List<float> vertsOut = new(4096);
+        List<int> flagsOut = new(512);
+        float bestCenterDist2 = float.MaxValue;
+        float centerZ = 0f;
+        int maxTiles = dtMesh.GetMaxTiles();
+        int residentTiles = 0;
+
+        for (int i = 0; i < maxTiles; i++)
+        {
+            DotRecast.Detour.DtMeshTile? tile = dtMesh.GetTile(i);
+            if (tile?.data?.header == null || tile.data.polys == null || tile.data.verts == null)
+                continue;
+            residentTiles++;
+
+            int ttx = tile.data.header.x;
+            int ttz = tile.data.header.y;
+            if (ttx < minTx - 1 || ttx > maxTx + 1 || ttz < minTz - 1 || ttz > maxTz + 1)
+                continue;
+
+            float[] tverts = tile.data.verts;
+            int polyCount = tile.data.header.polyCount;
+            for (int p = 0; p < polyCount; p++)
+            {
+                DotRecast.Detour.DtPoly poly = tile.data.polys[p];
+                if (poly == null || poly.vertCount < 3 || poly.GetPolyType() != 0)
+                    continue;
+
+                // Quick centroid range check in WoW XY (rc.Z = wow.X, rc.X = wow.Y, rc.Y = wow.Z)
+                float cx = 0f, cy = 0f, cz = 0f;
+                for (int k = 0; k < poly.vertCount; k++)
+                {
+                    int vi = poly.verts[k] * 3;
+                    cy += tverts[vi + 0];
+                    cz += tverts[vi + 1];
+                    cx += tverts[vi + 2];
+                }
+                float inv = 1f / poly.vertCount;
+                cx *= inv; cy *= inv; cz *= inv;
+                float dx = cx - worldX;
+                float dy = cy - worldY;
+                float d2 = dx * dx + dy * dy;
+                if (d2 > r2)
+                    continue;
+
+                if (d2 < bestCenterDist2)
+                {
+                    bestCenterDist2 = d2;
+                    centerZ = cz;
+                }
+
+                int v0 = poly.verts[0] * 3;
+                float x0 = tverts[v0 + 2], y0 = tverts[v0 + 0], z0 = tverts[v0 + 1];
+                int polyFlags = poly.flags;
+
+                for (int k = 1; k + 1 < poly.vertCount; k++)
+                {
+                    int v1 = poly.verts[k] * 3;
+                    int v2 = poly.verts[k + 1] * 3;
+                    vertsOut.Add(x0); vertsOut.Add(y0); vertsOut.Add(z0);
+                    vertsOut.Add(tverts[v1 + 2]); vertsOut.Add(tverts[v1 + 0]); vertsOut.Add(tverts[v1 + 1]);
+                    vertsOut.Add(tverts[v2 + 2]); vertsOut.Add(tverts[v2 + 0]); vertsOut.Add(tverts[v2 + 1]);
+                    flagsOut.Add(polyFlags);
+                }
+            }
+        }
+
+        return new LocalNavMeshData(
+            [worldX, worldY, centerZ],
+            radiusYd,
+            flagsOut.Count,
+            vertsOut.ToArray(),
+            flagsOut.ToArray(),
+            continent,
+            residentTiles);
+    }
+
+    /// <summary>
+    /// Extracts the true 1:1 raw WoW CASC geometry (ADT terrain + WMO buildings/walls/stairs + M2 trees/fences/props)
+    /// strictly inside a circular radius (default 30 yd) around (worldX, worldY) for fine 1:1 white-model rendering.
+    /// </summary>
+    public LocalNavMeshData? GetLocalRawGeometry(int uiMapId, float worldX, float worldY, float radiusYd = 30f, float playerZ = 0f)
+    {
+        if (!worldMapAreaDB.TryGet(uiMapId, out WorldMapArea wma))
+            return null;
+
+        if (!ContinentDB.IdToName.TryGetValue(wma.MapID, out string? continent))
+            return null;
+
+        if (MPQTriangleSupplier.GetArchiveNames(dataConfig).Length == 0)
+            return GetLocalMesh(uiMapId, worldX, worldY, radiusYd);
+
+        Initialise(wma.MapID);
+        ChunkedTriangleCollection? tw = RequireGeometry().PathGraph.triangleWorld;
+        if (tw == null)
+            return GetLocalMesh(uiMapId, worldX, worldY, radiusYd);
+
+        radiusYd = Math.Clamp(radiusYd, 8f, 60f);
+        float r2 = radiusYd * radiusYd;
+
+        const int maxTris = 65000;
+        List<float> vertsOut = new(32768);
+        List<int> flagsOut = new(8192);
+        HashSet<TriangleCollection> seenChunks = new();
+
+        float bestCenterDist2 = float.MaxValue;
+        float centerZ = playerZ;
+
+        // Sample ADT chunks with 15 yd step so every chunk intersecting the 30 yd circle is loaded
+        float step = 15f;
+        for (float sx = worldX - radiusYd; sx <= worldX + radiusYd + step * 0.5f; sx += step)
+        {
+            for (float sy = worldY - radiusYd; sy <= worldY + radiusYd + step * 0.5f; sy += step)
+            {
+                TriangleCollection tc = tw.GetVisualChunkAt(sx, sy);
+                if (tc == null || !seenChunks.Add(tc))
+                    continue;
+
+                var tSpan = tc.TrianglesSpan;
+                var vSpan = tc.VerteciesSpan;
+                int triCount = tc.TriangleCount;
+
+                for (int i = 0; i < triCount; i++)
+                {
+                    if (flagsOut.Count >= maxTris)
+                        break;
+
+                    TriangleCollection.GetTriangleVertices(tSpan, vSpan, i, out Vector3 v0, out Vector3 v1, out Vector3 v2, out TriangleType tType);
+
+                    float cx = (v0.X + v1.X + v2.X) * (1f / 3f);
+                    float cy = (v0.Y + v1.Y + v2.Y) * (1f / 3f);
+                    float dx = cx - worldX;
+                    float dy = cy - worldY;
+                    float d2 = dx * dx + dy * dy;
+                    if (d2 > r2)
+                        continue;
+
+                    if (playerZ == 0f && d2 < bestCenterDist2 && (tType & (TriangleType.Terrain | TriangleType.Model)) != 0)
+                    {
+                        bestCenterDist2 = d2;
+                        centerZ = (v0.Z + v1.Z + v2.Z) * (1f / 3f);
+                    }
+
+                    vertsOut.Add(v0.X); vertsOut.Add(v0.Y); vertsOut.Add(v0.Z);
+                    vertsOut.Add(v1.X); vertsOut.Add(v1.Y); vertsOut.Add(v1.Z);
+                    vertsOut.Add(v2.X); vertsOut.Add(v2.Y); vertsOut.Add(v2.Z);
+                    flagsOut.Add((int)tType);
+                }
+
+                if (flagsOut.Count >= maxTris)
+                    break;
+            }
+            if (flagsOut.Count >= maxTris)
+                break;
+        }
+
+        return new LocalNavMeshData(
+            [worldX, worldY, centerZ],
+            radiusYd,
+            flagsOut.Count,
+            vertsOut.ToArray(),
+            flagsOut.ToArray(),
+            continent,
+            seenChunks.Count);
+    }
+
+    public sealed record ReachablePeak(
+        float WorldX,
+        float WorldY,
+        float WorldZ,
+        float DistXY,
+        float DeltaZ,
+        int PathSteps,
+        float PathLength,
+        int PolyFlags);
+
+    /// <summary>
+    /// Self-discovers reachable high-elevation walkable 3D floors around the player directly from
+    /// the live local wowf Detour navmesh, verifying each candidate via actual 3D FindPath.
+    /// </summary>
+    public List<ReachablePeak> FindReachableHighPoints(
+        int uiMapId, Vector3 startWorld, float radiusYd = 90f, bool startIndoors = false, int maxResults = 12, bool multiFloorOnly = false)
+    {
+        List<ReachablePeak> results = new();
+        if (!worldMapAreaDB.TryGet(uiMapId, out WorldMapArea wma))
+            return results;
+        if (!ContinentDB.IdToName.TryGetValue(wma.MapID, out string? continent))
+            return results;
+
+        LocalNavMeshData? mesh = GetLocalMesh(uiMapId, startWorld.X, startWorld.Y, radiusYd);
+        NavmeshPathfinder? nav = GetQueryNavmesh(continent, wma.MapID);
+        if (mesh == null || nav == null || mesh.TriCount == 0)
+            return results;
+
+        // Collect triangle centroids sorted by Z descending
+        List<(float z, float x, float y, int flags)> tris = new(mesh.TriCount);
+        float[] v = mesh.Verts;
+        int[] fl = mesh.Flags;
+        for (int i = 0; i < mesh.TriCount; i++)
+        {
+            int o = i * 9;
+            float x = (v[o] + v[o + 3] + v[o + 6]) / 3f;
+            float y = (v[o + 1] + v[o + 4] + v[o + 7]) / 3f;
+            float z = (v[o + 2] + v[o + 5] + v[o + 8]) / 3f;
+            tris.Add((z, x, y, fl[i]));
+        }
+        tris.Sort((a, b) => b.z.CompareTo(a.z));
+
+        // Deduplicate spatial peaks (3.0yd XY / 1.5yd Z).
+        // When multiFloorOnly is true, keep only upper-story surfaces that have another
+        // walkable floor >= 3.5yd directly underneath within 6yd XY (buildings/towers/churches).
+        List<(float z, float x, float y, int flags)> candidates = new();
+        foreach (var t in tris)
+        {
+            if (multiFloorOnly)
+            {
+                bool hasLowerFloor = false;
+                for (int k = tris.Count - 1; k >= 0; k--)
+                {
+                    var lo = tris[k];
+                    if (t.z - lo.z < 3.5f) break;
+                    float dx = t.x - lo.x, dy = t.y - lo.y;
+                    if (dx * dx + dy * dy <= 4.0f)
+                    {
+                        hasLowerFloor = true;
+                        break;
+                    }
+                }
+                if (!hasLowerFloor) continue;
+            }
+
+            bool dup = false;
+            for (int j = 0; j < candidates.Count; j++)
+            {
+                var c = candidates[j];
+                float dx = t.x - c.x, dy = t.y - c.y;
+                if (dx * dx + dy * dy < 3.0f * 3.0f && MathF.Abs(t.z - c.z) < 1.5f)
+                {
+                    dup = true;
+                    break;
+                }
+            }
+            if (!dup)
+            {
+                candidates.Add(t);
+                if (candidates.Count >= 220)
+                    break;
+            }
+        }
+
+        Vector3 from = new(startWorld.X, startWorld.Y, startWorld.Z != 0 ? startWorld.Z : mesh.Center[2]);
+        foreach (var c in candidates)
+        {
+            Vector3 to = new(c.x, c.y, c.z);
+            Path? path = nav.FindPath(from, to, startIndoors);
+            if (path == null || path.locations.Count < 2)
+                continue;
+
+            Vector3 end = path.locations[^1];
+            float endErrXY = MathF.Sqrt((end.X - c.x) * (end.X - c.x) + (end.Y - c.y) * (end.Y - c.y));
+            float endErrZ = MathF.Abs(end.Z - c.z);
+            if (endErrXY > 5.0f || endErrZ > 3.0f)
+                continue;
+
+            float len = 0f;
+            for (int k = 1; k < path.locations.Count; k++)
+            {
+                len += Vector3.Distance(path.locations[k - 1], path.locations[k]);
+            }
+
+            float dxy = MathF.Sqrt((c.x - from.X) * (c.x - from.X) + (c.y - from.Y) * (c.y - from.Y));
+            results.Add(new ReachablePeak(
+                c.x, c.y, c.z, dxy, c.z - from.Z, path.locations.Count, len, c.flags));
+            if (results.Count >= maxResults)
+                break;
+        }
+
+        return results;
+    }
+
+    public sealed record FloorResolveResult(
+        bool Ok,
+        float WorldX,
+        float WorldY,
+        float WorldZ,
+        int PathSteps,
+        float PathLength,
+        float[] AvailableFloors,
+        string Mode,
+        string Detail,
+        float StartZ = 0f);
+
+    /// <summary>
+    /// Resolves a 2D target (wx, wy) on any map to a reachable 3D floor (X, Y, Z) using the live
+    /// Detour NavMesh. Supports "lowest"/"basement" (underground cellars/basements), "highest"/"upstairs"
+    /// (upper stories/towers), and "auto" (closest reachable floor).
+    /// </summary>
+    public FloorResolveResult ResolveFloorTarget(
+        int uiMapId,
+        Vector3 startWorld,
+        float targetWx,
+        float targetWy,
+        string floorMode = "auto",
+        float searchRadius = 14f,
+        bool startIndoors = false)
+    {
+        string mode = string.IsNullOrWhiteSpace(floorMode) ? "auto" : floorMode.Trim().ToLowerInvariant();
+        if (!worldMapAreaDB.TryGet(uiMapId, out WorldMapArea wma) ||
+            !ContinentDB.IdToName.TryGetValue(wma.MapID, out string? continent))
+        {
+            return new(false, targetWx, targetWy, 0f, 0, 0f, [], mode, "map_not_found");
+        }
+
+        // Bake/load local mesh around BOTH player and target (plus corridor between them when moderate distance)
+        LocalNavMeshData? startMesh = GetLocalMesh(uiMapId, startWorld.X, startWorld.Y, 24f);
+        LocalNavMeshData? tgtMesh = GetLocalMesh(uiMapId, targetWx, targetWy, Math.Clamp(searchRadius, 8f, 36f));
+        NavmeshPathfinder? nav = GetQueryNavmesh(continent, wma.MapID);
+        if (tgtMesh == null || nav == null || tgtMesh.TriCount == 0)
+        {
+            return new(false, targetWx, targetWy, 0f, 0, 0f, [], mode, "target_mesh_empty");
+        }
+
+        // Ensure intermediate tiles along the corridor ray are baked so long cross-city paths
+        // (including multi-floor interiors & basements up to 900yd away) succeed on first try
+        float spanDist = MathF.Sqrt((targetWx - startWorld.X) * (targetWx - startWorld.X) + (targetWy - startWorld.Y) * (targetWy - startWorld.Y));
+        if (spanDist > 40f && spanDist <= 950f)
+        {
+            HashSet<(int tx, int tz)> corridorSet = new();
+            int samples = Math.Clamp((int)MathF.Ceiling(spanDist / 45f), 2, 24);
+            for (int s = 0; s <= samples; s++)
+            {
+                float t = s / (float)samples;
+                float sx = startWorld.X + (targetWx - startWorld.X) * t;
+                float sy = startWorld.Y + (targetWy - startWorld.Y) * t;
+                NavmeshCoords.GetTileIndex(sx, sy, out int ctx, out int ctz);
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    for (int dz = -1; dz <= 1; dz++)
+                    {
+                        int ntx = ctx + dx;
+                        int ntz = ctz + dz;
+                        if (NavmeshCoords.IsValidTile(ntx, ntz))
+                            corridorSet.Add((ntx, ntz));
+                    }
+                }
+            }
+            if (corridorSet.Count > 0 && corridorSet.Count <= 96)
+            {
+                List<(int tx, int tz)> corridor = new(corridorSet);
+                nav.Tiles.BakeBatch(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(corridor), CancellationToken.None);
+            }
+        }
+
+        // Group distinct Z floor bands near (targetWx, targetWy), keeping closest centroid per Z band
+        List<(float z, float x, float y, float dxy)> floorBands = new();
+        float[] v = tgtMesh.Verts;
+        for (int i = 0; i < tgtMesh.TriCount; i++)
+        {
+            int o = i * 9;
+            float cx = (v[o] + v[o + 3] + v[o + 6]) / 3f;
+            float cy = (v[o + 1] + v[o + 4] + v[o + 7]) / 3f;
+            float cz = (v[o + 2] + v[o + 5] + v[o + 8]) / 3f;
+            float dxy = MathF.Sqrt((cx - targetWx) * (cx - targetWx) + (cy - targetWy) * (cy - targetWy));
+            if (dxy > searchRadius) continue;
+
+            int matchIdx = -1;
+            for (int b = 0; b < floorBands.Count; b++)
+            {
+                if (MathF.Abs(floorBands[b].z - cz) < 2.2f)
+                {
+                    matchIdx = b;
+                    break;
+                }
+            }
+            if (matchIdx < 0)
+            {
+                floorBands.Add((cz, cx, cy, dxy));
+            }
+            else if (dxy < floorBands[matchIdx].dxy)
+            {
+                floorBands[matchIdx] = (cz, cx, cy, dxy);
+            }
+        }
+
+        if (floorBands.Count == 0)
+        {
+            return new(false, targetWx, targetWy, 0f, 0, 0f, [], mode, "no_floor_bands");
+        }
+
+        if (mode is "lowest" or "basement" or "downstairs" or "bottom")
+            floorBands.Sort((a, b) => a.z.CompareTo(b.z));
+        else if (mode is "highest" or "upstairs" or "top")
+            floorBands.Sort((a, b) => b.z.CompareTo(a.z));
+        else
+            floorBands.Sort((a, b) => a.dxy.CompareTo(b.dxy));
+
+        float[] allFloors = new float[floorBands.Count];
+        for (int i = 0; i < floorBands.Count; i++) allFloors[i] = MathF.Round(floorBands[i].z, 2);
+
+        // Build candidate start Z values when startWorld.Z == 0 (e.g. bridge vs chasm below)
+        List<float> startZCands = new();
+        if (startWorld.Z != 0)
+        {
+            startZCands.Add(startWorld.Z);
+        }
+        else if (startMesh != null && startMesh.TriCount > 0)
+        {
+            List<(float z, float dxy)> sBands = new();
+            float[] sv = startMesh.Verts;
+            for (int i = 0; i < startMesh.TriCount; i++)
+            {
+                int o = i * 9;
+                float cx = (sv[o] + sv[o + 3] + sv[o + 6]) / 3f;
+                float cy = (sv[o + 1] + sv[o + 4] + sv[o + 7]) / 3f;
+                float cz = (sv[o + 2] + sv[o + 5] + sv[o + 8]) / 3f;
+                float dxy = MathF.Sqrt((cx - startWorld.X) * (cx - startWorld.X) + (cy - startWorld.Y) * (cy - startWorld.Y));
+                if (dxy > 6.5f) continue;
+                int mi = -1;
+                for (int b = 0; b < sBands.Count; b++)
+                {
+                    if (MathF.Abs(sBands[b].z - cz) < 2.2f) { mi = b; break; }
+                }
+                if (mi < 0) sBands.Add((cz, dxy));
+                else if (dxy < sBands[mi].dxy) sBands[mi] = (cz, dxy);
+            }
+            if (startIndoors && sBands.Count > 1)
+            {
+                // Drop subterranean terrain voids (>25yd below real WMO indoor floor, e.g. under Stormwind Keep Z=59.5 vs Library Z=122.4)
+                float maxCloseZ = float.MinValue;
+                foreach (var sb in sBands)
+                {
+                    if (sb.z > maxCloseZ) maxCloseZ = sb.z;
+                }
+                sBands.RemoveAll(sb => maxCloseZ - sb.z > 25f);
+            }
+            sBands.Sort((a, b) => a.dxy.CompareTo(b.dxy));
+            for (int i = 0; i < Math.Min(3, sBands.Count); i++) startZCands.Add(sBands[i].z);
+            if (startZCands.Count == 0) startZCands.Add(startMesh.Center[2]);
+        }
+        else
+        {
+            startZCands.Add(0f);
+        }
+
+        // For explicit lowest/highest modes, pick first reachable matching band (preferring bands within 11yd XY).
+        // For "auto" mode, evaluate all reachable bands and pick the shortest 3D path (+ mild XY closeness weight),
+        // avoiding sub-city canal/cavern detours (e.g. 1600yd instead of 300yd main floor).
+        FloorResolveResult? bestAuto = null;
+        float bestAutoScore = float.MaxValue;
+        bool explicitOrder = mode is "lowest" or "basement" or "downstairs" or "bottom" or "highest" or "upstairs" or "top";
+
+        foreach (var cand in floorBands)
+        {
+            // For explicit basement/upstairs, avoid stray exterior cliff triangles >12yd away when closer floors exist
+            if (explicitOrder && cand.dxy > 12.0f && floorBands.Exists(b => b.dxy <= 10.0f))
+                continue;
+
+            Vector3 to = new(cand.x, cand.y, cand.z);
+            foreach (float sz in startZCands)
+            {
+                Vector3 from = new(startWorld.X, startWorld.Y, sz);
+                Path? path = FindPathWithStairBridges(nav, from, to, startIndoors);
+                if (path == null || path.locations.Count < 2)
+                    continue;
+
+                // Reject fake paths where start was retargeted through a floor/ceiling (e.g. under-city terrain void)
+                Vector3 startPt = path.locations[0];
+                if (MathF.Abs(startPt.Z - sz) > 5.0f)
+                    continue;
+
+                Vector3 end = path.locations[^1];
+                float endErrXY = MathF.Sqrt((end.X - cand.x) * (end.X - cand.x) + (end.Y - cand.y) * (end.Y - cand.y));
+                float endErrZ = MathF.Abs(end.Z - cand.z);
+                if (endErrXY > 8.0f || endErrZ > 4.0f)
+                    continue;
+
+                float len = 0f;
+                for (int k = 1; k < path.locations.Count; k++)
+                    len += Vector3.Distance(path.locations[k - 1], path.locations[k]);
+
+                var candidateRes = new FloorResolveResult(
+                    true, cand.x, cand.y, cand.z, path.locations.Count, MathF.Round(len, 1), allFloors, mode, "reachable", sz);
+
+                if (explicitOrder)
+                {
+                    return candidateRes;
+                }
+
+                float score = len + cand.dxy * 6.0f;
+                if (score < bestAutoScore)
+                {
+                    bestAutoScore = score;
+                    bestAuto = candidateRes;
+                }
+            }
+        }
+
+        if (bestAuto != null)
+        {
+            return bestAuto;
+        }
+
+        // Fallback: return preferred floor band even if partial
+        var fb = floorBands[0];
+        return new(true, fb.x, fb.y, fb.z, 0, 0f, allFloors, mode, "fallback_unverified");
     }
 }

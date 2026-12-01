@@ -1,0 +1,1453 @@
+{
+  "Circles": [
+    {
+      "Name": "Prowler#118_0",
+      "CenterX": -9778.2,
+      "CenterY": -1742.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Gath'Ilzogg#334_0",
+      "CenterX": -9382.9,
+      "CenterY": -3081.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Singe#335_0",
+      "CenterX": -9387.3,
+      "CenterY": -3085.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Bellygrub#345_0",
+      "CenterX": -9288.8,
+      "CenterY": -1911.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Flesheater#422_0",
+      "CenterX": -9466.9,
+      "CenterY": -2840.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Flesheater#422_1",
+      "CenterX": -9592.9,
+      "CenterY": -2627.7,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Flesheater#422_2",
+      "CenterX": -9270.0,
+      "CenterY": -2456.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Flesheater#422_3",
+      "CenterX": -9380.0,
+      "CenterY": -2456.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Flesheater#422_4",
+      "CenterX": -9359.8,
+      "CenterY": -2523.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Flesheater#422_5",
+      "CenterX": -9320.7,
+      "CenterY": -2582.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mongrel#423_0",
+      "CenterX": -9485.7,
+      "CenterY": -1909.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mongrel#423_1",
+      "CenterX": -9779.7,
+      "CenterY": -2241.3,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mongrel#423_2",
+      "CenterX": -9613.1,
+      "CenterY": -2525.7,
+      "Radius": 21.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mongrel#423_3",
+      "CenterX": -9775.3,
+      "CenterY": -2319.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mongrel#423_4",
+      "CenterX": -9632.0,
+      "CenterY": -2441.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Poacher#424_0",
+      "CenterX": -9744.9,
+      "CenterY": -2247.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Poacher#424_1",
+      "CenterX": -9608.8,
+      "CenterY": -2497.5,
+      "Radius": 35.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Poacher#424_2",
+      "CenterX": -9792.7,
+      "CenterY": -2217.4,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Poacher#424_3",
+      "CenterX": -9781.1,
+      "CenterY": -2330.3,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Brute#426_0",
+      "CenterX": -9090.5,
+      "CenterY": -2058.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Brute#426_1",
+      "CenterX": -9044.1,
+      "CenterY": -2430.2,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Brute#426_2",
+      "CenterX": -9154.2,
+      "CenterY": -2024.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Brute#426_3",
+      "CenterX": -9123.8,
+      "CenterY": -2210.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_0",
+      "CenterX": -9071.6,
+      "CenterY": -2610.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_1",
+      "CenterX": -9668.2,
+      "CenterY": -2784.0,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_2",
+      "CenterX": -9688.4,
+      "CenterY": -2888.2,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_3",
+      "CenterX": -9146.9,
+      "CenterY": -2729.7,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_4",
+      "CenterX": -9233.8,
+      "CenterY": -2790.5,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_5",
+      "CenterX": -9591.4,
+      "CenterY": -2341.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_6",
+      "CenterX": -9044.1,
+      "CenterY": -2486.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_7",
+      "CenterX": -9697.1,
+      "CenterY": -2569.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_8",
+      "CenterX": -9656.6,
+      "CenterY": -2671.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_9",
+      "CenterX": -9177.3,
+      "CenterY": -2810.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Dire Condor#428_10",
+      "CenterX": -9681.2,
+      "CenterY": -2962.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_0",
+      "CenterX": -8993.4,
+      "CenterY": -2085.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_1",
+      "CenterX": -8900.8,
+      "CenterY": -2165.3,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_2",
+      "CenterX": -8926.8,
+      "CenterY": -2289.1,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_3",
+      "CenterX": -9106.4,
+      "CenterY": -2132.7,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_4",
+      "CenterX": -8986.2,
+      "CenterY": -2187.0,
+      "Radius": 20.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_5",
+      "CenterX": -9057.2,
+      "CenterY": -2445.4,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_6",
+      "CenterX": -9068.7,
+      "CenterY": -2026.4,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_7",
+      "CenterX": -9106.4,
+      "CenterY": -2367.2,
+      "Radius": 24.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_8",
+      "CenterX": -8831.3,
+      "CenterY": -1937.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Mystic#430_9",
+      "CenterX": -9000.7,
+      "CenterY": -2267.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Champion#435_0",
+      "CenterX": -8724.1,
+      "CenterY": -2208.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Champion#435_1",
+      "CenterX": -8800.9,
+      "CenterY": -2195.7,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Champion#435_2",
+      "CenterX": -8676.4,
+      "CenterY": -2308.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Shadowcaster#436_0",
+      "CenterX": -9384.4,
+      "CenterY": -3051.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Shadowcaster#436_1",
+      "CenterX": -8696.6,
+      "CenterY": -2345.5,
+      "Radius": 29.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Shadowcaster#436_2",
+      "CenterX": -9290.3,
+      "CenterY": -2949.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_0",
+      "CenterX": -9574.1,
+      "CenterY": -3250.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_1",
+      "CenterX": -8750.2,
+      "CenterY": -2510.5,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_2",
+      "CenterX": -8842.9,
+      "CenterY": -2514.8,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_3",
+      "CenterX": -8786.4,
+      "CenterY": -2419.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_4",
+      "CenterX": -9233.8,
+      "CenterY": -2927.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_5",
+      "CenterX": -8828.4,
+      "CenterY": -2599.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_6",
+      "CenterX": -9524.8,
+      "CenterY": -2877.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_7",
+      "CenterX": -9422.0,
+      "CenterY": -3059.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Renegade#437_8",
+      "CenterX": -9495.9,
+      "CenterY": -3213.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Grunt#440_0",
+      "CenterX": -9204.8,
+      "CenterY": -2892.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Grunt#440_1",
+      "CenterX": -9731.9,
+      "CenterY": -3157.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Grunt#440_2",
+      "CenterX": -9792.7,
+      "CenterY": -3235.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Grunt#440_3",
+      "CenterX": -9212.1,
+      "CenterY": -2384.6,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Grunt#440_4",
+      "CenterX": -9165.7,
+      "CenterY": -2469.2,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Grunt#440_5",
+      "CenterX": -9650.8,
+      "CenterY": -3218.2,
+      "Radius": 25.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_0",
+      "CenterX": -9516.1,
+      "CenterY": -2326.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_1",
+      "CenterX": -9662.4,
+      "CenterY": -2280.4,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_2",
+      "CenterX": -9633.4,
+      "CenterY": -2367.2,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_3",
+      "CenterX": -9659.5,
+      "CenterY": -2729.7,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_4",
+      "CenterX": -9687.0,
+      "CenterY": -2831.8,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_5",
+      "CenterX": -9679.7,
+      "CenterY": -2903.4,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_6",
+      "CenterX": -9028.2,
+      "CenterY": -2493.1,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_7",
+      "CenterX": -9700.0,
+      "CenterY": -2638.6,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_8",
+      "CenterX": -9682.6,
+      "CenterY": -3012.0,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_9",
+      "CenterX": -9084.7,
+      "CenterY": -2087.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_10",
+      "CenterX": -9490.1,
+      "CenterY": -2089.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_11",
+      "CenterX": -9653.7,
+      "CenterY": -2165.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_12",
+      "CenterX": -9491.5,
+      "CenterY": -2174.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_13",
+      "CenterX": -9704.4,
+      "CenterY": -2514.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_14",
+      "CenterX": -9167.2,
+      "CenterY": -2519.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Black Dragon Whelp#441_15",
+      "CenterX": -9087.6,
+      "CenterY": -2575.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Basher#446_0",
+      "CenterX": -8996.3,
+      "CenterY": -2187.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Basher#446_1",
+      "CenterX": -8882.0,
+      "CenterY": -1967.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Basher#446_2",
+      "CenterX": -8938.4,
+      "CenterY": -2302.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Basher#446_3",
+      "CenterX": -8955.8,
+      "CenterY": -2080.6,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Basher#446_4",
+      "CenterX": -8979.0,
+      "CenterY": -2002.5,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Basher#446_5",
+      "CenterX": -8818.2,
+      "CenterY": -2058.9,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Basher#446_6",
+      "CenterX": -9000.7,
+      "CenterY": -2271.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_0",
+      "CenterX": -9204.8,
+      "CenterY": -2892.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_1",
+      "CenterX": -9553.8,
+      "CenterY": -3250.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_2",
+      "CenterX": -9737.7,
+      "CenterY": -3177.0,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_3",
+      "CenterX": -9804.3,
+      "CenterY": -3237.7,
+      "Radius": 41.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_4",
+      "CenterX": -9674.0,
+      "CenterY": -3109.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_5",
+      "CenterX": -9640.7,
+      "CenterY": -3226.9,
+      "Radius": 38.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_6",
+      "CenterX": -9212.1,
+      "CenterY": -2384.6,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_7",
+      "CenterX": -9165.7,
+      "CenterY": -2469.2,
+      "Radius": 46.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_8",
+      "CenterX": -8842.9,
+      "CenterY": -2514.8,
+      "Radius": 32.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_9",
+      "CenterX": -9469.8,
+      "CenterY": -2975.1,
+      "Radius": 21.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_10",
+      "CenterX": -8828.4,
+      "CenterY": -2599.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Outrunner#485_11",
+      "CenterX": -9422.0,
+      "CenterY": -3059.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Tharil'zun#486_0",
+      "CenterX": -9435.1,
+      "CenterY": -3079.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Greater Tarantula#505_0",
+      "CenterX": -9212.1,
+      "CenterY": -2768.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Greater Tarantula#505_1",
+      "CenterX": -9162.8,
+      "CenterY": -2671.1,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Greater Tarantula#505_2",
+      "CenterX": -9125.2,
+      "CenterY": -2727.6,
+      "Radius": 31.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Greater Tarantula#505_3",
+      "CenterX": -9684.1,
+      "CenterY": -3029.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Yowler#518_0",
+      "CenterX": -8884.9,
+      "CenterY": -2171.8,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Nightcrawler#544_0",
+      "CenterX": -9435.1,
+      "CenterY": -3333.3,
+      "Radius": 24.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Tidecaller#545_0",
+      "CenterX": -9349.6,
+      "CenterY": -2805.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Tidecaller#545_1",
+      "CenterX": -9304.7,
+      "CenterY": -2430.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Tidecaller#545_2",
+      "CenterX": -9453.9,
+      "CenterY": -3335.4,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Tidecaller#545_3",
+      "CenterX": -9241.0,
+      "CenterY": -2464.9,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Tidecaller#545_4",
+      "CenterX": -9294.6,
+      "CenterY": -2534.4,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Minor Tidecaller#548_0",
+      "CenterX": -9466.9,
+      "CenterY": -2840.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Minor Tidecaller#548_1",
+      "CenterX": -9592.9,
+      "CenterY": -2627.7,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Minor Tidecaller#548_2",
+      "CenterX": -9270.0,
+      "CenterY": -2456.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Minor Tidecaller#548_3",
+      "CenterX": -9380.0,
+      "CenterY": -2456.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Minor Tidecaller#548_4",
+      "CenterX": -9359.8,
+      "CenterY": -2523.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Minor Tidecaller#548_5",
+      "CenterX": -9320.7,
+      "CenterY": -2582.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Scout#578_0",
+      "CenterX": -9349.6,
+      "CenterY": -2805.7,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Scout#578_1",
+      "CenterX": -9304.7,
+      "CenterY": -2430.2,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Scout#578_2",
+      "CenterX": -9453.9,
+      "CenterY": -3335.4,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Scout#578_3",
+      "CenterX": -9241.0,
+      "CenterY": -2464.9,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Scout#578_4",
+      "CenterX": -9294.6,
+      "CenterY": -2534.4,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Drudger#580_0",
+      "CenterX": -8847.2,
+      "CenterY": -1924.3,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Drudger#580_1",
+      "CenterX": -8800.9,
+      "CenterY": -2017.7,
+      "Radius": 45.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Drudger#580_2",
+      "CenterX": -8938.4,
+      "CenterY": -2006.8,
+      "Radius": 42.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Drudger#580_3",
+      "CenterX": -8876.2,
+      "CenterY": -2032.9,
+      "Radius": 30.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Tracker#615_0",
+      "CenterX": -8727.0,
+      "CenterY": -2356.3,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Tracker#615_1",
+      "CenterX": -8725.6,
+      "CenterY": -2156.6,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Tracker#615_2",
+      "CenterX": -8702.4,
+      "CenterY": -2243.5,
+      "Radius": 39.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Tracker#615_3",
+      "CenterX": -8786.4,
+      "CenterY": -2419.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Thrasher#712_0",
+      "CenterX": -9543.6,
+      "CenterY": -1904.8,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Thrasher#712_1",
+      "CenterX": -9475.6,
+      "CenterY": -1907.0,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Redridge Thrasher#712_2",
+      "CenterX": -9746.4,
+      "CenterY": -2180.5,
+      "Radius": 26.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Murloc Shorestriker#1083_0",
+      "CenterX": -9576.9,
+      "CenterY": -2629.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Scout#4064_0",
+      "CenterX": -9287.4,
+      "CenterY": -2957.7,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Scout#4064_1",
+      "CenterX": -9453.9,
+      "CenterY": -2994.6,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Scout#4064_2",
+      "CenterX": -9510.3,
+      "CenterY": -2914.3,
+      "Radius": 30.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Scout#4064_3",
+      "CenterX": -9339.5,
+      "CenterY": -3046.7,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Sentry#4065_0",
+      "CenterX": -9413.3,
+      "CenterY": -3042.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Sentry#4065_1",
+      "CenterX": -9361.2,
+      "CenterY": -3042.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Sentry#4065_2",
+      "CenterX": -9288.8,
+      "CenterY": -2957.7,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Sentry#4065_3",
+      "CenterX": -9493.0,
+      "CenterY": -2940.3,
+      "Radius": 47.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Hunter#4462_0",
+      "CenterX": -9388.7,
+      "CenterY": -3068.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Summoner#4463_0",
+      "CenterX": -8698.1,
+      "CenterY": -2312.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Summoner#4463_1",
+      "CenterX": -8784.9,
+      "CenterY": -2191.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Summoner#4463_2",
+      "CenterX": -9200.5,
+      "CenterY": -2892.6,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Summoner#4463_3",
+      "CenterX": -8732.8,
+      "CenterY": -2171.8,
+      "Radius": 27.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Summoner#4463_4",
+      "CenterX": -8747.3,
+      "CenterY": -2501.8,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Summoner#4463_5",
+      "CenterX": -8786.4,
+      "CenterY": -2419.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Summoner#4463_6",
+      "CenterX": -9715.9,
+      "CenterY": -3177.0,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Summoner#4463_7",
+      "CenterX": -8858.8,
+      "CenterY": -2523.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Blackrock Gladiator#4464_0",
+      "CenterX": -9384.4,
+      "CenterY": -3059.7,
+      "Radius": 39.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Seeker Aqualon#14269_0",
+      "CenterX": -9391.6,
+      "CenterY": -2736.3,
+      "Radius": 37.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Seeker Aqualon#14269_1",
+      "CenterX": -9484.3,
+      "CenterY": -2942.5,
+      "Radius": 34.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Seeker Aqualon#14269_2",
+      "CenterX": -9587.1,
+      "CenterY": -3009.8,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Seeker Aqualon#14269_3",
+      "CenterX": -9388.7,
+      "CenterY": -2875.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Seeker Aqualon#14269_4",
+      "CenterX": -9614.6,
+      "CenterY": -3133.5,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_0",
+      "CenterX": -9375.7,
+      "CenterY": -2397.6,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_1",
+      "CenterX": -9592.9,
+      "CenterY": -2632.1,
+      "Radius": 33.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_2",
+      "CenterX": -9503.1,
+      "CenterY": -2451.9,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_3",
+      "CenterX": -9303.3,
+      "CenterY": -2480.1,
+      "Radius": 45.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_4",
+      "CenterX": -9537.9,
+      "CenterY": -2560.4,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_5",
+      "CenterX": -9326.5,
+      "CenterY": -2580.0,
+      "Radius": 44.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_6",
+      "CenterX": -9385.8,
+      "CenterY": -2658.1,
+      "Radius": 36.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_7",
+      "CenterX": -9535.0,
+      "CenterY": -2658.1,
+      "Radius": 23.2,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_8",
+      "CenterX": -9296.1,
+      "CenterY": -2380.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Squiddic#14270_9",
+      "CenterX": -9495.9,
+      "CenterY": -2747.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ribchaser#14271_0",
+      "CenterX": -9495.9,
+      "CenterY": -1896.1,
+      "Radius": 43.5,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ribchaser#14271_1",
+      "CenterX": -9784.0,
+      "CenterY": -2234.8,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ribchaser#14271_2",
+      "CenterX": -9458.2,
+      "CenterY": -1969.9,
+      "Radius": 33.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ribchaser#14271_3",
+      "CenterX": -9572.6,
+      "CenterY": -1874.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ribchaser#14271_4",
+      "CenterX": -9569.7,
+      "CenterY": -2000.3,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ribchaser#14271_5",
+      "CenterX": -9740.6,
+      "CenterY": -2239.1,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Ribchaser#14271_6",
+      "CenterX": -9779.7,
+      "CenterY": -2319.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Snarlflare#14272_0",
+      "CenterX": -9038.3,
+      "CenterY": -2497.5,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Snarlflare#14272_1",
+      "CenterX": -9510.3,
+      "CenterY": -2330.3,
+      "Radius": 48.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Snarlflare#14272_2",
+      "CenterX": -9080.3,
+      "CenterY": -2619.0,
+      "Radius": 42.8,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Snarlflare#14272_3",
+      "CenterX": -9569.7,
+      "CenterY": -2312.9,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Snarlflare#14272_4",
+      "CenterX": -9629.1,
+      "CenterY": -2369.4,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    },
+    {
+      "Name": "Snarlflare#14272_5",
+      "CenterX": -9015.2,
+      "CenterY": -2621.2,
+      "Radius": 18.0,
+      "Penalty": 6.0,
+      "Mode": 0
+    }
+  ],
+  "Rectangles": []
+}

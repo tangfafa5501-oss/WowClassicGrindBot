@@ -97,6 +97,9 @@ public sealed class LocalPathingApi : IPPather
     }
 
     public Vector3[] FindWorldRoute(int uiMap, bool startIndoors, Vector3 worldFrom, Vector3 worldTo)
+        => FindWorldRoute(uiMap, startIndoors, worldFrom, worldTo, ignoreCostZones: false);
+
+    public Vector3[] FindWorldRoute(int uiMap, bool startIndoors, Vector3 worldFrom, Vector3 worldTo, bool ignoreCostZones)
     {
         long timestamp = Stopwatch.GetTimestamp();
 
@@ -109,11 +112,34 @@ public sealed class LocalPathingApi : IPPather
         // endpoints.
         lock (searchLock)
         {
-            service.SetLocations(
-                service.ToWorldZ(uiMap, worldFrom.X, worldFrom.Y, worldFrom.Z, startIndoors),
-                service.ToWorldZ(uiMap, worldTo.X, worldTo.Y, worldTo.Z));
+            service.IgnoreCostZones = ignoreCostZones;
+            try
+            {
+                if (service.Engine == PathingEngine.Navmesh)
+                {
+                    int mapId = service.GetMapId(uiMap);
+                    if (mapId < 0)
+                    {
+                        return Array.Empty<Vector3>();
+                    }
+                    service.SetLocations(
+                        new Vector4(worldFrom, mapId),
+                        new Vector4(worldTo, mapId),
+                        startIndoors);
+                }
+                else
+                {
+                    service.SetLocations(
+                        service.ToWorldZ(uiMap, worldFrom.X, worldFrom.Y, worldFrom.Z, startIndoors),
+                        service.ToWorldZ(uiMap, worldTo.X, worldTo.Y, worldTo.Z));
+                }
 
-            path = service.DoSearch(searchStrategy);
+                path = service.DoSearch(searchStrategy);
+            }
+            finally
+            {
+                service.IgnoreCostZones = false;
+            }
         }
 
         if (path == null)

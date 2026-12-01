@@ -89,6 +89,9 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
     private int searchCount;
     private int searchIndex;
     private int sellNothingCount;
+    private static int noNpcMapId = -1;
+    private static DateTime noNpcUntilUtc = DateTime.MinValue;
+    private static int noNpcMoneySnapshot = -1;
 
     #region IRouteProvider
 
@@ -148,6 +151,7 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
         this.gossipReader = gossipReader;
 
         this.navigation = navigation;
+        navigation.SparseWaypoints = true;
         navigation.OnDestinationReached += Navigation_OnDestinationReached;
         navigation.OnWayPointReached += Navigation_OnWayPointReached;
         navigation.OnNoPathFound += Navigation_OnNoPathFound;
@@ -227,6 +231,10 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
     /// </summary>
     public override bool CanRun() =>
         key.CanRun() &&
+        !(npcFlag == NpcFlags.Repair && playerReader.Money.Value < 12 && !bagReader.AnyGreyItem()) &&
+        !(playerReader.UIMapId.Value == noNpcMapId &&
+          DateTime.UtcNow < noNpcUntilUtc &&
+          !(npcFlag == NpcFlags.Repair && (playerReader.Money.Value > noNpcMoneySnapshot + 8 || bagReader.AnyGreyItem()))) &&
         (npcFlag != NpcFlags.ClassTrainer ||
          (key.TrainAll ? trainerPlanner.CanVisitAll : trainerPlanner.CanVisit));
 
@@ -247,6 +255,9 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
     {
         if (tryFindClosestNPC && !TryAutoSelectNPCAndSetPath())
         {
+            key.SetClicked();
+            noNpcMapId = playerReader.UIMapId.Value;
+            noNpcUntilUtc = DateTime.UtcNow.AddMinutes(3);
             pathState = PathState.Finished;
             LogWarn("No NPC with the criteria!");
 
@@ -305,8 +316,12 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
 
     private void SetClosestWaypoint()
     {
-        Span<Vector3> path = stackalloc Vector3[key.Path.Length];
-        key.Path.CopyTo(path);
+        Vector3[] src = key.Path;
+        if (src == null || src.Length == 0)
+            return;
+
+        Span<Vector3> path = stackalloc Vector3[src.Length];
+        src.CopyTo(path);
 
         bool isWorldCoords = IsWorldCoords(path);
 
@@ -370,7 +385,7 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
 
     private void UpdateClosestNPC(NpcFlags npcFlag)
     {
-        if (searchResult.Length == 0 || searchCount == 0)
+        if (searchResult.Length == 0 || searchCount == 0 || searchIndex < 0 || searchIndex >= searchResult.Length)
             return;
 
         npc = searchResult[searchIndex].Creature;
@@ -412,23 +427,46 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
         input.PressClearTarget();
         wait.Update();
 
+        if (npcFlag == NpcFlags.QuestGiver)
+        {
+            HandleQuestGiverInteraction();
+            return;
+        }
+
         if (tryFindClosestNPC && npc != default)
         {
-            execGameCommand.Run($"/target {npc.Name}");
-            wait.Update();
+            // Zero-chat-command policy (fafa 2026-11-27): do not send /target; rely on SoftInteract/cursor.
+            LogDebug($"Approaching closest NPC {npc.Name} without chat /target.");
         }
 
         bool hasTarget = bits.Target();
 
-        if (bits.SoftInteract() &&
-            !bits.SoftInteract_Hostile())
+        if (!hasTarget)
         {
-            input.PressInteract();
-            wait.Update();
+            int expectedId = npc != default ? npc.Entry : 0;
+            bool MatchesNpcSoft() =>
+                bits.SoftInteract() &&
+                !bits.SoftInteract_Hostile() &&
+                (expectedId == 0 || playerReader.SoftInteract_Id == expectedId);
 
-            LogWarn($"Soft Interact found NPC with id {playerReader.SoftInteract_Id}");
+            bool foundSoft = MatchesNpcSoft();
+            for (int step = 0; !foundSoft && step < 18 && !token.IsCancellationRequested; step++)
+            {
+                input.PressFixed(input.TurnLeftKey, 150, token);
+                wait.Fixed(150);
+                wait.Update();
+                foundSoft = MatchesNpcSoft();
+            }
 
-            hasTarget = MoveToTargetAndReached();
+            if (bits.SoftInteract() && !bits.SoftInteract_Hostile())
+            {
+                input.PressInteract();
+                wait.Update();
+
+                LogWarn($"Soft Interact found NPC with id {playerReader.SoftInteract_Id}");
+
+                hasTarget = MoveToTargetAndReached();
+            }
         }
 
         if (!hasTarget && !input.KeyboardOnly)
@@ -495,13 +533,20 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
 
         if (merchantResult != MerchantResult.Success)
         {
-            // Only the success path used to clean up, so a failed interaction walked away
-            // still targeting the NPC. Observed: a vendor whose window had in fact opened
-            // and sold, was toggled shut by the second interact, timed out, and stayed
-            // targeted for minutes while FollowRouteGoal tab-hunted around it.
-            input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
+            // Only press Escape if MerchantFrame/TrainerFrame is actually open;
+            // unconditional Escape opens Game Menu (MenuOpen) when no NPC window is open.
+            if (bits.MerchantFrameShown() || bits.TrainerFrameShown())
+            {
+                input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
+            }
             input.PressClearTarget();
             wait.Update();
+            if (npcFlag == NpcFlags.Repair)
+            {
+                key.SetClicked();
+                noNpcMapId = playerReader.UIMapId.Value;
+                noNpcUntilUtc = DateTime.UtcNow.AddMinutes(2);
+            }
             return;
         }
 
@@ -509,9 +554,30 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
         // MailGoal uses this to know it can run. Training moves no items and costs
         // rather than earns, so it is not what MailGoal is waiting for.
         if (!training)
+        {
             sessionStat.OnVendored();
+            // Allow SellJunk.lua post-sell AutoRepair timer (0.25s) to finish before closing MerchantFrame.
+            if (bits.MerchantFrameShown())
+            {
+                wait.Fixed(550);
+                wait.Update();
+            }
+            if (npcFlag == NpcFlags.Repair && bits.Items_Broken())
+            {
+                key.SetClicked();
+                noNpcMapId = playerReader.UIMapId.Value;
+                noNpcMoneySnapshot = playerReader.Money.Value;
+                noNpcUntilUtc = DateTime.UtcNow.AddMinutes(3);
+                LogWarn($"Repair finished with money={playerReader.Money.Value}c but still broken (insufficient copper for remaining piece); cooling down 3m so bot can grind more copper.");
+            }
+        }
 
-        input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
+        // Do not send Escape unconditionally here: DataToColor AutoQuest already closes
+        // QuestFrame/GossipFrame on completion, so an extra Escape opens Game Menu (MenuOpen).
+        if (bits.MerchantFrameShown() || bits.TrainerFrameShown())
+        {
+            input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
+        }
         input.PressClearTarget();
         wait.Update();
 
@@ -562,6 +628,75 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
         return bits.Target() && playerReader.MinRangeZero();
     }
 
+    /// <summary>
+    /// Interacts with a friendly QuestGiver using SoftInteract + Interact key (zero /target or /run chat commands).
+    /// When PathFilename ends with _&lt;npcId&gt;.json (e.g. Coldridge_Felix_8416.json), rotates until SoftInteract_Id
+    /// matches that exact NPC so adjacent trainers/vendors in crowded halls are never clicked by mistake.
+    /// </summary>
+    private void HandleQuestGiverInteraction()
+    {
+        int expectedNpcId = ParseTrailingNpcId(key.PathFilename);
+        Log($"QuestGiver reached ({key.Name}, expectedNpcId={expectedNpcId}); scanning SoftInteract without chat commands.");
+
+        bool MatchesSoft() =>
+            bits.SoftInteract() &&
+            !bits.SoftInteract_Hostile() &&
+            (expectedNpcId == 0 || playerReader.SoftInteract_Id == expectedNpcId);
+
+        bool foundSoft = MatchesSoft();
+        for (int step = 0; !foundSoft && step < 18 && !token.IsCancellationRequested; step++)
+        {
+            input.PressFixed(input.TurnLeftKey, 150, token);
+            wait.Fixed(150);
+            wait.Update();
+            foundSoft = MatchesSoft();
+        }
+
+        Log($"QuestGiver SoftInteract={foundSoft} id={playerReader.SoftInteract_Id} (expected={expectedNpcId}); pressing Interact (1st pass).");
+        input.PressInteract();
+        wait.Fixed(2400);
+        wait.Update();
+
+        // Second pass: follow-up quest or ClassTrainer training after quest turn-in.
+        Log($"QuestGiver pressing Interact (2nd pass for follow-up quest / trainer).");
+        input.PressInteract();
+        wait.Fixed(3500);
+        wait.Update();
+
+        // Third pass: if NPC offers a second follow-up quest (e.g. Talin Keeneye Q234 + Q183) or trainer gossip.
+        if (!bits.TrainerFrameShown())
+        {
+            Log($"QuestGiver pressing Interact (3rd pass for additional follow-up quest).");
+            input.PressInteract();
+            wait.Fixed(2200);
+            wait.Update();
+        }
+
+        // Do not send Escape unconditionally here: DataToColor AutoQuest already closes
+        // QuestFrame/GossipFrame on completion, so an extra Escape opens Game Menu (MenuOpen).
+        if (bits.MerchantFrameShown() || bits.TrainerFrameShown())
+        {
+            input.PressRandom(ConsoleKey.Escape, InputDuration.DefaultPress);
+        }
+        input.PressClearTarget();
+        wait.Update();
+
+        key.SetClicked();
+        pathState = PathState.Finished;
+        Log($"QuestGiver interaction completed ({key.Name}).");
+    }
+
+    private static int ParseTrailingNpcId(string pathFilename)
+    {
+        if (string.IsNullOrEmpty(pathFilename))
+            return 0;
+        string stem = System.IO.Path.GetFileNameWithoutExtension(pathFilename);
+        int idx = stem.LastIndexOf('_');
+        if (idx >= 0 && idx + 1 < stem.Length && int.TryParse(stem.AsSpan(idx + 1), out int id) && id > 0)
+            return id;
+        return 0;
+    }
+
     private void MountIfPossible()
     {
         float totalDistance = VectorExt.TotalDistance<Vector3>(navigation.TotalRoute, VectorExt.WorldDistanceXY);
@@ -586,11 +721,11 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
         // missed it every time and burned the whole timeout, then the second wait found
         // the end value already sitting there - two waits, one of them always wasted.
         float e = wait.Until(TIMEOUT,
-            () => gossipReader.GossipEnd() || gossipReader.MerchantWindowOpened());
+            () => gossipReader.GossipEnd() || gossipReader.MerchantWindowOpened() || bits.MerchantFrameShown());
 
-        if (gossipReader.MerchantWindowOpened())
+        if (gossipReader.MerchantWindowOpened() || bits.MerchantFrameShown())
         {
-            LogWarn($"Gossip no options! {e}ms");
+            LogWarn($"Gossip no options / merchant already open! {e}ms");
         }
         else
         {
@@ -603,8 +738,14 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
             {
                 if (gossipReader.Gossips.TryGetValue(Gossip.Vendor, out int orderNum))
                 {
-                    Log($"Picked {orderNum}th for {Gossip.Vendor.ToString()}");
-                    execGameCommand.Run($"/run SelectGossipOption({orderNum})--");
+                    // Pure-event DataToColor/SellJunk.lua GOSSIP_SHOW selects vendor gossip without /run chat commands.
+                    Log($"Waiting for pure-event vendor gossip selection ({orderNum}th option)...");
+                    e = wait.Until(TIMEOUT, () => gossipReader.MerchantWindowOpened() || bits.MerchantFrameShown());
+                    if (e < 0)
+                    {
+                        LogWarn($"Merchant window did not open after pure-event gossip wait ({e}ms)");
+                        return MerchantResult.Failed;
+                    }
                 }
                 else
                 {
@@ -914,13 +1055,14 @@ public sealed partial class AdhocNPCGoal : GoapGoal, IGoapEventListener, IRouteP
 
         // A trainer that turned out to teach nothing on the whitelist is not worth
         // walking to a second time. Empty for every other NPC type.
-        while (searchIndex < searchCount &&
+        int maxCount = Math.Min(searchCount, searchResult.Length);
+        while (searchIndex >= 0 && searchIndex < maxCount &&
             trainerPlanner.IsUseless(searchResult[searchIndex].Creature.Entry))
         {
             searchIndex++;
         }
 
-        if (searchIndex >= searchCount)
+        if (searchIndex < 0 || searchIndex >= maxCount)
         {
             pathState = PathState.Finished;
             LogWarn("No more NPC to try!");

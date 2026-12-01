@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 
 using System;
 
+using static System.Diagnostics.Stopwatch;
 using static System.MathF;
 
 namespace Core.Goals;
@@ -90,6 +91,7 @@ public sealed class ThreatFinder
                 logger.LogWarning("Dont pull non-hostile target!");
                 input.PressClearTarget();
                 wait.Update();
+                SweepTurnForAttacker();
                 return;
             }
 
@@ -101,6 +103,10 @@ public sealed class ThreatFinder
                 wait.Update();
                 return;
             }
+
+            logger.LogWarning("Target in combat with someone else; clearing and sweeping to find our attacker!");
+            input.PressClearTarget();
+            wait.Update();
         }
 
         logger.LogWarning("Possible threats {DamageTakenCount}!", combatLog.DamageTakenCount());
@@ -109,6 +115,30 @@ public sealed class ThreatFinder
         {
             UnstuckDeadSoftTargetLock();
         }
+
+        if (combatLog.DamageTakenCount() > 0 && !bits.Target())
+        {
+            SweepTurnForAttacker();
+        }
+    }
+
+    private void SweepTurnForAttacker()
+    {
+        if (!bits.Combat())
+        {
+            return;
+        }
+
+        input.SetKeyState(input.TurnLeftKey, true, false);
+        try
+        {
+            wait.Fixed(280);
+        }
+        finally
+        {
+            input.SetKeyState(input.TurnLeftKey, false, false);
+        }
+        wait.Update();
     }
 
     private static void ResetCooldowns(ReadOnlySpan<KeyAction> span)
@@ -137,46 +167,57 @@ public sealed class ThreatFinder
 
         logger.LogWarning("Turn away from dead softTarget due locking current target interaction!");
 
-        float startDirection = playerReader.Direction;
+        float prevDirection = playerReader.Direction;
         float totalRotation = 0f;
+        long startedAt = GetTimestamp();
 
         ConsoleKey turnKey = Random.Shared.Next(2) == 0
             ? input.TurnLeftKey
             : input.TurnRightKey;
 
+        bool hitCap = false;
         input.SetKeyState(turnKey, true, false);
-
-        while (bits.SoftInteract() && bits.SoftInteract_Dead())
+        try
         {
-            wait.Update();
-
-            float currentDirection = playerReader.Direction;
-            float delta = Abs(currentDirection - startDirection);
-            if (delta > PI)
+            while (bits.SoftInteract() && bits.SoftInteract_Dead() && bits.Combat())
             {
-                delta = Tau - delta;
-            }
-
-            totalRotation = delta;
-
-            // Safety: if we've turned nearly 360°, soft target is everywhere - strafe instead
-            if (totalRotation >= Tau - 0.2f)
-            {
-                input.SetKeyState(turnKey, false, false);
-                logger.LogWarning("Full rotation without clearing soft target - strafe!");
-
-                KeyAction strafeAction = Random.Shared.Next(2) == 0
-                    ? input.StrafeLeft
-                    : input.StrafeRight;
-
-                input.PressFixed(strafeAction.ConsoleKey, 500, default);
                 wait.Update();
 
-                return;
+                float currentDirection = playerReader.Direction;
+                float stepDelta = Abs(currentDirection - prevDirection);
+                if (stepDelta > PI)
+                {
+                    stepDelta = Tau - stepDelta;
+                }
+                prevDirection = currentDirection;
+                totalRotation += stepDelta;
+
+                // Safety: cumulative 180deg turn or 1.4s cap prevents infinite spin over corpses
+                if (totalRotation >= PI || GetElapsedTime(startedAt).TotalMilliseconds >= 1400)
+                {
+                    hitCap = true;
+                    break;
+                }
             }
         }
+        finally
+        {
+            input.SetKeyState(turnKey, false, false);
+        }
 
-        input.SetKeyState(turnKey, false, false);
+        if (hitCap)
+        {
+            logger.LogWarning("Dead soft target did not clear within {TurnDegrees:F0}deg / 1.4s - strafe!", totalRotation * 180f / PI);
+
+            KeyAction strafeAction = Random.Shared.Next(2) == 0
+                ? input.StrafeLeft
+                : input.StrafeRight;
+
+            input.PressFixed(strafeAction.ConsoleKey, 450, default);
+            wait.Update();
+            return;
+        }
+
         if (logger.IsEnabled(LogLevel.Information))
         {
             logger.LogInformation("Cleared dead soft target after {TurnDegrees:F0} degree turn", totalRotation * 180f / PI);

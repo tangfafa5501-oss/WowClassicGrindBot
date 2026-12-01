@@ -42,6 +42,12 @@ public sealed partial class GoapAgent : IDisposable
 
     private readonly IGrindSessionHandler sessionHandler;
     private readonly StopMoving stopMoving;
+    private readonly VisualPerceptionState? vision;
+    private readonly BagReader? bagReader;
+    private readonly GoapGoal[] travelOnlyGoals;
+    private readonly GoapGoal[] travelDefenseGoals;
+    private bool lastTravelMode;
+    private bool lastTravelDefending;
 
     private readonly Thread goapThread;
     private readonly CancellationTokenSource<GoapAgent> cts;
@@ -58,7 +64,22 @@ public sealed partial class GoapAgent : IDisposable
 
     private long lastNoPlanReport;
 
-    private bool active;
+    private volatile bool active;
+
+    private void ForceReleaseMovementKeys()
+    {
+        stopMoving.Stop();
+        input.SetKeyState(input.ForwardKey, false, true);
+        input.SetKeyState(input.BackwardKey, false, true);
+        input.SetKeyState(input.TurnLeftKey, false, true);
+        input.SetKeyState(input.TurnRightKey, false, true);
+        if (input.StrafeLeft.ConsoleKey != default)
+            input.SetKeyState(input.StrafeLeft.ConsoleKey, false, true);
+        if (input.StrafeRight.ConsoleKey != default)
+            input.SetKeyState(input.StrafeRight.ConsoleKey, false, true);
+        input.Reset();
+    }
+
     public bool Active
     {
         get => active;
@@ -75,12 +96,9 @@ public sealed partial class GoapAgent : IDisposable
                 }
 
                 // Stop first: StopMoving decides which key to release from the
-                // input's own record of what is held, and Reset clears that
-                // record. Reversed, the stop reads an empty record, takes the
-                // "moving by interact key" branch and never releases the key
-                // the character is actually running on.
-                stopMoving.Stop();
-                input.Reset();
+                // input's own record of what is held, and ForceReleaseMovementKeys
+                // unconditionally sends KEYUP even when bits.Moving() was false (wedged).
+                ForceReleaseMovementKeys();
 
                 if (classConfig.Mode is Mode.AttendedGrind or Mode.Grind)
                 {
@@ -93,6 +111,7 @@ public sealed partial class GoapAgent : IDisposable
             {
                 addonReader.SessionReset();
                 SessionStat.Reset();
+                State.SoftLootAttempted.Clear();
 
                 if (CurrentGoal is IGoapEventListener listener)
                 {
@@ -142,9 +161,12 @@ public sealed partial class GoapAgent : IDisposable
         SessionStat sessionStat,
         StopMoving stopMoving,
         IGrindSessionHandler sessionHandler,
-        IEnumerable<GoapGoal> availableGoals
+        IEnumerable<GoapGoal> availableGoals,
+        VisualPerceptionState? vision = null,
+        BagReader? bagReader = null
         )
     {
+        this.bagReader = bagReader;
         this.routeInfo = routeInfo;
 
         this.cts = cts;
@@ -177,6 +199,15 @@ public sealed partial class GoapAgent : IDisposable
         this.sessionHandler = sessionHandler;
 
         this.AvailableGoals = availableGoals.OrderBy(a => a.Cost).ToArray();
+        this.vision = vision;
+        this.travelOnlyGoals = this.AvailableGoals
+            .Where(g => g is GoToPointGoal or WalkToCorpseGoal or WaitGoal)
+            .ToArray();
+        this.travelDefenseGoals = this.AvailableGoals
+            .Where(g => g is WalkToCorpseGoal or WaitGoal or BlacklistTargetGoal
+                or FleeGoal or FindThreatGoal or CombatGoal or ApproachTargetGoal
+                or ConsumeCorpseGoal or LootGoal or CorpseConsumedGoal)
+            .ToArray();
 
         combatLog.KillCredit += OnKillCredit;
         combatLog.PlayerDeath += PlayerDied;
@@ -263,6 +294,12 @@ public sealed partial class GoapAgent : IDisposable
 
             try
             {
+                if (!active)
+                {
+                    // Guaranteed same-thread cleanup after any in-flight goal/StuckDetector tick
+                    // finishes while Active was flipped false from an HTTP/UI thread.
+                    ForceReleaseMovementKeys();
+                }
                 WaitHandle.WaitAny(waitHandles);
                 sessionPauseEvent.Wait(cts.Token);
             }
@@ -284,9 +321,32 @@ public sealed partial class GoapAgent : IDisposable
     {
         UpdateWorldState();
 
+        bool travelMode = vision?.TravelMode == true;
+        bool travelDefending = travelMode &&
+            !bits.Mounted() &&
+            (bits.Combat() || State.LootableCorpseCount > 0 || State.LastCombatKillCount > 0);
+        if (travelMode != lastTravelMode || travelDefending != lastTravelDefending)
+        {
+            Plan.Clear();
+            lastTravelMode = travelMode;
+            lastTravelDefending = travelDefending;
+        }
+
+        if (travelDefending && bits.Combat() && bits.Target() && !bits.Target_Hostile())
+        {
+            input.PressClearTarget();
+        }
+
         if (Plan.Count == 0)
         {
-            Plan = GoapPlanner.Plan(AvailableGoals, WorldState, GoapPlanner.EmptyGoalState);
+            GoapGoal[] pool = !travelMode
+                ? AvailableGoals
+                : (travelDefending ? travelDefenseGoals : travelOnlyGoals);
+            Plan = GoapPlanner.Plan(pool, WorldState, GoapPlanner.EmptyGoalState);
+            if (Plan.Count == 0 && travelDefending)
+            {
+                Plan = GoapPlanner.Plan(travelOnlyGoals, WorldState, GoapPlanner.EmptyGoalState);
+            }
         }
 
         return Plan.Count > 0 ? Plan.Pop() : null;
@@ -328,6 +388,30 @@ public sealed partial class GoapAgent : IDisposable
         // walks over and swings, so every combat gated goal would sit out the first
         // seconds of a pull the pet already won. See CombatLog.PetEngaged.
         bool playerCombat = combatLog.PlayerOrPetCombat();
+
+        // WoW 12.0 / Forever CLEU-restricted fallback: when out of combat, alive, and bags not full,
+        // if WoW's native SoftTargetInteract sees an unlooted non-tagged dead hostile creature at our feet,
+        // trigger a single bounded loot attempt per GUID even if combat log missed kill credit.
+        if (!playerCombat &&
+            !b.Dead() &&
+            classConfig.Loot &&
+            (bagReader == null || !bagReader.BagsFull()) &&
+            State.LootableCorpseCount == 0 &&
+            State.LastCombatKillCount == 0 &&
+            b.SoftInteract() &&
+            b.SoftInteract_Hostile() &&
+            b.SoftInteract_Dead() &&
+            !b.SoftInteract_Tagged() &&
+            playerReader.SoftInteract_Type == GuidType.Creature &&
+            playerReader.SoftInteract_Guid > 0 &&
+            !State.RecentlyLooted.Contains(playerReader.SoftInteract_Guid) &&
+            !State.SoftLootAttempted.Contains(playerReader.SoftInteract_Guid))
+        {
+            if (State.SoftLootAttempted.Count > 200)
+                State.SoftLootAttempted.Clear();
+            State.SoftLootAttempted.Add(playerReader.SoftInteract_Guid);
+            State.LootableCorpseCount++;
+        }
 
         int data =
             (B(hasTarget) << (int)GoapKey.hastarget) |

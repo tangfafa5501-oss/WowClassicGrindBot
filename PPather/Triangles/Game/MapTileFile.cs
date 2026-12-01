@@ -56,7 +56,7 @@ internal static partial class MapTileFile // adt file
     /// </summary>
     private const string ObjectFileSuffix = "_obj0.adt";
 
-    public static MapTile Read(ArchiveSet archive, ReadOnlySpan<char> name, WMOManager wmomanager, ModelManager modelmanager)
+    public static MapTile Read(ArchiveSet archive, ReadOnlySpan<char> name, WMOManager wmomanager, ModelManager modelmanager, uint obj0Fdid = 0)
     {
         LiquidData[] LiquidDataChunk = [];
 
@@ -135,7 +135,7 @@ internal static partial class MapTileFile // adt file
         // WotLK keep the exact pre-existing path and one reader serves both
         // layouts.
         if (!haveMcin)
-            ReadObjectFile(archive, name, wmomanager, modelmanager, ref modelis, ref wmois);
+            ReadObjectFile(archive, name, obj0Fdid, wmomanager, modelmanager, ref modelis, ref wmois);
 
         // NOTE: `file`/`stream` read directly out of `buffer`, so the buffer must
         // stay rented until the MCNK pass below is done. Returning it earlier
@@ -178,18 +178,25 @@ internal static partial class MapTileFile // adt file
     /// bake does not use - <c>MPQTriangleSupplier</c> culls against instance bounds
     /// instead - so they are skipped.
     /// </summary>
-    private static void ReadObjectFile(ArchiveSet archive, ReadOnlySpan<char> name,
+    private static void ReadObjectFile(ArchiveSet archive, ReadOnlySpan<char> name, uint obj0Fdid,
         WMOManager wmomanager, ModelManager modelmanager,
         ref ModelInstance[] modelis, ref WMOInstance[] wmois)
     {
-        if (!name.EndsWith(AdtExtension, StringComparison.OrdinalIgnoreCase))
-            return;
+        string objNameStr;
+        if (obj0Fdid != 0 && archive.IsCasc)
+        {
+            objNameStr = $"{CascArchive.FdidPrefix}{obj0Fdid}";
+        }
+        else
+        {
+            if (!name.EndsWith(AdtExtension, StringComparison.OrdinalIgnoreCase))
+                return;
 
-        ReadOnlySpan<char> stem = name[..^AdtExtension.Length];
+            ReadOnlySpan<char> stem = name[..^AdtExtension.Length];
+            objNameStr = string.Concat(stem, ObjectFileSuffix);
+        }
 
-        Span<char> objName = stackalloc char[stem.Length + ObjectFileSuffix.Length];
-        stem.CopyTo(objName);
-        ObjectFileSuffix.CopyTo(objName[stem.Length..]);
+        ReadOnlySpan<char> objName = objNameStr.AsSpan();
 
         if (!archive.Exists(objName))
             return;
@@ -398,9 +405,18 @@ internal static partial class MapTileFile // adt file
         modelis = new ModelInstance[nMDX];
         for (int i = 0; i < nMDX; i++)
         {
-            int id = file.ReadInt32();
+            long entryStart = file.BaseStream.Position;
+            uint nameId = file.ReadUInt32();
 
-            string path = models[id];
+            // Peek MDDF flags at offset +34 (0x40 = mddf_entry_is_filedata_id)
+            file.BaseStream.Seek(entryStart + 34, SeekOrigin.Begin);
+            ushort flags = file.ReadUInt16();
+            file.BaseStream.Seek(entryStart + 4, SeekOrigin.Begin);
+
+            string path = (flags & 0x40) != 0
+                ? $"{CascArchive.FdidPrefix}{nameId}"
+                : models[(int)nameId];
+
             Model model = modelmanager.AddAndLoadIfNeeded(path);
             modelis[i] = new(file, model);
         }
@@ -413,9 +429,19 @@ internal static partial class MapTileFile // adt file
 
         for (int i = 0; i < nWMO; i++)
         {
-            int id = file.ReadInt32();
-            WMORoot wmo = wmomanager.AddAndLoadIfNeeded(wmos[id]);
+            long entryStart = file.BaseStream.Position;
+            uint nameId = file.ReadUInt32();
 
+            // Peek MODF flags at offset +56 (0x8 = modf_entry_is_filedata_id)
+            file.BaseStream.Seek(entryStart + 56, SeekOrigin.Begin);
+            ushort flags = file.ReadUInt16();
+            file.BaseStream.Seek(entryStart + 4, SeekOrigin.Begin);
+
+            string path = (flags & 0x8) != 0
+                ? $"{CascArchive.FdidPrefix}{nameId}"
+                : wmos[(int)nameId];
+
+            WMORoot wmo = wmomanager.AddAndLoadIfNeeded(path);
             wmois[i] = new(file, wmo);
         }
     }

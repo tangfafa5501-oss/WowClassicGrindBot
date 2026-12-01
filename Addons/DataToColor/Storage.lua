@@ -210,8 +210,8 @@ function CreatePlayerBuffList()
         DataToColor.S.playerBuffs[10] = { "Slice and Dice", [132306] = 1 }
         DataToColor.S.playerBuffs[11] = { "Stealth", [132320] = 1 }
     elseif DataToColor.C.CHARACTER_CLASS == "WARRIOR" then
-        DataToColor.S.playerBuffs[10] = { "Battle Shout", [132333] = 1 }
-        DataToColor.S.playerBuffs[11] = { "Bloodrage", [132277] = 1 }
+        DataToColor.S.playerBuffs[10] = { "Battle Shout", "战斗怒吼", [132333] = 1 }
+        DataToColor.S.playerBuffs[11] = { "Bloodrage", "血性狂暴", [132277] = 1 }
     elseif DataToColor.C.CHARACTER_CLASS == "WARLOCK" then
         DataToColor.S.playerBuffs[10] = { "Demon", [136185] = 1 }
         DataToColor.S.playerBuffs[11] = { "Soul Link", [136160] = 1 }

@@ -82,8 +82,12 @@ local UnitIsUnit = UnitIsUnit
 local UnitGUID = UnitGUID
 local UnitIsDeadOrGhost = UnitIsDeadOrGhost
 local CheckInteractDistance = CheckInteractDistance
+local _lrcIsSecret = type(_G.issecretvalue) == "function" and _G.issecretvalue or function() return false end
 local IsSpellBookItemInRange = _G.IsSpellInRange or function(index, spellBank, unit)
-  local result = C_Spell.IsSpellInRange(index, unit)
+  local ok, result = pcall(C_Spell.IsSpellInRange, index, unit)
+  if not ok or _lrcIsSecret(result) then
+    return nil
+  end
   if result == true then
     return 1
   elseif result == false then
@@ -3787,10 +3791,12 @@ local checkers_SpellWithMin = {} -- see getCheckerForSpellWithMinRange()
 local checkers_Item = setmetatable({}, {
   __index = function(t, item)
     local func = function(unit, skipInCombatCheck)
-      if not skipInCombatCheck and InCombatLockdownRestriction(unit) then
+      if InCombatLockdown() or (not skipInCombatCheck and InCombatLockdownRestriction(unit)) then
         return nil
       else
-        return C_Item.IsItemInRange(item, unit) or nil
+        local ok, r = pcall(C_Item.IsItemInRange, item, unit)
+        if not ok or _lrcIsSecret(r) then return nil end
+        return r or nil
       end
     end
     t[item] = func
@@ -3800,10 +3806,12 @@ local checkers_Item = setmetatable({}, {
 local checkers_Interact = setmetatable({}, {
   __index = function(t, index)
     local func = function(unit, skipInCombatCheck)
-      if not skipInCombatCheck and InCombatLockdownRestriction(unit) then
+      if InCombatLockdown() or (not skipInCombatCheck and InCombatLockdownRestriction(unit)) then
         return nil
       else
-        return CheckInteractDistance(unit, index) and true or false
+        local ok, r = pcall(CheckInteractDistance, unit, index)
+        if not ok or _lrcIsSecret(r) then return nil end
+        return r and true or false
       end
     end
     t[index] = func
@@ -4888,11 +4896,12 @@ function lib:updateMeasurements()
       self.lastMeasurements[key] = curr
     end
   end
-  if not InCombatLockdownRestriction(unit) then
+  if not InCombatLockdown() and not InCombatLockdownRestriction(unit) then
     for i, v in pairs(DefaultInteractList) do
       local key = "interact: " .. i
       local last = self.lastMeasurements[key]
-      local curr = CheckInteractDistance(unit, i) and true or false
+      local okC, rawC = pcall(CheckInteractDistance, unit, i)
+      local curr = (okC and not _lrcIsSecret(rawC) and rawC) and true or false
       if last == nil or last ~= curr then
         if not t then
           t = {}

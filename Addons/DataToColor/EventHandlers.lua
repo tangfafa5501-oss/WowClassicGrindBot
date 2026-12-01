@@ -6,9 +6,9 @@ local floor = math.floor
 
 local UIErrorsFrame = UIErrorsFrame
 local CombatLogGetCurrentEventInfo = CombatLogGetCurrentEventInfo
-local GetSpellInfo = GetSpellInfo
+local GetSpellInfo = DataToColor.GetSpellInfo
 local GetSpellCastTime = DataToColor.GetSpellCastTime
-local GetSpellBaseCooldown = GetSpellBaseCooldown
+local GetSpellBaseCooldown = DataToColor.GetSpellBaseCooldown
 local GetTime = GetTime
 local GetGossipOptions = DataToColor.GetGossipOptions
 local HasAction = HasAction
@@ -112,53 +112,59 @@ local specialErrorS = {}
 local errorListMessages = {}
 
 function DataToColor:RegisterEvents()
-    DataToColor:RegisterEvent("PLAYER_ENTERING_WORLD", "OnEnteringWorld")
+    DataToColor:SafeRegisterEvent("PLAYER_ENTERING_WORLD", "OnEnteringWorld")
 
-    DataToColor:RegisterEvent("UI_ERROR_MESSAGE", 'OnUIErrorMessage')
-    DataToColor:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED", 'UnfilteredCombatEvent')
-    DataToColor:RegisterEvent("UNIT_SPELLCAST_SENT", 'OnUnitSpellCastSent')
-    DataToColor:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED", 'OnUnitSpellCastSucceeded')
-    DataToColor:RegisterEvent("UNIT_SPELLCAST_FAILED", 'OnUnitSpellCastFailed')
-    DataToColor:RegisterEvent("UNIT_SPELLCAST_CHANNEL_START", 'OnUnitSpellCastChannelStart')
-    DataToColor:RegisterEvent("UNIT_SPELLCAST_CHANNEL_STOP", 'OnUnitSpellCastChannelStop')
-    --DataToColor:RegisterEvent("UNIT_SPELLCAST_FAILED_QUIET", 'OnUnitSpellCastFailed')
-    DataToColor:RegisterEvent('LOOT_READY', 'OnLootReady')
-    DataToColor:RegisterEvent('LOOT_CLOSED', 'OnLootClosed')
-    DataToColor:RegisterEvent('BAG_UPDATE', 'OnBagUpdate')
-    DataToColor:RegisterEvent('BAG_CLOSED', 'OnBagUpdate')
-    DataToColor:RegisterEvent('MERCHANT_SHOW', 'OnMerchantShow')
-    DataToColor:RegisterEvent('MERCHANT_CLOSED', 'OnMerchantClosed')
-    DataToColor:RegisterEvent('PLAYER_TARGET_CHANGED', 'OnPlayerTargetChanged')
-    DataToColor:RegisterEvent('PLAYER_EQUIPMENT_CHANGED', 'OnPlayerEquipmentChanged')
-    DataToColor:RegisterEvent('GOSSIP_SHOW', 'OnGossipShow') -- defined in Versions.lua
-    DataToColor:RegisterEvent('SPELLS_CHANGED', 'OnSpellsChanged')
-    DataToColor:RegisterEvent('ACTIONBAR_SLOT_CHANGED', 'ActionbarSlotChanged')
-    DataToColor:RegisterEvent('CORPSE_IN_RANGE', 'CorpseInRangeEvent')
-    DataToColor:RegisterEvent('CORPSE_OUT_OF_RANGE', 'CorpseOutOfRangeEvent')
-    DataToColor:RegisterEvent('CHAT_MSG_OPENING', 'ChatMessageOpeningEvent')
-    DataToColor:RegisterEvent('UNIT_PET', 'OnPetChanged')
+    DataToColor:SafeRegisterEvent("UI_ERROR_MESSAGE", 'OnUIErrorMessage')
+    -- Forever 1.60.1 (12.0 engine): CLEU is restricted to Blizzard UI (same as DBM IsRestricted / GearInsight_Forever)
+    if not DataToColor.IsForever() then
+        DataToColor:SafeRegisterEvent("COMBAT_LOG_EVENT_UNFILTERED", 'UnfilteredCombatEvent')
+    end
+    DataToColor:SafeRegisterEvent("UNIT_SPELLCAST_SENT", 'OnUnitSpellCastSent')
+    DataToColor:SafeRegisterEvent("UNIT_SPELLCAST_SUCCEEDED", 'OnUnitSpellCastSucceeded')
+    DataToColor:SafeRegisterEvent("UNIT_SPELLCAST_FAILED", 'OnUnitSpellCastFailed')
+    DataToColor:SafeRegisterEvent("UNIT_SPELLCAST_CHANNEL_START", 'OnUnitSpellCastChannelStart')
+    DataToColor:SafeRegisterEvent("UNIT_SPELLCAST_CHANNEL_STOP", 'OnUnitSpellCastChannelStop')
+    --DataToColor:SafeRegisterEvent("UNIT_SPELLCAST_FAILED_QUIET", 'OnUnitSpellCastFailed')
+    DataToColor:SafeRegisterEvent('LOOT_READY', 'OnLootReady')
+    DataToColor:SafeRegisterEvent('LOOT_CLOSED', 'OnLootClosed')
+    DataToColor:SafeRegisterEvent('BAG_UPDATE', 'OnBagUpdate')
+    DataToColor:SafeRegisterEvent('BAG_CLOSED', 'OnBagUpdate')
+    DataToColor:SafeRegisterEvent('MERCHANT_SHOW', 'OnMerchantShow')
+    DataToColor:SafeRegisterEvent('MERCHANT_CLOSED', 'OnMerchantClosed')
+    DataToColor:SafeRegisterEvent('PLAYER_TARGET_CHANGED', 'OnPlayerTargetChanged')
+    DataToColor:SafeRegisterEvent('PLAYER_EQUIPMENT_CHANGED', 'OnPlayerEquipmentChanged')
+    DataToColor:SafeRegisterEvent('GOSSIP_SHOW', 'OnGossipShow') -- defined in Versions.lua
+    DataToColor:SafeRegisterEvent('SPELLS_CHANGED', 'OnSpellsChanged')
+    DataToColor:SafeRegisterEvent('ACTIONBAR_SLOT_CHANGED', 'ActionbarSlotChanged')
+    DataToColor:SafeRegisterEvent('CORPSE_IN_RANGE', 'CorpseInRangeEvent')
+    DataToColor:SafeRegisterEvent('CORPSE_OUT_OF_RANGE', 'CorpseOutOfRangeEvent')
+    DataToColor:SafeRegisterEvent('CHAT_MSG_OPENING', 'ChatMessageOpeningEvent')
+    DataToColor:SafeRegisterEvent('UNIT_PET', 'OnPetChanged')
 
-    DataToColor:RegisterEvent('ZONE_CHANGED', 'OnZoneChanged')
-    DataToColor:RegisterEvent('ZONE_CHANGED_INDOORS', 'OnZoneChanged')
-    DataToColor:RegisterEvent('ZONE_CHANGED_NEW_AREA', 'OnZoneChanged')
+    DataToColor:SafeRegisterEvent('ZONE_CHANGED', 'OnZoneChanged')
+    DataToColor:SafeRegisterEvent('ZONE_CHANGED_INDOORS', 'OnZoneChanged')
+    DataToColor:SafeRegisterEvent('ZONE_CHANGED_NEW_AREA', 'OnZoneChanged')
 
-    DataToColor:RegisterEvent('PLAYER_REGEN_ENABLED', 'OnLeftCombat')
+    DataToColor:SafeRegisterEvent('PLAYER_REGEN_ENABLED', 'OnLeftCombat')
+    if DataToColor.IsForever() then
+        DataToColor:SafeRegisterEvent('PLAYER_XP_UPDATE', 'OnForeverXPUpdate')
+    end
 
-    DataToColor:RegisterEvent('AUTOFOLLOW_BEGIN', 'AutoFollowBegin')
-    DataToColor:RegisterEvent('AUTOFOLLOW_END', 'AutoFollowEnd')
+    DataToColor:SafeRegisterEvent('AUTOFOLLOW_BEGIN', 'AutoFollowBegin')
+    DataToColor:SafeRegisterEvent('AUTOFOLLOW_END', 'AutoFollowEnd')
 
-    DataToColor:RegisterEvent('PLAYER_STARTED_MOVING', 'PlayerStartedMoving')
-    DataToColor:RegisterEvent('PLAYER_STOPPED_MOVING', 'PlayerStoppedMoving')
+    DataToColor:SafeRegisterEvent('PLAYER_STARTED_MOVING', 'PlayerStartedMoving')
+    DataToColor:SafeRegisterEvent('PLAYER_STOPPED_MOVING', 'PlayerStoppedMoving')
 
-    DataToColor:RegisterEvent('UPDATE_BINDINGS', 'OnBindingsChanged')
+    DataToColor:SafeRegisterEvent('UPDATE_BINDINGS', 'OnBindingsChanged')
 
-    DataToColor:RegisterEvent('CHAT_MSG_WHISPER', 'OnMessageWhisper')
-    DataToColor:RegisterEvent('CHAT_MSG_SAY', 'OnMessageSay')
-    DataToColor:RegisterEvent('CHAT_MSG_YELL', 'OnMessageYell')
-    DataToColor:RegisterEvent('CHAT_MSG_EMOTE', 'OnMessageEmote')
-    DataToColor:RegisterEvent('CHAT_MSG_TEXT_EMOTE', 'OnMessageEmote')
-    DataToColor:RegisterEvent('CHAT_MSG_PARTY', 'OnMessageParty')
-    DataToColor:RegisterEvent('CHAT_MSG_PARTY_LEADER', 'OnMessageParty')
+    DataToColor:SafeRegisterEvent('CHAT_MSG_WHISPER', 'OnMessageWhisper')
+    DataToColor:SafeRegisterEvent('CHAT_MSG_SAY', 'OnMessageSay')
+    DataToColor:SafeRegisterEvent('CHAT_MSG_YELL', 'OnMessageYell')
+    DataToColor:SafeRegisterEvent('CHAT_MSG_EMOTE', 'OnMessageEmote')
+    DataToColor:SafeRegisterEvent('CHAT_MSG_TEXT_EMOTE', 'OnMessageEmote')
+    DataToColor:SafeRegisterEvent('CHAT_MSG_PARTY', 'OnMessageParty')
+    DataToColor:SafeRegisterEvent('CHAT_MSG_PARTY_LEADER', 'OnMessageParty')
 
     -- allows to use the addon with older client version
     DataToColor:SafeRegisterEvent("PLAYER_SOFT_INTERACT_CHANGED", "OnPlayerSoftInteractChanged")
@@ -173,9 +179,9 @@ function DataToColor:RegisterEvents()
     -- WOW_PROJECT_ID and WOW_PROJECT_CLASSIC are nil, so a raw `==` compare is
     -- nil == nil and these vanilla-only handlers would register there too.
     if DataToColor.IsClassic() then
-        DataToColor:RegisterEvent('UNIT_SPELLCAST_START', 'SoM_OnCastStart')
-        DataToColor:RegisterEvent('UNIT_SPELLCAST_SUCCEEDED', 'SoM_OnCastSuccess')
-        DataToColor:RegisterEvent('UNIT_SPELLCAST_FAILED', 'SoM_OnCastFailed')
+        DataToColor:SafeRegisterEvent('UNIT_SPELLCAST_START', 'SoM_OnCastStart')
+        DataToColor:SafeRegisterEvent('UNIT_SPELLCAST_SUCCEEDED', 'SoM_OnCastSuccess')
+        DataToColor:SafeRegisterEvent('UNIT_SPELLCAST_FAILED', 'SoM_OnCastFailed')
     end
 
     -- Shapeshift form cache invalidation
@@ -185,48 +191,48 @@ function DataToColor:RegisterEvents()
     ---------------------------------------------------------------------------
     -- BitCache events (centralized here to avoid AceEvent overwrites)
     ---------------------------------------------------------------------------
-    DataToColor:RegisterEvent('UNIT_TARGET', 'OnUnitTarget_BitCache')
-    DataToColor:RegisterEvent('UPDATE_MOUSEOVER_UNIT', 'OnMouseoverChanged_BitCache')
+    DataToColor:SafeRegisterEvent('UNIT_TARGET', 'OnUnitTarget_BitCache')
+    DataToColor:SafeRegisterEvent('UPDATE_MOUSEOVER_UNIT', 'OnMouseoverChanged_BitCache')
     DataToColor:SafeRegisterEvent('PLAYER_FOCUS_CHANGED', 'OnFocusChanged_BitCache')
-    DataToColor:RegisterEvent('PLAYER_REGEN_DISABLED', 'OnEnteredCombat')
-    DataToColor:RegisterEvent('UNIT_FLAGS', 'OnUnitFlags_BitCache')
-    DataToColor:RegisterEvent('GROUP_ROSTER_UPDATE', 'OnGroupRosterUpdate_BitCache')
-    DataToColor:RegisterEvent('PLAYER_DEAD', 'OnPlayerDead_BitCache')
-    DataToColor:RegisterEvent('PLAYER_ALIVE', 'OnPlayerAlive_BitCache')
-    DataToColor:RegisterEvent('PLAYER_UNGHOST', 'OnPlayerUnghost_BitCache')
-    DataToColor:RegisterEvent('UNIT_HEALTH', 'OnUnitHealth_BitCache')
-    DataToColor:RegisterEvent('PET_BAR_UPDATE', 'OnPetBarUpdate_BitCache')
-    DataToColor:RegisterEvent('PLAYER_MOUNT_DISPLAY_CHANGED', 'OnMountChanged_BitCache')
-    DataToColor:RegisterEvent('PLAYER_CONTROL_GAINED', 'OnControlChanged_BitCache')
-    DataToColor:RegisterEvent('PLAYER_CONTROL_LOST', 'OnControlChanged_BitCache')
-    DataToColor:RegisterEvent('UPDATE_STEALTH', 'OnStealthChanged_BitCache')
-    DataToColor:RegisterEvent('UNIT_INVENTORY_CHANGED', 'OnInventoryChanged_BitCache')
-    DataToColor:RegisterEvent('UPDATE_INVENTORY_DURABILITY', 'OnDurabilityChanged_BitCache')
-    DataToColor:RegisterEvent('CHARACTER_POINTS_CHANGED', 'OnTalentChanged_BitCache')
+    DataToColor:SafeRegisterEvent('PLAYER_REGEN_DISABLED', 'OnEnteredCombat')
+    DataToColor:SafeRegisterEvent('UNIT_FLAGS', 'OnUnitFlags_BitCache')
+    DataToColor:SafeRegisterEvent('GROUP_ROSTER_UPDATE', 'OnGroupRosterUpdate_BitCache')
+    DataToColor:SafeRegisterEvent('PLAYER_DEAD', 'OnPlayerDead_BitCache')
+    DataToColor:SafeRegisterEvent('PLAYER_ALIVE', 'OnPlayerAlive_BitCache')
+    DataToColor:SafeRegisterEvent('PLAYER_UNGHOST', 'OnPlayerUnghost_BitCache')
+    DataToColor:SafeRegisterEvent('UNIT_HEALTH', 'OnUnitHealth_BitCache')
+    DataToColor:SafeRegisterEvent('PET_BAR_UPDATE', 'OnPetBarUpdate_BitCache')
+    DataToColor:SafeRegisterEvent('PLAYER_MOUNT_DISPLAY_CHANGED', 'OnMountChanged_BitCache')
+    DataToColor:SafeRegisterEvent('PLAYER_CONTROL_GAINED', 'OnControlChanged_BitCache')
+    DataToColor:SafeRegisterEvent('PLAYER_CONTROL_LOST', 'OnControlChanged_BitCache')
+    DataToColor:SafeRegisterEvent('UPDATE_STEALTH', 'OnStealthChanged_BitCache')
+    DataToColor:SafeRegisterEvent('UNIT_INVENTORY_CHANGED', 'OnInventoryChanged_BitCache')
+    DataToColor:SafeRegisterEvent('UPDATE_INVENTORY_DURABILITY', 'OnDurabilityChanged_BitCache')
+    DataToColor:SafeRegisterEvent('CHARACTER_POINTS_CHANGED', 'OnTalentChanged_BitCache')
     DataToColor:SafeRegisterEvent('PLAYER_TALENT_UPDATE', 'OnTalentChanged_BitCache')
-    DataToColor:RegisterEvent('START_AUTOREPEAT_SPELL', 'OnSpellStateChanged_BitCache')
-    DataToColor:RegisterEvent('STOP_AUTOREPEAT_SPELL', 'OnSpellStateChanged_BitCache')
-    DataToColor:RegisterEvent('CURRENT_SPELL_CAST_CHANGED', 'OnSpellStateChanged_BitCache')
-    DataToColor:RegisterEvent('MIRROR_TIMER_START', 'OnMirrorTimer_BitCache')
-    DataToColor:RegisterEvent('MIRROR_TIMER_STOP', 'OnMirrorTimer_BitCache')
-    DataToColor:RegisterEvent('LOOT_OPENED', 'OnLootOpened_BitCache')
-    DataToColor:RegisterEvent('MAIL_SHOW', 'OnMailShow_BitCache')
-    DataToColor:RegisterEvent('MAIL_CLOSED', 'OnMailClosed_BitCache')
-    DataToColor:RegisterEvent('TRAINER_SHOW', 'OnTrainerShow_BitCache')
-    DataToColor:RegisterEvent('TRAINER_CLOSED', 'OnTrainerClosed_BitCache')
-    DataToColor:RegisterEvent('BAG_OPEN', 'OnBagOpen_BitCache')
+    DataToColor:SafeRegisterEvent('START_AUTOREPEAT_SPELL', 'OnSpellStateChanged_BitCache')
+    DataToColor:SafeRegisterEvent('STOP_AUTOREPEAT_SPELL', 'OnSpellStateChanged_BitCache')
+    DataToColor:SafeRegisterEvent('CURRENT_SPELL_CAST_CHANGED', 'OnSpellStateChanged_BitCache')
+    DataToColor:SafeRegisterEvent('MIRROR_TIMER_START', 'OnMirrorTimer_BitCache')
+    DataToColor:SafeRegisterEvent('MIRROR_TIMER_STOP', 'OnMirrorTimer_BitCache')
+    DataToColor:SafeRegisterEvent('LOOT_OPENED', 'OnLootOpened_BitCache')
+    DataToColor:SafeRegisterEvent('MAIL_SHOW', 'OnMailShow_BitCache')
+    DataToColor:SafeRegisterEvent('MAIL_CLOSED', 'OnMailClosed_BitCache')
+    DataToColor:SafeRegisterEvent('TRAINER_SHOW', 'OnTrainerShow_BitCache')
+    DataToColor:SafeRegisterEvent('TRAINER_CLOSED', 'OnTrainerClosed_BitCache')
+    DataToColor:SafeRegisterEvent('BAG_OPEN', 'OnBagOpen_BitCache')
 
     ---------------------------------------------------------------------------
     -- Action cache events (invalidate isActionUseable / isCurrentAction)
     ---------------------------------------------------------------------------
-    DataToColor:RegisterEvent('ACTIONBAR_UPDATE_USABLE', 'OnActionbarUsabilityChanged')
-    DataToColor:RegisterEvent('ACTIONBAR_UPDATE_COOLDOWN', 'OnActionbarUsabilityChanged')
-    DataToColor:RegisterEvent('SPELL_UPDATE_USABLE', 'OnActionbarUsabilityChanged')
-    DataToColor:RegisterEvent('UNIT_POWER_UPDATE', 'OnUnitPowerUpdate_ActionCache')
+    DataToColor:SafeRegisterEvent('ACTIONBAR_UPDATE_USABLE', 'OnActionbarUsabilityChanged')
+    DataToColor:SafeRegisterEvent('ACTIONBAR_UPDATE_COOLDOWN', 'OnActionbarUsabilityChanged')
+    DataToColor:SafeRegisterEvent('SPELL_UPDATE_USABLE', 'OnActionbarUsabilityChanged')
+    DataToColor:SafeRegisterEvent('UNIT_POWER_UPDATE', 'OnUnitPowerUpdate_ActionCache')
 
     -- Classic-only events
     if DataToColor:IsClassicPreCata() then
-        DataToColor:RegisterEvent('UNIT_HAPPINESS', 'OnPetHappiness_BitCache')
+        DataToColor:SafeRegisterEvent('UNIT_HAPPINESS', 'OnPetHappiness_BitCache')
     end
 end
 
@@ -398,8 +404,24 @@ local unitDied = {
     UNIT_DIED = true
 }
 
+local cleuFired = false
+
 function DataToColor:OnCombatEvent(...)
+    cleuFired = true
     local _, subEvent, _, sourceGUID, sourceName, sourceFlags, _, destGUID, destName, destFlags, _, spellId, spellName, _ = ...
+    -- Forever 1.60.1: judge each field on its own (DBM style) instead of dropping the whole row
+    -- when any single field is secret. Only an unreadable event name makes the row useless.
+    local IsSecret = DataToColor.IsSecret
+    if subEvent == nil or IsSecret(subEvent) then
+        return
+    end
+    if sourceGUID == nil or IsSecret(sourceGUID) then sourceGUID = "" end
+    if destGUID == nil or IsSecret(destGUID) then destGUID = "" end
+    if IsSecret(sourceName) then sourceName = nil end
+    if IsSecret(destName) then destName = nil end
+    if sourceFlags == nil or IsSecret(sourceFlags) then sourceFlags = 0 end
+    if destFlags == nil or IsSecret(destFlags) then destFlags = 0 end
+    if IsSecret(spellId) then spellId = 0 end
     --print(...)
 
     if (playerDamageTakenEvents[subEvent] or playerDamageMiss[subEvent]) and
@@ -465,7 +487,8 @@ function DataToColor:OnCombatEvent(...)
             if playerSpellFailed[subEvent] then
                 --local lastCastEvent = DataToColor.lastCastEvent
                 local failedMessage = select(15, ...)
-                DataToColor.lastCastEvent = errorListMessages[failedMessage] or 0
+                if DataToColor.IsSecret(failedMessage) then failedMessage = nil end
+                DataToColor.lastCastEvent = (failedMessage and errorListMessages[failedMessage]) or 0
                 DataToColor.uiErrorMessage = DataToColor.lastCastEvent
                 DataToColor.uiErrorMessageTime = DataToColor.globalTime
                 PushCastEvent(spellId, DataToColor.lastCastEvent)
@@ -510,7 +533,7 @@ function DataToColor:OnCombatEvent(...)
         end
 
         -- matches SWING_ RANGE_ SPELL_ but not SPELL_PERIODIC
-        if playerDamageDone[subEvent] or playerDamageMiss[subEvent] then
+        if (playerDamageDone[subEvent] or playerDamageMiss[subEvent]) and destGUID ~= "" then
             --DataToColor:Print(subEvent, " ", destGUID)
 
             local targetGuid = UnitGUID(DataToColor.C.unitTarget)
@@ -527,20 +550,23 @@ function DataToColor:OnCombatEvent(...)
                 if type(missType) == "boolean" then -- some spells has 3 args like Charge Stun
                     missType = select(-3, ...)
                 end
-                DataToColor.CombatMissTypeQueue:push(miss_type[missType])
+                if not DataToColor.IsSecret(missType) and missType ~= nil then
+                    DataToColor.CombatMissTypeQueue:push(miss_type[missType])
+                end
                 --DataToColor:Print(subEvent, " ", missType, " ", miss_type[missType])
             end
         end
 
         if playerMeleeSwing[subEvent] then
             local _, _, _, _, _, _, _, _, _, isOffHand = select(12, ...)
+            if DataToColor.IsSecret(isOffHand) then isOffHand = false end
             if not isOffHand then
                 --DataToColor:Print("Normal Main Hand Melee Swing detected")
                 DataToColor.lastMainHandMeleeSwing = DataToColor.globalTime
             end
         end
 
-        if playerSummon[subEvent] then
+        if playerSummon[subEvent] and destGUID ~= "" then
             local guid = DataToColor:getGuidFromUUID(destGUID)
             DataToColor.playerPetSummons[guid] = true
             DataToColor.playerPetSummons[destGUID] = true
@@ -550,7 +576,7 @@ function DataToColor:OnCombatEvent(...)
 
     -- Track when hostile NPCs summon creatures (totems, pets, etc.)
     -- Method 1: SPELL_SUMMON from hostile NPC (works in some client versions)
-    if playerSummon[subEvent] and
+    if playerSummon[subEvent] and destGUID ~= "" and
         band(sourceFlags, COMBATLOG_OBJECT_REACTION_HOSTILE) > 0 and
         band(sourceFlags, COMBATLOG_OBJECT_TYPE_NPC) > 0 then
         -- destGUID is the summoned creature (totem), destName from destructuring
@@ -563,7 +589,7 @@ function DataToColor:OnCombatEvent(...)
 
     -- Method 2: SPELL_AURA_APPLIED from hostile Guardian to player (Classic 1.14.x)
     -- In Classic, NPC totems appear as "Guardian" type (0x2000) and apply auras to the player
-    if auraApplied[subEvent] and
+    if auraApplied[subEvent] and sourceGUID ~= "" and
         band(sourceFlags, COMBATLOG_OBJECT_REACTION_HOSTILE) > 0 and
         band(sourceFlags, COMBATLOG_OBJECT_TYPE_GUARDIAN) > 0 and
         destGUID == DataToColor.playerGUID then
@@ -582,7 +608,7 @@ function DataToColor:OnCombatEvent(...)
     -- its damage used to be dropped here.
     if sourceGUID == DataToColor.petGUID or
         DataToColor.playerPetSummons[sourceGUID] then
-        if playerDamageDone[subEvent] then
+        if playerDamageDone[subEvent] and destGUID ~= "" then
             -- Same kill credit rule as the player's own damage above. Without it a
             -- mob the pet killed on its own is never queued by unitDied, so the
             -- corpse is never reported as lootable.
@@ -596,11 +622,15 @@ function DataToColor:OnCombatEvent(...)
         end
     end
 
-    if unitDied[subEvent] then
+    if unitDied[subEvent] and destGUID ~= "" then
         if band(destFlags, COMBATLOG_OBJECT_TYPE_NPC) > 0 and DataToColor.eligibleKillCredit[destGUID] then
-            DataToColor.CombatCreatureDiedQueue:push(DataToColor:getGuidFromUUID(destGUID))
-            DataToColor.lastLoot = DataToColor.C.Loot.Corpse
-            DataToColor.sessionKillCount = DataToColor.sessionKillCount + 1
+            if DataToColor.ForeverReportKill then
+                DataToColor:ForeverReportKill(DataToColor:getGuidFromUUID(destGUID), true)
+            else
+                DataToColor.CombatCreatureDiedQueue:push(DataToColor:getGuidFromUUID(destGUID))
+                DataToColor.lastLoot = DataToColor.C.Loot.Corpse
+                DataToColor.sessionKillCount = DataToColor.sessionKillCount + 1
+            end
             --DataToColor:Print(subEvent, " ", destGUID, " ", DataToColor:getGuidFromUUID(destGUID))
             DataToColor.eligibleKillCredit[destGUID] = nil
         elseif destGUID == DataToColor.playerGUID then
@@ -652,11 +682,20 @@ function DataToColor:OnUnitSpellCastSent(...)
     PushCastEvent(spellId, EVENT_CODE_CAST_SENT)
 end
 
+local BATTLE_SHOUT_IDS = {
+    [6673] = true, [5242] = true, [6192] = true,
+    [11549] = true, [11550] = true, [11551] = true, [25289] = true,
+}
+
 function DataToColor:OnUnitSpellCastSucceeded(...)
     --print(...)
     local unit = select(2, ...)
     local spellId = CastEventSpellId(...)
     if unit ~= DataToColor.C.unitPlayer then return end
+
+    if spellId and BATTLE_SHOUT_IDS[spellId] then
+        DataToColor.selfBattleShoutUntil = GetTime() + 165
+    end
 
     DataToColor.lastCastEvent = CAST_SUCCESS
     DataToColor.uiErrorMessageTime = DataToColor.globalTime
@@ -690,6 +729,9 @@ end
 function DataToColor:SoM_OnCastSuccess(event, unitTarget, castGuid, spellId)
     if unitTarget ~= DataToColor.C.unitPlayer then return end
     som_spellId = spellId or 0
+    if DataToColor.IsForever and DataToColor.IsForever() then
+        self:OnUnitSpellCastSucceeded(event, unitTarget, castGuid, spellId)
+    end
 end
 
 function DataToColor:SoM_OnCastStart(event, unitTarget, castGuid, spellId)
@@ -704,11 +746,26 @@ function DataToColor:SoM_OnCastFailed(event, unitTarget, castGuid, spellId)
 end
 
 function DataToColor:OnLootReady(autoloot)
+    if not DataToColor.lootWindowActiveForSeq then
+        DataToColor.lootWindowActiveForSeq = true
+        DataToColor.lootOpenSeq = ((DataToColor.lootOpenSeq or 0) + 1) % 16000
+        if DataToColor.lootOpenSeq == 0 then
+            DataToColor.lootOpenSeq = 1
+        end
+    end
     DataToColor.lastLoot = DataToColor.C.Loot.Ready
-    --DataToColor:Print("OnLootReady:"..DataToColor.lastLoot)
+    -- FasterLooting / SpeedyAutoLoot community pattern: immediately take all loot slots on LOOT_READY
+    if not (IsShiftKeyDown and IsShiftKeyDown()) and GetNumLootItems and LootSlot then
+        local n = GetNumLootItems() or 0
+        for i = n, 1, -1 do
+            pcall(LootSlot, i)
+            if ConfirmLootSlot then pcall(ConfirmLootSlot, i) end
+        end
+    end
 end
 
 function DataToColor:OnLootClosed(event)
+    DataToColor.lootWindowActiveForSeq = false
     DataToColor.lastLoot = DataToColor.C.Loot.Closed
     DataToColor.lastLootResetStart = DataToColor.globalTime
     --DataToColor:Print("OnLootClosed:"..DataToColor.lastLoot)
@@ -739,10 +796,12 @@ function DataToColor:OnBagUpdate(event, containerID)
 end
 
 function DataToColor:OnMerchantShow(event)
+    DataToColor.merchantOpen = true
     DataToColor.gossipQueue:push(MERCHANT_SHOW_V)
 end
 
 function DataToColor:OnMerchantClosed(event)
+    DataToColor.merchantOpen = false
     DataToColor.gossipQueue:push(MERCHANT_CLOSED_V)
 end
 
@@ -879,6 +938,7 @@ function DataToColor:OnZoneChanged(event)
 end
 
 function DataToColor:OnLeftCombat()
+    if DataToColor.SetRegenCombat then DataToColor:SetRegenCombat(false) end
     -- Update BitCache combat state (player left combat)
     if DataToColor.BitCache and DataToColor.BitCache.bits1 then
         DataToColor.BitCache.bits1.playerInCombat = false
@@ -994,29 +1054,38 @@ function DataToColor:RepairItems()
     end
 end
 
---the x and y is 0 if not dead
---runs the RetrieveCorpse() function to ressurrect
+-- Step119 (fafa 2026-12-01): industry-standard auto spirit release & safe-edge corpse recovery.
+-- Hold Shift to temporarily pause manual override; retrieves corpse right at CORPSE_IN_RANGE (~30-35 yd).
 function DataToColor:ResurrectPlayer()
-    if DataToColor.globalTime % 700 == 1 then
-        if UnitIsDeadOrGhost(DataToColor.C.unitPlayer) then
-
-            -- Accept Release Spirit immediately after dying
-            if not UnitIsGhost(DataToColor.C.unitPlayer) and UnitIsGhost(DataToColor.C.unitPlayer) ~= nil then
-                RepopMe()
-            end
-            if UnitIsGhost(DataToColor.C.unitPlayer) then
-                local cX, cY = DataToColor:GetCorpsePosition()
-                local x, y = DataToColor:GetPosition()
-                -- Waits so that we are in range of specified retrieval distance, and ensures there is no delay timer before attemtping to resurrect
-                if cX ~= 0 and cY ~= 0 and
-                    math.abs(cX - x) < CORPSE_RETRIEVAL_DISTANCE / 1000 and
-                    math.abs(cY - y) < CORPSE_RETRIEVAL_DISTANCE / 1000 and
-                    GetCorpseRecoveryDelay() == 0 then
-                    DEFAULT_CHAT_FRAME:AddMessage('Attempting to retrieve corpse')
-                    -- Accept Retrieve Corpsse when near enough
-                    RetrieveCorpse()
-                end
-            end
+    if not UnitIsDeadOrGhost("player") then
+        if DataToColor.corpseInRange ~= 0 then
+            DataToColor.corpseInRange = 0
+        end
+        return
+    end
+    if DataToColor.globalTime % 25 ~= 1 then
+        return
+    end
+    if IsShiftKeyDown and IsShiftKeyDown() then
+        return
+    end
+    -- Accept friendly resurrection popup first if present
+    if StaticPopup1 and StaticPopup1:IsShown() and
+        (StaticPopup1.which == "RESURRECT" or StaticPopup1.which == "RESURRECT_NO_SICKNESS") then
+        if AcceptResurrect then
+            pcall(AcceptResurrect)
+        end
+        return
+    end
+    if not UnitIsGhost("player") then
+        pcall(RepopMe)
+        return
+    end
+    local popupRecover = StaticPopup1 and StaticPopup1:IsShown() and StaticPopup1.which == "RECOVER_CORPSE"
+    if DataToColor.corpseInRange == 2 or popupRecover then
+        local delay = GetCorpseRecoveryDelay and (GetCorpseRecoveryDelay() or 0) or 0
+        if delay <= 0 then
+            pcall(RetrieveCorpse)
         end
     end
 end
@@ -1056,9 +1125,326 @@ function DataToColor:OnFocusChanged_BitCache(event)
     end
 end
 
+--------------------------------------------------------------------------------
+-- Forever 1.60.1 fallbacks (patterns borrowed from GearInsight_Forever / TopRowColor / DBM)
+--  * combat state: PLAYER_REGEN_DISABLED/ENABLED event state OR secret-safe API reads
+--  * kill credit: a tracked, live, attackable target that turns dead, or XP gained
+--    shortly after fighting it. Deduplicated so CLEU UNIT_DIED (when readable) and the
+--    fallbacks never double count the same corpse.
+--------------------------------------------------------------------------------
+local regenCombat = false
+local rawRegenCombat = false
+local rawRegenFired = false
+local aceRegenFired = false
+local unitCombatFired = false
+local lastUnitCombatTime = 0
+local fkTrackedPacked, fkTrackedTime = 0, 0
+local fkReported, fkReportedCount = {}, 0
+local fkLastXP, fkLastLevel = nil, nil
+
+-- Forever 1.60.1 raw event frame (same pattern as GearInsight_Forever / CombatIndicator,
+-- independent of AceEvent / IsEventSupported).
+local foreverCombatFrame = CreateFrame("Frame")
+pcall(foreverCombatFrame.RegisterEvent, foreverCombatFrame, "PLAYER_REGEN_DISABLED")
+pcall(foreverCombatFrame.RegisterEvent, foreverCombatFrame, "PLAYER_REGEN_ENABLED")
+pcall(foreverCombatFrame.RegisterEvent, foreverCombatFrame, "UNIT_COMBAT")
+foreverCombatFrame:SetScript("OnEvent", function(_, ev, unit, action)
+    if ev == "PLAYER_REGEN_DISABLED" then
+        rawRegenCombat = true
+        rawRegenFired = true
+        if DataToColor.BitCache and DataToColor.BitCache.bits1 then
+            DataToColor.BitCache.bits1.playerInCombat = true
+        end
+    elseif ev == "PLAYER_REGEN_ENABLED" then
+        rawRegenCombat = false
+        regenCombat = false
+        lastUnitCombatTime = 0
+        if DataToColor.BitCache and DataToColor.BitCache.bits1 then
+            DataToColor.BitCache.bits1.playerInCombat = false
+        end
+    elseif ev == "UNIT_COMBAT" then
+        if unit == "player" or unit == "target" then
+            unitCombatFired = true
+            lastUnitCombatTime = GetTime()
+            if unit == "target" then
+                DataToColor.lastMainHandMeleeSwing = DataToColor.globalTime
+            end
+        end
+    end
+end)
+
+local fkCombatAttackers = {}
+local fkLastAttackerPoll = 0
+local fkLastMultiRefresh = 0
+
+function DataToColor:SetRegenCombat(v)
+    regenCombat = v and true or false
+    if v then
+        aceRegenFired = true
+    else
+        rawRegenCombat = false
+        lastUnitCombatTime = 0
+        fkCombatAttackers = {}
+        fkLastMultiRefresh = 0
+    end
+end
+
+function DataToColor:PlayerInCombatSafe()
+    if regenCombat or rawRegenCombat then return true end
+    if DataToColor.SafeFlag(UnitAffectingCombat, DataToColor.C.unitPlayer) then return true end
+    if DataToColor.SafeFlag(InCombatLockdown) then return true end
+    if DataToColor.IsForever and DataToColor.IsForever() and lastUnitCombatTime > 0 then
+        if GetTime() - lastUnitCombatTime < 3.5 then
+            if DataToColor.SafeFlag(UnitExists, DataToColor.C.unitTarget) == true and
+                DataToColor.SafeFlag(UnitIsDead, DataToColor.C.unitTarget) == false and
+                DataToColor.SafeFlag(UnitCanAttack, DataToColor.C.unitPlayer, DataToColor.C.unitTarget) == true then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+local function UpdateForeverDiagTrigger()
+    local t = DataToColor.customTrigger1
+    if not t then return end
+    local okUac, rawUac = pcall(UnitAffectingCombat, DataToColor.C.unitPlayer)
+    local okIcl, rawIcl = pcall(InCombatLockdown)
+    local uacSecret = okUac and DataToColor.IsSecret(rawUac)
+    local iclSecret = okIcl and DataToColor.IsSecret(rawIcl)
+    local uacTrue = okUac and not uacSecret and (rawUac == true or rawUac == 1)
+    local iclTrue = okIcl and not iclSecret and (rawIcl == true or rawIcl == 1)
+    local targetCombat = DataToColor.SafeFlag(UnitAffectingCombat, DataToColor.C.unitTarget) == true
+    local bit14 = DataToColor.BitCache and DataToColor.BitCache.bits1 and DataToColor.BitCache.bits1.playerInCombat
+
+    -- Query.lua CustomTrigger computes t[0] + sum((t[i] or 0)^i), so bit i uses 2 (except bit 0 uses 1).
+    -- Bits 0..7: Forever combat diagnostics; Bits 8..14: 7-bit integer ThreatScore (0..127, 10 = 1.0 same-level mob).
+    t[0] = 1                                       -- bit 0 (1): new Lua loaded
+    t[1] = rawRegenFired and 2 or 0                -- bit 1 (2): raw PLAYER_REGEN_DISABLED ever fired
+    t[2] = aceRegenFired and 2 or 0                -- bit 2 (4): Ace OnEnteredCombat ever fired
+    t[3] = rawRegenCombat and 2 or 0               -- bit 3 (8): rawRegenCombat currently true
+    t[4] = uacTrue and 2 or 0                      -- bit 4 (16): UnitAffectingCombat("player") == true
+    t[5] = uacSecret and 2 or 0                    -- bit 5 (32): UnitAffectingCombat("player") is secret
+    t[6] = iclTrue and 2 or 0                      -- bit 6 (64): InCombatLockdown() == true
+    t[7] = iclSecret and 2 or 0                    -- bit 7 (128): InCombatLockdown() is secret
+end
+
+local function SetForeverThreatScore(score)
+    local t = DataToColor.customTrigger1
+    if not t then return end
+    local v = math.floor((tonumber(score) or 0) + 0.5)
+    if v < 0 then v = 0 elseif v > 127 then v = 127 end
+    for b = 0, 6 do
+        local bitSet = (math.floor(v / (2 ^ b)) % 2) == 1
+        t[8 + b] = bitSet and 2 or 0
+    end
+end
+
+local function ComputeUnitThreatWeight(u, playerLevel)
+    local mLvl = nil
+    if type(UnitLevel) == "function" then
+        local okL, rawL = pcall(UnitLevel, u)
+        if okL and type(rawL) == "number" and not DataToColor.IsSecret(rawL) then
+            mLvl = rawL
+        end
+    end
+    local w
+    if mLvl == nil then
+        w = 10.0 -- fail-safe: assume same level if unknown
+    elseif mLvl < 0 then
+        w = 30.0 -- skull / boss
+    else
+        local diff = mLvl - playerLevel
+        if diff >= 2 then
+            w = 22.0
+        elseif diff == 1 then
+            w = 15.0
+        elseif diff == 0 then
+            w = 10.0
+        elseif diff == -1 then
+            w = 6.0
+        elseif diff == -2 then
+            w = 4.0
+        else
+            w = 2.5
+        end
+    end
+    if type(UnitClassification) == "function" then
+        local okC, cls = pcall(UnitClassification, u)
+        if okC and type(cls) == "string" and not DataToColor.IsSecret(cls) then
+            if cls == "worldboss" then
+                w = w * 5.0
+            elseif cls == "elite" or cls == "rareelite" then
+                w = w * 2.5
+            end
+        end
+    end
+    return w
+end
+
+function DataToColor:ForeverReportKill(packed, confirmed)
+    if type(packed) ~= "number" or packed <= 0 then return end
+    local now = GetTime()
+    local last = fkReported[packed]
+    if last and now - last < 30 then return end
+    if fkReportedCount > 100 then
+        fkReported, fkReportedCount = {}, 0
+    end
+    fkReported[packed] = now
+    fkReportedCount = fkReportedCount + 1
+    if packed == fkTrackedPacked then
+        fkTrackedPacked, fkTrackedTime = 0, 0
+    end
+    DataToColor.CombatDamageDoneQueue:push(packed)
+    DataToColor.CombatCreatureDiedQueue:push(packed)
+    DataToColor.lastLoot = DataToColor.C.Loot.Corpse
+    DataToColor.sessionKillCount = (DataToColor.sessionKillCount or 0) + 1
+end
+
+local function ForeverPollCombatAttackers()
+    if not DataToColor:PlayerInCombatSafe() then
+        SetForeverThreatScore(0)
+        return
+    end
+    local now = GetTime()
+    if now - fkLastAttackerPoll < 0.25 then return end
+    fkLastAttackerPoll = now
+
+    local playerLevel = 1
+    if type(UnitLevel) == "function" then
+        local okPL, pl = pcall(UnitLevel, DataToColor.C.unitPlayer)
+        if okPL and type(pl) == "number" and not DataToColor.IsSecret(pl) and pl > 0 then
+            playerLevel = pl
+        end
+    end
+
+    local liveNow = {}
+    local liveCount = 0
+    local totalThreat = 0.0
+
+    local function checkUnit(u)
+        if DataToColor.SafeFlag(UnitExists, u) ~= true then return end
+        if DataToColor.SafeFlag(UnitIsPlayer, u) == true then return end
+        if DataToColor.SafeFlag(UnitCanAttack, DataToColor.C.unitPlayer, u) ~= true then return end
+        local guid = UnitGUID(u)
+        if not guid or DataToColor.IsSecret(guid) then return end
+        local packed = DataToColor:getGuidFromUUID(guid)
+        if type(packed) ~= "number" or packed <= 0 then return end
+
+        local isDead = DataToColor.SafeFlag(UnitIsDead, u)
+        if isDead == true then
+            if fkCombatAttackers[packed] then
+                fkCombatAttackers[packed] = nil
+                DataToColor:ForeverReportKill(packed, false)
+            end
+            return
+        end
+
+        if DataToColor.SafeFlag(UnitAffectingCombat, u) == true then
+            local targetingMe = DataToColor.SafeFlag(UnitIsUnit, u .. "target", DataToColor.C.unitPlayer) == true
+            local closeHostile = DataToColor.SafeFlag(CheckInteractDistance, u, 3) == true
+            local threatHigh = false
+            if type(UnitThreatSituation) == "function" then
+                local okT, ts = pcall(UnitThreatSituation, DataToColor.C.unitPlayer, u)
+                if okT and type(ts) == "number" and not DataToColor.IsSecret(ts) and ts >= 2 then
+                    threatHigh = true
+                end
+            end
+            if targetingMe or closeHostile or threatHigh then
+                if not liveNow[packed] then
+                    liveNow[packed] = true
+                    liveCount = liveCount + 1
+                    totalThreat = totalThreat + ComputeUnitThreatWeight(u, playerLevel)
+                end
+                if not fkCombatAttackers[packed] then
+                    fkCombatAttackers[packed] = true
+                    DataToColor.CombatDamageTakenQueue:push(packed)
+                end
+            end
+        end
+    end
+
+    checkUnit(DataToColor.C.unitTarget)
+    if C_NamePlate and type(C_NamePlate.GetNamePlates) == "function" then
+        local ok, plates = pcall(C_NamePlate.GetNamePlates)
+        if ok and type(plates) == "table" then
+            for _, frame in ipairs(plates) do
+                local u = frame and (frame.namePlateUnitToken or (frame.UnitFrame and frame.UnitFrame.unit))
+                if type(u) == "string" then
+                    checkUnit(u)
+                end
+            end
+        end
+    end
+
+    SetForeverThreatScore(totalThreat)
+
+    -- Self-heal C# CombatLog.DamageTaken (HashSet) if a frame was dropped or bot resumed mid-combat
+    if liveCount >= 2 and (now - fkLastMultiRefresh) >= 1.0 then
+        fkLastMultiRefresh = now
+        for packed in pairs(liveNow) do
+            DataToColor.CombatDamageTakenQueue:push(packed)
+        end
+    end
+end
+
+-- Called every frame from BitCache UpdatePolledValues (wrapped in pcall there).
+function DataToColor:ForeverKillPoll()
+    if not DataToColor.IsForever() then return end
+    UpdateForeverDiagTrigger()
+    ForeverPollCombatAttackers()
+    local unit = DataToColor.C.unitTarget
+    if DataToColor.SafeFlag(UnitExists, unit) ~= true then return end
+    local guid = UnitGUID(unit)
+    if not guid or DataToColor.IsSecret(guid) then return end
+    if DataToColor.SafeFlag(UnitIsPlayer, unit) == true then return end
+    local packed = DataToColor:getGuidFromUUID(guid)
+    if type(packed) ~= "number" or packed <= 0 then return end
+
+    local dead = DataToColor.SafeFlag(UnitIsDead, unit)
+    if dead ~= nil and DataToColor.BitCache and DataToColor.BitCache.bits1 then
+        DataToColor.BitCache.bits1.targetIsDead = dead
+    end
+
+    if dead == true then
+        if packed == fkTrackedPacked and
+            DataToColor.SafeFlag(DataToColor.UnitIsTapDenied, DataToColor, unit) ~= true then
+            DataToColor:ForeverReportKill(packed, false)
+        end
+    elseif dead == false and DataToColor.SafeFlag(UnitCanAttack, DataToColor.C.unitPlayer, unit) == true then
+        fkTrackedPacked = packed
+        fkTrackedTime = GetTime()
+    end
+end
+
+function DataToColor:OnForeverXPUpdate(event, unit)
+    if unit and unit ~= DataToColor.C.unitPlayer then return end
+    local okXP, xp = pcall(UnitXP, DataToColor.C.unitPlayer)
+    local okLv, lv = pcall(UnitLevel, DataToColor.C.unitPlayer)
+    if not okXP or DataToColor.IsSecret(xp) or type(xp) ~= "number" then return end
+    if not okLv or DataToColor.IsSecret(lv) or type(lv) ~= "number" then lv = fkLastLevel end
+    local gained = fkLastXP ~= nil and (xp > fkLastXP or (lv and fkLastLevel and lv > fkLastLevel))
+    fkLastXP, fkLastLevel = xp, lv
+    if gained and fkTrackedPacked > 0 and GetTime() - fkTrackedTime < 15 then
+        DataToColor:ForeverReportKill(fkTrackedPacked, false)
+    end
+end
+
 function DataToColor:OnEnteredCombat(event)
+    DataToColor:SetRegenCombat(true)
     if DataToColor.BitCache and DataToColor.BitCache.bits1 then
         DataToColor.BitCache.bits1.playerInCombat = true
+    end
+    -- 1.60.1 (Forever) fallback: COMBAT_LOG_EVENT_UNFILTERED may be secret/omitted,
+    -- so signal CombatDamageTakenQueue on combat entry so FindThreat / Combat goals activate.
+    if DataToColor.IsForever and DataToColor.IsForever() then
+        local targetGuid = UnitGUID(DataToColor.C.unitTarget)
+        local packed = 1
+        if targetGuid and not DataToColor.IsSecret(targetGuid) then
+            local p = DataToColor:getGuidFromUUID(targetGuid)
+            if p and p > 0 then packed = p end
+        end
+        DataToColor.CombatDamageTakenQueue:push(packed)
     end
     DataToColor:InvalidateActionUseableCache()
 end
@@ -1067,6 +1453,18 @@ function DataToColor:OnUnitFlags_BitCache(event, unit)
     if not DataToColor.BitCache or not DataToColor.BitCache.bits1 then return end
     if unit == "target" then
         DataToColor.BitCache.bits1.targetInCombat = UnitAffectingCombat(unit) or false
+        local wasDead = DataToColor.BitCache.bits1.targetIsDead
+        local isDead = UnitIsDead(unit) or false
+        DataToColor.BitCache.bits1.targetIsDead = isDead
+        if DataToColor.IsForever and DataToColor.IsForever() and isDead and not wasDead then
+            local targetGuid = UnitGUID(unit)
+            if targetGuid and not DataToColor.IsSecret(targetGuid) and not DataToColor:UnitIsTapDenied(unit) then
+                local packed = DataToColor:getGuidFromUUID(targetGuid)
+                if packed and packed > 0 and packed == fkTrackedPacked then
+                    DataToColor:ForeverReportKill(packed, false)
+                end
+            end
+        end
     elseif unit == "focus" or unit == DataToColor.C.unitFocus then
         DataToColor.BitCache.bits2.focusInCombat = UnitAffectingCombat(unit) or false
     elseif unit == "focustarget" or unit == DataToColor.C.unitFocusTarget then
@@ -1101,7 +1499,20 @@ end
 function DataToColor:OnUnitHealth_BitCache(event, unit)
     if not DataToColor.BitCache or not DataToColor.BitCache.bits1 then return end
     if unit == "target" then
-        DataToColor.BitCache.bits1.targetIsDead = UnitIsDead(unit) or false
+        local wasDead = DataToColor.BitCache.bits1.targetIsDead
+        local isDead = UnitIsDead(unit) or false
+        DataToColor.BitCache.bits1.targetIsDead = isDead
+        -- 1.60.1 (Forever) fallback: COMBAT_LOG_EVENT_UNFILTERED may be secret/omitted,
+        -- so record kill credit + corpse GUID when a live, non-tap-denied target dies.
+        if DataToColor.IsForever and DataToColor.IsForever() and isDead and not wasDead then
+            local targetGuid = UnitGUID(unit)
+            if targetGuid and not DataToColor.IsSecret(targetGuid) and not DataToColor:UnitIsTapDenied(unit) then
+                local packed = DataToColor:getGuidFromUUID(targetGuid)
+                if packed and packed > 0 and packed == fkTrackedPacked then
+                    DataToColor:ForeverReportKill(packed, false)
+                end
+            end
+        end
     elseif unit == "pet" then
         DataToColor.BitCache.updatePet()
     end
@@ -1169,6 +1580,13 @@ function DataToColor:OnMirrorTimer_BitCache(event)
 end
 
 function DataToColor:OnLootOpened_BitCache(event, autoLoot)
+    if not DataToColor.lootWindowActiveForSeq then
+        DataToColor.lootWindowActiveForSeq = true
+        DataToColor.lootOpenSeq = ((DataToColor.lootOpenSeq or 0) + 1) % 16000
+        if DataToColor.lootOpenSeq == 0 then
+            DataToColor.lootOpenSeq = 1
+        end
+    end
     if DataToColor.BitCache and DataToColor.BitCache.bits3 then
         DataToColor.BitCache.bits3.lootFrameShown = true
     end
@@ -1181,13 +1599,38 @@ function DataToColor:OnLootOpened_BitCache(event, autoLoot)
     -- Nothing then takes the items and LootGoal times out waiting for the window
     -- to close. Fixing the binding is the real answer; this keeps a misconfigured
     -- one merely slow instead of stalling the bot on every kill.
+    local function SweepLootSlots()
+        if not (DataToColor.BitCache and DataToColor.BitCache.bits3 and DataToColor.BitCache.bits3.lootFrameShown) then
+            return
+        end
+        local n = (GetNumLootItems and GetNumLootItems()) or 0
+        if n <= 0 then return end
+        for i = n, 1, -1 do
+            pcall(LootSlot, i)
+            if ConfirmLootSlot then pcall(ConfirmLootSlot, i) end
+        end
+    end
+
     if autoLoot == 1 or autoLoot == true then
+        -- Forever 1.60.1 safety sweep: even with autoLoot=true, occasionally a slot lingers open;
+        -- sweep twice, then close any unlootable duplicate Unique item at 0.85s so LootGoal never stalls 3.3s.
+        if C_Timer and C_Timer.After then
+            C_Timer.After(0.22, SweepLootSlots)
+            C_Timer.After(0.55, SweepLootSlots)
+            C_Timer.After(0.85, function()
+                if DataToColor.BitCache and DataToColor.BitCache.bits3 and DataToColor.BitCache.bits3.lootFrameShown then
+                    SweepLootSlots()
+                    if CloseLoot then pcall(CloseLoot) end
+                end
+            end)
+        end
         return
     end
 
     -- Backwards: LootSlot shifts the remaining slots down.
     for i = GetNumLootItems(), 1, -1 do
-        LootSlot(i)
+        pcall(LootSlot, i)
+        if ConfirmLootSlot then pcall(ConfirmLootSlot, i) end
     end
 end
 

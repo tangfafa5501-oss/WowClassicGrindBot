@@ -115,6 +115,18 @@ public sealed class RecordInt
         LastChanged = default;
     }
 
+    public void UpdateValue(int newValue)
+    {
+        if (Value == newValue)
+        {
+            return;
+        }
+
+        Value = newValue;
+        Changed?.Invoke();
+        UpdateTime();
+    }
+
     public void ForceUpdate(int value)
     {
         Value = value;

@@ -46,6 +46,7 @@ public static class DependencyInjection
         s.ForwardSingleton<CombatLog, IReader>();
 
         s.AddSingleton<CorpseTracker>();
+        s.AddSingleton<VisualPerceptionState>();
         s.ForwardSingleton<TextReader, IReader>();
         s.AddSingleton<TotemDetector>();
         
@@ -200,6 +201,7 @@ public static class DependencyInjection
         // Addon Components
         s.ForwardSingleton<CombatLog>(sp);
         s.ForwardSingleton<CorpseTracker>(sp);
+        s.ForwardSingleton<VisualPerceptionState>(sp);
         s.ForwardSingleton<TextReader>(sp);
         s.ForwardSingleton<TotemDetector>(sp);
         s.ForwardSingleton<EquipmentReader>(sp);
@@ -434,15 +436,26 @@ public static class DependencyInjection
             return false;
         }
 
+        if (rect.Width <= 0 || rect.Height <= 0)
+        {
+            log.LogError("WoW window rect is empty ({Rect}) for handle 0x{Handle:X}; keeping existing FrameConfig.",
+                rect, process.MainWindowHandle);
+            return false;
+        }
+
         if (!FrameConfig.IsValid(rect, installVersion))
         {
+            // Log previous config before deleting so we never crash with FileNotFoundException
+            DataFrameConfig? previousConfig = null;
+            try { previousConfig = FrameConfig.Load(); } catch { }
+
             // At this point the webpage never loads so fallback to configuration page
             FrameConfig.Delete();
 
             log.LogError("FrameConfig window rect is different then config!");
             log.LogError("FrameConfig {Rect}", rect);
             log.LogError("FrameConfig {InstallVersion}", installVersion);
-            log.LogError("FrameConfig {Config}", FrameConfig.Load());
+            log.LogError("FrameConfig {Config}", previousConfig);
 
             return false;
         }

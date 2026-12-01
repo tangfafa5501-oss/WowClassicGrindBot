@@ -1,0 +1,188 @@
+{
+  "ClassName": "Warrior",
+  "KeyboardOnly": true,
+  "NPCMaxLevels_Above": 0,
+  "NPCMaxLevels_Below": 10,
+  "IntVariables": {
+    "MIN_HP_EAT%": 70,
+    "FLEE_MOB_COUNT": 1,
+    "FLEE_HP_LOW%": 88,
+    "SPELL_BATTLE_SHOUT": [6673, 5242, 6192, 11549, 11550, 11551, 25289],
+    "SPELL_THUNDER_CLAP": [6343, 8198, 8204, 8205, 11580, 11581],
+    "SPELL_REND": [772, 6546, 6547, 6548, 11572, 11573]
+  },
+  "PathsFilenames": [
+    "1-8_DwarfGnome_Coldridge.json"
+  ],
+  "Paths": [],
+  "Flee": {
+    "Sequence": [
+      {
+        "Name": "Flee",
+        "Requirement": "ThreatScore >= 20 || (ThreatScore >= 16 && Health% < 75) || (ThreatScore >= 12 && Health% < 55) || (Health% < 40 && TargetHealth% > 20) || (Health% < 50 && TargetHealth% > 65) || TargetElite"
+      }
+    ]
+  },
+  "Wait": {
+    "Sequence": [
+      {
+        "Cost": 0.9,
+        "Name": "User",
+        "Requirement": "MenuOpen || ChatInputVisible"
+      },
+      {
+        "Cost": 19,
+        "Name": "HP regen",
+        "Requirements": [
+          "FoodCount == 0 || !Usable:Food",
+          "Health% < 70"
+        ]
+      }
+    ]
+  },
+  "Pull": {
+    "Sequence": [
+      {
+        "Name": "Charge",
+        "Key": "R",
+        "WhenUsable": true,
+        "Requirements": [
+          "Spell:100",
+          "!InMeleeRange"
+        ]
+      },
+      {
+        "Name": "Attack",
+        "Key": "1",
+        "BaseAction": true,
+        "Requirement": "!AutoAttacking",
+        "Cooldown": 1500
+      },
+      {
+        "Name": "Approach",
+        "Log": false
+      }
+    ]
+  },
+  "Combat": {
+    "Sequence": [
+      {
+        "Name": "Battle Shout",
+        "Key": "T",
+        "WhenUsable": true,
+        "Requirements": [
+          "Spell:SPELL_BATTLE_SHOUT",
+          "!Battle Shout"
+        ]
+      },
+      {
+        "Name": "Rend",
+        "Key": "3",
+        "WhenUsable": true,
+        "Requirements": [
+          "Spell:SPELL_REND",
+          "TargetHealth% > 50",
+          "!Rend"
+        ]
+      },
+      {
+        "Name": "Heroic Strike",
+        "Key": "2",
+        "WhenUsable": true,
+        "Requirements": [
+          "InMeleeRange"
+        ],
+        "Cooldown": 1500
+      },
+      {
+        "Name": "Attack",
+        "Key": "1",
+        "BaseAction": true,
+        "Requirements": [
+          "InMeleeRange",
+          "!AutoAttacking"
+        ],
+        "Cooldown": 1500
+      },
+      {
+        "Name": "Approach",
+        "Log": false
+      }
+    ]
+  },
+  "Adhoc": {
+    "Sequence": [
+      {
+        "Name": "Food",
+        "Key": "=",
+        "Requirement": "Health% < MIN_HP_EAT%",
+        "Cost": 3
+      }
+    ]
+  },
+  "NPC": {
+    "Sequence": [
+      {
+        "Name": "QuestGiver Trainer_3106",
+        "PathFilename": "Coldridge_Trainer_912.json",
+        "Requirement": "BagItem:9543:1",
+        "Cooldown": 12000,
+        "Cost": 5.2
+      },
+      {
+        "Name": "QuestGiver Talin_233",
+        "PathFilename": "Coldridge_Talin_714.json",
+        "Requirement": "BagItem:2187:1",
+        "Cooldown": 12000,
+        "Cost": 5.3
+      },
+      {
+        "Name": "QuestGiver Grelin_234",
+        "PathFilename": "Coldridge_Grelin_786.json",
+        "Requirement": "BagItem:2188:1",
+        "Cooldown": 12000,
+        "Cost": 5.4
+      },
+      {
+        "Name": "QuestGiver Sten_179",
+        "PathFilename": "Coldridge_Sten_658.json",
+        "Requirement": "BagItem:750:8",
+        "Cooldown": 10000,
+        "Cost": 5.5
+      },
+      {
+        "Name": "QuestGiver Train_Lv4",
+        "PathFilename": "Coldridge_Trainer_912.json",
+        "Requirements": [
+          "Level >= 4",
+          "Money >= 20",
+          "!Spell:100 || !Spell:SPELL_REND"
+        ],
+        "Cooldown": 30000,
+        "Cost": 5.55
+      },
+      {
+        "Name": "QuestGiver Train_BattleShout",
+        "PathFilename": "Coldridge_Trainer_912.json",
+        "Requirements": [
+          "Money >= 10",
+          "!Spell:SPELL_BATTLE_SHOUT"
+        ],
+        "Cooldown": 30000,
+        "Cost": 5.6
+      },
+      {
+        "Name": "Repair",
+        "Requirement": "Items Broken || Durability% < 50",
+        "Cooldown": 30000,
+        "Cost": 5.7
+      },
+      {
+        "Name": "Sell",
+        "Requirement": "BagFull || (BagGreyItem && BagCount >= 14)",
+        "Cooldown": 30000,
+        "Cost": 5.8
+      }
+    ]
+  }
+}

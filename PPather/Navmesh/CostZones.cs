@@ -24,22 +24,34 @@ namespace PPather.Navmesh;
 public sealed class CostZones
 {
     /// <summary>Empty set - no roads, no danger zones, every lookup neutral.</summary>
-    public static readonly CostZones Empty = new(FrozenDictionary<long, float>.Empty, FrozenSet<long>.Empty, 1f);
+    public static readonly CostZones Empty = new(
+        FrozenDictionary<long, float>.Empty,
+        FrozenDictionary<long, float>.Empty,
+        FrozenSet<long>.Empty,
+        1f);
 
-    private readonly FrozenDictionary<long, float> costByChunk;
+    /// <summary>Fine 8-yard grid for wilderness road centerlines so routes stay on paved roads and off grass/forest.</summary>
+    private const float RoadCellSize = 8f;
+
+    private readonly FrozenDictionary<long, float> roadCostByCell;
+    private readonly FrozenDictionary<long, float> dangerCostByChunk;
     private readonly FrozenSet<long> blockedChunks;
 
-    /// <summary>Cost for a chunk with nothing authored on it. See <see cref="OffRoadFactor"/>.</summary>
+    /// <summary>Cost for a wilderness cell off all authored roads. See <see cref="OffRoadFactor"/>.</summary>
     private readonly float defaultFactor;
 
-    public bool IsEmpty => costByChunk.Count == 0 && blockedChunks.Count == 0;
-    public int CostChunkCount => costByChunk.Count;
+    public bool IsEmpty => roadCostByCell.Count == 0 && dangerCostByChunk.Count == 0 && blockedChunks.Count == 0;
+    public int CostChunkCount => roadCostByCell.Count + dangerCostByChunk.Count;
     public int BlockedChunkCount => blockedChunks.Count;
 
-    private CostZones(FrozenDictionary<long, float> costByChunk, FrozenSet<long> blockedChunks,
+    private CostZones(
+        FrozenDictionary<long, float> roadCostByCell,
+        FrozenDictionary<long, float> dangerCostByChunk,
+        FrozenSet<long> blockedChunks,
         float defaultFactor)
     {
-        this.costByChunk = costByChunk;
+        this.roadCostByCell = roadCostByCell;
+        this.dangerCostByChunk = dangerCostByChunk;
         this.blockedChunks = blockedChunks;
         this.defaultFactor = defaultFactor;
     }
@@ -51,41 +63,68 @@ public sealed class CostZones
         return ((long)adtX << 24) | ((long)adtY << 16) | ((long)mcnkX << 8) | (uint)mcnkY;
     }
 
+    /// <summary>Packs fine 8-yard road grid cell coordinates into a single lookup key.</summary>
+    private static long RoadCellKey(float worldX, float worldY)
+    {
+        int cx = (int)MathF.Floor(worldX / RoadCellSize) + 100000;
+        int cy = (int)MathF.Floor(worldY / RoadCellSize) + 100000;
+        return ((long)cx << 24) | (uint)cy;
+    }
+
+    /// <summary>Major paved capital cities keep uniform street cost (1.0) so city pathfinding stays fast and unrestricted.</summary>
+    private static bool IsMajorCapitalCity(float wx, float wy)
+    {
+        // Stormwind City (incl. Stormwind Harbor), Darnassus, Ironforge, Orgrimmar, Undercity, Thunder Bluff
+        return (wx is >= -9130f and <= -8010f && wy is >= -20f and <= 1740f)
+            || (wx is >= 9520f and <= 10240f && wy is >= 1880f and <= 2950f)
+            || (wx is >= -5110f and <= -4560f && wy is >= -1510f and <= -700f)
+            || (wx is >= 1330f and <= 2280f && wy is >= -5090f and <= -3670f)
+            || (wx is >= 1230f and <= 1890f && wy is >= -90f and <= 880f)
+            || (wx is >= -1550f and <= -840f && wy is >= -530f and <= 520f);
+    }
+
     public bool IsBlocked(float worldX, float worldY)
     {
         return blockedChunks.Count != 0 && blockedChunks.Contains(ChunkKey(worldX, worldY));
     }
 
-    /// <summary>Cost multiplier for a position; 1 where nothing was authored.</summary>
+    /// <summary>Cost multiplier for a position; 1 on paved road or inside capital cities, off-road penalty in wilderness.</summary>
     public float CostFactor(float worldX, float worldY)
     {
-        if (costByChunk.Count == 0)
+        if (dangerCostByChunk.Count != 0 && dangerCostByChunk.TryGetValue(ChunkKey(worldX, worldY), out float danger))
+        {
+            return danger;
+        }
+
+        if (roadCostByCell.Count == 0 || IsMajorCapitalCity(worldX, worldY))
         {
             return 1f;
         }
 
-        return costByChunk.TryGetValue(ChunkKey(worldX, worldY), out float factor) ? factor : defaultFactor;
+        return roadCostByCell.TryGetValue(RoadCellKey(worldX, worldY), out float road) ? road : defaultFactor;
     }
 
     /// <summary>
-    /// Rasterizes roads and danger zones for one continent. Danger wins over
-    /// road where they overlap, and the strongest penalty wins where zones do.
+    /// Rasterizes roads (fine 8-yard grid) and danger zones (MCNK grid) for one continent.
+    /// Danger wins over road where they overlap, and the strongest penalty wins where zones do.
     /// </summary>
     public static CostZones Build(IEnumerable<RoadData> roads, IEnumerable<DangerZoneData> dangerZones,
         float roadFactor = DefaultRoadFactor, float roadCoreHalfWidth = DefaultRoadCoreHalfWidth)
     {
-        Dictionary<long, float> cost = [];
+        Dictionary<long, float> roadCost = [];
+        Dictionary<long, float> dangerCost = [];
         HashSet<long> blocked = [];
 
-        // A road is the 1.0 baseline and everything else is dearer by the road
-        // preference, so no chunk is ever cheaper than Detour's heuristic.
-        float offRoad = 1f / roadFactor;
+        float clampedRoad = Math.Clamp(roadFactor, 0.05f, 1.0f);
+        // A road is the 1.0 baseline and off-road grass/forest is dearer by 1/roadFactor,
+        // so no cell is ever cheaper than Detour's heuristic.
+        float offRoad = 1f / clampedRoad;
 
         foreach (RoadData road in roads)
         {
             foreach (RoadSegment segment in road.Roads)
             {
-                RasterizeRoad(segment, offRoad, cost, roadCoreHalfWidth);
+                RasterizeRoad(segment, offRoad, roadCost, roadCoreHalfWidth);
             }
         }
 
@@ -95,25 +134,28 @@ public sealed class CostZones
             {
                 RasterizeBox(circle.CenterX - circle.Radius, circle.CenterY - circle.Radius,
                     circle.CenterX + circle.Radius, circle.CenterY + circle.Radius,
-                    circle.Penalty, circle.Mode, offRoad, cost, blocked,
+                    circle.Penalty, circle.Mode, offRoad, dangerCost, blocked,
                     (x, y) => Within(x, y, circle));
             }
 
             foreach (RectangleDangerZone rect in data.Rectangles)
             {
                 RasterizeBox(rect.MinX, rect.MinY, rect.MaxX, rect.MaxY,
-                    rect.Penalty, rect.Mode, offRoad, cost, blocked, static (_, _) => true);
+                    rect.Penalty, rect.Mode, offRoad, dangerCost, blocked, static (_, _) => true);
             }
         }
 
-        return new CostZones(cost.ToFrozenDictionary(), blocked.ToFrozenSet(), offRoad);
+        return new CostZones(
+            roadCost.ToFrozenDictionary(),
+            dangerCost.ToFrozenDictionary(),
+            blocked.ToFrozenSet(),
+            offRoad);
     }
 
     /// <summary>
-    /// How much cheaper a road is than open ground. 0.6 means a road costs 60%
-    /// of what the same distance off-road costs.
+    /// How much cheaper a road is than off-road grass/forest. 0.20 means off-road costs 5x as much as road.
     /// </summary>
-    public const float DefaultRoadFactor = 0.6f;
+    public const float DefaultRoadFactor = 0.20f;
 
     /// <summary>
     /// Ceiling on an authored penalty so one zone cannot swamp the search.
@@ -213,26 +255,27 @@ public sealed class CostZones
     private static void MarkLeg(float ax, float ay, float bx, float by,
         float influence, float offRoad, Dictionary<long, float> cost, float roadCoreHalfWidth)
     {
-        float step = ChunkReader.CHUNKSIZE * 0.5f;
+        float step = RoadCellSize * 0.5f;
+        float tightInfluence = MathF.Min(influence, MathF.Max(roadCoreHalfWidth + 24f, 36f));
 
-        float minX = MathF.Min(ax, bx) - influence;
-        float maxX = MathF.Max(ax, bx) + influence;
-        float minY = MathF.Min(ay, by) - influence;
-        float maxY = MathF.Max(ay, by) + influence;
+        float minX = MathF.Min(ax, bx) - tightInfluence;
+        float maxX = MathF.Max(ax, bx) + tightInfluence;
+        float minY = MathF.Min(ay, by) - tightInfluence;
+        float maxY = MathF.Max(ay, by) + tightInfluence;
 
         for (float x = minX; x <= maxX; x += step)
         {
             for (float y = minY; y <= maxY; y += step)
             {
                 float d = MathF.Sqrt(PointToSegmentDistanceSq(x, y, ax, ay, bx, by));
-                if (d >= influence)
+                if (d >= tightInfluence)
                 {
                     continue;
                 }
 
-                float factor = RoadFactor(d, influence, offRoad, roadCoreHalfWidth);
+                float factor = RoadFactor(d, tightInfluence, offRoad, roadCoreHalfWidth);
 
-                long key = ChunkKey(x, y);
+                long key = RoadCellKey(x, y);
                 // Cheapest wins, so overlapping roads do not compound.
                 if (!cost.TryGetValue(key, out float existing) || factor < existing)
                 {

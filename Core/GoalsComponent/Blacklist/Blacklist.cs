@@ -16,6 +16,8 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
     private readonly IBlacklistSource source;
     private readonly PlayerReader playerReader;
     private readonly CombatLog combatLog;
+    private readonly VisualPerceptionState? vision;
+    private readonly AddonBits? bits;
 
     private readonly int above;
     private readonly int below;
@@ -31,11 +33,15 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
         T source,
         PlayerReader playerReader,
         CombatLog combatLog,
-        ClassConfiguration classConfig)
+        ClassConfiguration classConfig,
+        VisualPerceptionState? vision = null,
+        AddonBits? bits = null)
     {
         this.source = source;
         this.playerReader = playerReader;
         this.combatLog = combatLog;
+        this.vision = vision;
+        this.bits = bits;
 
         this.logger = logger;
         this.above = classConfig.NPCMaxLevels_Above;
@@ -115,10 +121,52 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
             return true; // ignore players and pets
         }
 
+        // Never attack mobs already tagged (grey) by another player unless they have damaged us (checked above)
+        if (!source.Unit_Dead() && source.Unit_Tagged())
+        {
+            if (lastGuid != source.UnitGuid)
+            {
+                LogTagged(logger, typeof(T), source.UnitId,
+                    source.UnitGuid, source.UnitName);
+
+                lastGuid = source.UnitGuid;
+            }
+
+            return true; // ignore tagged mobs
+        }
+
+        // Never pull a mob already in combat fighting another player while we are out of combat
+        if (!source.Unit_Dead() && bits != null && !bits.Combat() &&
+            source.UnitGuid == playerReader.TargetGuid &&
+            bits.Target_Combat() && !source.UnitTarget_PlayerOrPet())
+        {
+            if (lastGuid != source.UnitGuid)
+            {
+                LogTagged(logger, typeof(T), source.UnitId,
+                    source.UnitGuid, source.UnitName);
+                lastGuid = source.UnitGuid;
+            }
+            return true;
+        }
+
         // it is trying to kill me (only applies to NPCs now since players are handled above)
         if (source.UnitTarget_PlayerOrPet())
         {
             return false;
+        }
+
+        // Active quest target mob whitelist: skip unrelated mobs (e.g. wolves during kobold quest)
+        // while still allowing self-defense above if an unrelated mob attacks us first.
+        if (vision != null && vision.HasQuestNpcWhitelist &&
+            source.UnitId > 0 && !source.Unit_Dead() &&
+            !vision.IsQuestNpcAllowed(source.UnitId))
+        {
+            if (lastGuid != source.UnitGuid)
+            {
+                LogNotQuestTarget(logger, typeof(T), source.UnitId, source.UnitGuid, source.UnitName);
+                lastGuid = source.UnitGuid;
+            }
+            return true;
         }
 
         if (!targetMask.HasFlagF(source.UnitClassification))
@@ -260,6 +308,12 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
         Level = LogLevel.Warning,
         Message = "{type} ({id},{guid},{name}) Pet Target!")]
     static partial void LogPetTarget(ILogger logger, Type type, int id, int guid, string name);
+
+    [LoggerMessage(
+        EventId = 0069,
+        Level = LogLevel.Debug,
+        Message = "{type} ({id},{guid},{name}) skipped (not in active quest target whitelist)")]
+    static partial void LogNotQuestTarget(ILogger logger, Type type, int id, int guid, string name);
 
     #endregion
 }

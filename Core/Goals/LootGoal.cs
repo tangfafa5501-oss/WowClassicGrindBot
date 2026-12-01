@@ -44,15 +44,10 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
     private bool canGather;
     private int targetId;
 
-    // Whether OnEnter managed to park the loot state machine at CORPSE before
-    // interacting. Only then can a later CLOSED be attributed to this corpse
-    // rather than being left over from the previous one. See LootWindowOpen.
-    private bool lootStateReset;
-
-    // Snapshot taken before the interact press, so anything that lands during
-    // it still counts. See LootWindowOpen.
-    private int bagHashBeforeLoot;
-    private int moneyBeforeLoot;
+    // Monotonic loot-open sequence number captured immediately before pressing Interact.
+    // A corpse counts as opened ONLY when Lua increments LootOpenSeq on LOOT_READY/LOOT_OPENED
+    // (or LootWindowCount > 0), completely immune to delayed copper/bag updates from a prior corpse.
+    private int lootSeqBeforeLoot;
 
     public LootGoal(ILogger<LootGoal> logger,
         ConfigurableInput input, Wait wait,
@@ -89,27 +84,15 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
     {
         stopMoving.StopForward();
 
-        float e = wait.UntilCount(Loot.RESET_UPDATE_COUNT, LootReset);
-        lootStateReset = e >= 0;
-        if (e < 0)
-        {
-            LogWarnWindowStillOpen(logger, playerReader.LootWindowCount.Value, e);
-            wait.Fixed(Loot.LOOT_PER_ITEM_TIME_MS);
-        }
-
-        if (combatLog.DamageTakenCount() == 0)
+        if (combatLog.DamageTakenCount() == 0 && bits.Target() && !bits.Target_Dead())
         {
             WaitForLosingTarget();
         }
 
         CheckInventoryFull();
 
-        // Baseline before the interact press, not after: the corpse can be
-        // emptied by the first press inside LootKeyboard, long before
-        // HandleSuccessfulLoot starts watching. Money covers the coin-only
-        // corpses that leave the bags untouched.
-        bagHashBeforeLoot = bagReader.HashNewOrStackGain;
-        moneyBeforeLoot = playerReader.Money.Value;
+        // Snapshot monotonic loot transaction sequence before pressing Interact.
+        lootSeqBeforeLoot = playerReader.LootOpenSeq.Value;
 
         if (TryLoot())
         {
@@ -165,7 +148,16 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
             TryPressSafeApproachOnCooldown);
 
         int availableItems = playerReader.LootWindowCount.Value;
-        state.RecentlyLooted.Add(playerReader.TargetGuid);
+        if (playerReader.TargetGuid > 0)
+        {
+            state.RecentlyLooted.Add(playerReader.TargetGuid);
+            state.SoftLootAttempted.Add(playerReader.TargetGuid);
+        }
+        if (bits.SoftInteract() && bits.SoftInteract_Dead() && playerReader.SoftInteract_Guid > 0)
+        {
+            state.RecentlyLooted.Add(playerReader.SoftInteract_Guid);
+            state.SoftLootAttempted.Add(playerReader.SoftInteract_Guid);
+        }
 
         int maxTimeLootWindowClosedMs =
             Math.Max(playerReader.LootWindowCount.Value, 1) *
@@ -218,6 +210,11 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
 
     private void CleanUpAfterLooting()
     {
+        if (bits.SoftInteract() && bits.SoftInteract_Dead() && playerReader.SoftInteract_Guid > 0)
+        {
+            state.SoftLootAttempted.Add(playerReader.SoftInteract_Guid);
+        }
+
         SendGoapEvent(new RemoveClosestPoi(CorpseEvent.NAME));
         state.LootableCorpseCount = Math.Max(0, state.LootableCorpseCount - 1);
 
@@ -237,7 +234,7 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
         if (bits.Target() && bits.Target_Dead())
         {
             input.PressClearTarget();
-            wait.Update();
+            wait.Until(220, bits.NoTarget);
         }
 
         if (bits.Target())
@@ -322,48 +319,15 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
         (config.Salvage && area.salvegable.AsSpan().BinarySearch(npcId) >= 0);
 
     /// <summary>
-    /// "A loot transaction happened", not literally "the frame is open right now".
-    ///
-    /// <para>
-    /// Cell 97 (<c>GetNumLootItems() * 10 + lastLoot</c>) is written once per addon
-    /// frame, so it can only report a state that outlives one frame. Looting does
-    /// not: the items are taken during <c>LOOT_OPENED</c> - by the client on quick
-    /// loot, or by the addon's own <c>LootSlot</c> loop when the client declines it -
-    /// so by the next write <c>GetNumLootItems()</c> is back to 0 and lastLoot has
-    /// already run READY -> CLOSED. Sampling for READY alone therefore misses every
-    /// such corpse and the caller's wait always expires, reporting a failure for
-    /// loot that is already in the bags.
-    /// </para>
-    ///
-    /// <para>
-    /// CLOSED is the one part of that sequence that survives sampling - the addon
-    /// holds it for LOOT_RESET_RATE frames before reverting to CORPSE - and OnEnter
-    /// has already parked the state at CORPSE, so seeing CLOSED here means the
-    /// window came and went between two reads.
-    /// </para>
-    ///
-    /// <para>
-    /// CLOSED still reverts after LOOT_RESET_RATE though, so a corpse emptied by
-    /// the first interact press can have run the whole cycle before this is first
-    /// called. The bag hash and the coin count are levels rather than pulses -
-    /// they never revert - so comparing them against the snapshot OnEnter took
-    /// before pressing catches that case regardless of timing. Coin-only loot
-    /// leaves the bags untouched, which is why money is checked too.
-    /// </para>
+    /// Deterministic loot-transaction check: true ONLY when Lua's monotonic
+    /// <see cref="PlayerReader.LootOpenSeq"/> incremented on <c>LOOT_READY</c>/<c>LOOT_OPENED</c>
+    /// after we entered <see cref="OnEnter"/>, or when loot slots are actively visible.
+    /// Completely immune to delayed copper/bag updates or leftover CLOSED pulses from a prior corpse.
     /// </summary>
     private bool LootWindowOpen()
     {
-        if (playerReader.LootWindowCount.Value > 0 ||
-            bagHashBeforeLoot != bagReader.HashNewOrStackGain ||
-            moneyBeforeLoot != playerReader.Money.Value)
-        {
-            return true;
-        }
-
-        LootStatus status = (LootStatus)playerReader.LootEvent.Value;
-
-        return status is LootStatus.READY ||
-            (lootStateReset && status is LootStatus.CLOSED);
+        return playerReader.LootOpenSeq.Value != lootSeqBeforeLoot ||
+            playerReader.LootWindowCount.Value > 0;
     }
 
     private bool LootWindowClosed() => !bits.LootFrameShown();
@@ -399,78 +363,77 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
 
     private bool LootKeyboard()
     {
+        // Community SoftInteract + Interact Key (F9) fast path:
+        // Clear any living target OR already-looted dead target first so INTERACTTARGET (F9)
+        // picks up the next unlooted soft-target corpse rather than re-interacting with an empty corpse!
+        if (bits.Target() && (!bits.Target_Dead() || state.RecentlyLooted.Contains(playerReader.TargetGuid)))
+        {
+            input.PressClearTarget();
+            wait.Until(200, bits.NoTarget);
+        }
+
+        int rttWaitMs = Math.Max(220, playerReader.NetworkLatency + 120);
+        input.PressInteract();
+        if (wait.Until(rttWaitMs, LootWindowOpen) >= 0)
+        {
+            return true;
+        }
+
+        // Second immediate Interact press in case the corpse death animation finished a moment after kill credit.
+        input.PressInteract();
+        if (wait.Until(rttWaitMs, LootWindowOpen) >= 0)
+        {
+            return true;
+        }
+
+        // If corpse wasn't in front on first two presses, face CorpseEvent once and press Interact again.
         CorpseEvent? e = GetClosestCorpse();
         if (e != null)
         {
             float targetDirection = DirectionCalculator.CalculateMapHeading(playerReader.MapPos, e.MapLoc);
             playerDirection.SetDirection(targetDirection);
-
-            wait.Fixed(playerReader.DoubleNetworkLatency);
+            wait.Fixed(playerReader.NetworkLatency);
             wait.Update();
-        }
 
-        if (bits.SoftInteract_Enabled() &&
-            (!bits.SoftInteract() || EligibleCorpseSoftTargetExists()))
-        {
             input.PressInteract();
-            wait.Update();
-
-            if (state.RecentlyLooted.Contains(playerReader.TargetGuid))
+            if (wait.Until(rttWaitMs, LootWindowOpen) >= 0)
             {
-                logger.LogError("Keyboard target already looted 1");
-                input.PressClearTarget();
-                wait.Update();
+                return true;
             }
         }
 
         if (!bits.Target())
         {
             input.PressLastTargetAndWait(wait, bits.Target);
-
-            if (state.RecentlyLooted.Contains(playerReader.TargetGuid))
-            {
-                logger.LogError("Keyboard target already looted 2");
-                input.PressClearTarget();
-                wait.Update();
-            }
-        }
-
-        if (bits.Target())
-        {
-            int targetGuid = playerReader.TargetGuid;
-            Log($"Keyboard last target {targetGuid}!");
-            if (state.RecentlyLooted.Contains(targetGuid))
+            if (bits.Target() && state.RecentlyLooted.Contains(playerReader.TargetGuid))
             {
                 input.PressClearTarget();
                 wait.Update();
-
-                LogWarning($"Keyboard target already looted! {targetGuid}");
             }
-            else
+        }
+
+        if (bits.Target() && bits.Target_Dead())
+        {
+            CheckForCanGather();
+            if (playerReader.MinRangeZero() || playerReader.IsInMeleeRange())
             {
-                Log($"Keyboard last target found!");
+                if (!LootWindowOpen())
+                {
+                    input.PressInteract();
+                    wait.Until(rttWaitMs, LootWindowOpen);
+                }
+                return true;
             }
+            return MoveToTargetAndReached();
         }
 
-        if (!bits.Target())
+        if (bits.Target() && !bits.Target_Dead())
         {
-            LogWarning($"Keyboard No target found!");
-            return false;
-        }
-
-        if (!bits.Target_Dead())
-        {
-            LogWarning("Keyboard Don't attack alive target!");
-
             input.PressClearTarget();
             wait.Update();
-
-            return false;
         }
 
-        CheckForCanGather();
-
-        return (bits.Target() && playerReader.MinRangeZero()) || MoveToTargetAndReached();
+        return LootWindowOpen();
     }
 
     private bool EligibleCorpseSoftTargetExists() =>
@@ -503,7 +466,17 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
             LogReachedCorpse(logger, target, moving, minRangeZero, elapsedMs);
         }
 
-        return bits.Target() && playerReader.MinRangeZero();
+        if (LootWindowOpen())
+        {
+            return true;
+        }
+        bool inRange = bits.Target() && (playerReader.MinRangeZero() || playerReader.IsInMeleeRange());
+        if (inRange)
+        {
+            input.PressInteract();
+            wait.Update();
+        }
+        return inRange;
     }
 
     private bool NotMovingOrLootAvailable() => !bits.Target() || bits.NotMoving() || playerReader.LootWindowCount.Value > 0;

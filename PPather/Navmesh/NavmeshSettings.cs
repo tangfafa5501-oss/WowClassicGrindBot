@@ -19,8 +19,8 @@ namespace PPather.Navmesh;
 /// </summary>
 public sealed class NavmeshSettings
 {
-    /// <summary>Bump when serialized tile bytes change (params, DotRecast fork, areas).</summary>
-    public const int FormatVersion = 1;
+    /// <summary>Bump when serialized tile bytes change (params, DotRecast fork, areas, MPY2 WMO support).</summary>
+    public const int FormatVersion = 2;
 
     // --- Voxel grid -----------------------------------------------------
 

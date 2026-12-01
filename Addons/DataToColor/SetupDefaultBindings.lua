@@ -149,12 +149,11 @@ DataToColor.bindingQueue = DataToColor.TimedQueue:new(5, nil)
 local bindingCache = {}
 
 -- Custom secure button definitions (bindingId -> click command)
--- Uses BindPad addon's secure button with wildcard attributes
--- Note: BindPad addon must be installed for custom actions to work
--- Format: "CLICK BindPadMacro:actionName" triggers *macrotext-actionName
+-- Uses dedicated DataToColor standalone secure buttons for StopAttack / ClearTarget
+-- (zero BindPad conflict and bound to unmodified single keys F6/F7 for reliable background PostMessage).
 local CustomBindings = {
-    ["CUSTOM_STOPATTACK"] = "CLICK BindPadMacro:stopattack",
-    ["CUSTOM_CLEARTARGET"] = "CLICK BindPadMacro:cleartarget",
+    ["CUSTOM_STOPATTACK"] = "CLICK DTC_StopAttack:LeftButton",
+    ["CUSTOM_CLEARTARGET"] = "CLICK DTC_ClearTarget:LeftButton",
     ["CUSTOM_CONFIG"] = "CLICK BindPadMacro:config",
     ["CUSTOM_FLUSH"] = "CLICK BindPadMacro:flush",
 }
@@ -347,8 +346,8 @@ function DataToColor:SetEssentialBindings()
   wasChanged = TryBind("G",   "TARGETLASTTARGET") or wasChanged
   wasChanged = TryBind("F",   "ASSISTTARGET") or wasChanged
 
-  -- Interact keys (not present in every era / rules differ by client)
-  wasChanged = TryBind("ALT-HOME", "INTERACTTARGET") or wasChanged
+  -- Interact keys: bind plain unmodified F9 so background PostMessage works without Alt modifier
+  wasChanged = TryBind("F9", "INTERACTTARGET") or wasChanged
   wasChanged = TryBind("ALT-END", "INTERACTMOUSEOVER") or wasChanged
 
   -- Combat: Start attack (bypasses soft target interaction)
@@ -381,52 +380,89 @@ function DataToColor:SetEssentialBindings()
 end
 
 -- ========================
--- Utility actions using BindPad-style approach:
--- - Single button defined in XML (BindPadMacro)
--- - Wildcard attributes: *type* and *macrotext-actionName
--- - Bindings use format: CLICK BindPadMacro:actionName
+-- Utility actions:
+-- - Standalone SecureActionButtonTemplate buttons (DTC_ClearTarget / DTC_StopAttack)
+--   bound to unmodified single keys F6 / F7 so background PostMessage never fails on Alt modifiers
+--   and BindPad never overwrites useOnKeyDown / RegisterForClicks.
+-- - Legacy BindPadMacro buttons preserved for config / flush.
 local UtilityActions = {
   {
     actionName = "stopattack",
-    key = "ALT-DELETE",
+    buttonName = "DTC_StopAttack",
+    clickCommand = "CLICK DTC_StopAttack:LeftButton",
+    key = "F7",
     macrotext = "/stopattack\n/stopcasting",
   },
   {
     actionName = "cleartarget",
-    key = "ALT-INSERT",
+    buttonName = "DTC_ClearTarget",
+    clickCommand = "CLICK DTC_ClearTarget:LeftButton",
+    key = "F6",
     macrotext = "/cleartarget",
   },
   {
     actionName = "config",
+    clickCommand = "CLICK BindPadMacro:config",
     key = "SHIFT-PAGEUP",
     macrotext = "/dc",
   },
   {
     actionName = "flush",
+    clickCommand = "CLICK BindPadMacro:flush",
     key = "SHIFT-PAGEDOWN",
     macrotext = "/dcflush",
   },
 }
 
--- Sets up the BindPadMacro button with wildcard attributes
--- Requires BindPad addon to be installed (provides the working secure button)
+local function ApplyKeyDownMode(btn)
+  if not btn then return end
+  local keyDown = GetCVarBool and GetCVarBool("ActionButtonUseKeyDown") and true or false
+  btn:SetAttribute("useOnKeyDown", keyDown)
+  if btn.RegisterForClicks then
+    btn:RegisterForClicks(keyDown and "AnyDown" or "AnyUp")
+  end
+end
+
+-- Sets up standalone DTC_ClearTarget / DTC_StopAttack buttons and legacy BindPadMacro attributes
 local function SetupMacroButton()
-  local btn = BindPadMacro
-  if not btn then
-    DataToColor:Print("ERROR: BindPadMacro not found! Install BindPad addon.")
+  if InCombatLockdown and InCombatLockdown() then
     return false
   end
 
-  -- Set wildcard type for all button clicks
-  btn:SetAttribute("*type*", "macro")
+  local bpBtn = BindPadMacro
+  if not bpBtn then
+    bpBtn = CreateFrame("Button", "BindPadMacro", UIParent, "SecureActionButtonTemplate")
+    BindPadMacro = bpBtn
+  end
+  ApplyKeyDownMode(bpBtn)
+  bpBtn:SetAttribute("*type*", "macro")
 
-  -- Set wildcard macrotext for each action
   for _, action in ipairs(UtilityActions) do
-    btn:SetAttribute("*macrotext-" .. action.actionName, action.macrotext)
+    if action.buttonName then
+      local sbtn = _G[action.buttonName]
+      if not sbtn then
+        sbtn = CreateFrame("Button", action.buttonName, UIParent, "SecureActionButtonTemplate")
+      end
+      ApplyKeyDownMode(sbtn)
+      sbtn:SetAttribute("type", "macro")
+      sbtn:SetAttribute("macrotext", action.macrotext)
+    end
+    -- Keep BindPadMacro wildcard populated as well for backward compatibility
+    bpBtn:SetAttribute("*macrotext-" .. action.actionName, action.macrotext)
   end
 
   return true
 end
+
+-- Keep DTC_ClearTarget / DTC_StopAttack click direction synchronized if ActionButtonUseKeyDown CVar changes
+local dtcKeyDownFrame = CreateFrame("Frame")
+dtcKeyDownFrame:RegisterEvent("CVAR_UPDATE")
+dtcKeyDownFrame:SetScript("OnEvent", function(_, _, cvarName)
+  if cvarName == "ActionButtonUseKeyDown" and not (InCombatLockdown and InCombatLockdown()) then
+    if _G.DTC_ClearTarget then ApplyKeyDownMode(_G.DTC_ClearTarget) end
+    if _G.DTC_StopAttack then ApplyKeyDownMode(_G.DTC_StopAttack) end
+  end
+end)
 
 function DataToColor:CreateSecureButtons()
   if InCombatLockdown and InCombatLockdown() then
@@ -434,7 +470,7 @@ function DataToColor:CreateSecureButtons()
     return
   end
 
-  -- Setup the macro button with wildcard attributes
+  -- Setup standalone macro buttons
   if not SetupMacroButton() then
     return
   end
@@ -442,15 +478,14 @@ function DataToColor:CreateSecureButtons()
   local wasChanged = false
 
   for _, action in ipairs(UtilityActions) do
-    -- Binding format: CLICK BindPadMacro:actionName
-    local clickCommand = "CLICK BindPadMacro:" .. action.actionName
+    local clickCommand = action.clickCommand or ("CLICK BindPadMacro:" .. action.actionName)
     if not IsAlreadyBound(action.key, clickCommand) then
-      -- Unbind the key first, then bind to our button with action suffix
+      -- Unbind the key first, then bind to our secure button
       SetBinding(action.key)
       local ok = SetBinding(action.key, clickCommand)
       if ok then
         wasChanged = true
-        DataToColor:Print(string.format("  Bound: %s -> %s", action.key, action.actionName))
+        DataToColor:Print(string.format("  Bound: %s -> %s", action.key, clickCommand))
       end
     end
   end
@@ -471,9 +506,9 @@ end
 -- Checks if essential bindings are missing
 -- Returns true if any critical bindings need to be set up
 local function NeedsBindingSetup()
-  -- Check if custom actions are bound (using new format)
+  -- Check if custom actions are bound (using standalone F6/F7 secure buttons)
   for _, action in ipairs(UtilityActions) do
-    local clickCommand = "CLICK BindPadMacro:" .. action.actionName
+    local clickCommand = action.clickCommand or ("CLICK BindPadMacro:" .. action.actionName)
     local key1, key2 = GetBindingKey(clickCommand)
     if not key1 and not key2 then
       return true -- At least one custom action is not bound
@@ -509,14 +544,21 @@ local function NeedsBindingSetup()
   return false
 end
 
+local deferredBindFrame = nil
+
 -- Auto-setup bindings if needed (called deferred after login)
 function DataToColor:AutoSetupBindingsIfNeeded()
-  -- Defer if in combat - retry automatically when combat ends
+  -- Defer if in combat - retry automatically when combat ends (no BindPad dependency)
   if InCombatLockdown and InCombatLockdown() then
     DataToColor:Print("Bindings deferred - in combat. Will retry after combat ends.")
-    BindPadCore.WaitForEvent("PLAYER_REGEN_ENABLED", function()
-      DataToColor:AutoSetupBindingsIfNeeded()
-    end)
+    if not deferredBindFrame then
+      deferredBindFrame = CreateFrame("Frame")
+      deferredBindFrame:SetScript("OnEvent", function(self)
+        self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+        DataToColor:AutoSetupBindingsIfNeeded()
+      end)
+    end
+    deferredBindFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
     return
   end
 
@@ -525,7 +567,7 @@ function DataToColor:AutoSetupBindingsIfNeeded()
     DataToColor:SetEssentialBindings()
     DataToColor:CreateSecureButtons()
   else
-    -- Just ensure the macro button is set up (without re-binding)
+    -- Just ensure the macro buttons are set up (without re-binding)
     SetupMacroButton()
     -- Initialize binding queue
     DataToColor:InitBindingQueue()

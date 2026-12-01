@@ -46,6 +46,7 @@ internal static class ChunkReader
     public const uint MODS = 0b_01001101_01001111_01000100_01010011;
     public const uint MODD = 0b_01001101_01001111_01000100_01000100;
     public const uint MOPY = 0b_01001101_01001111_01010000_01011001;
+    public const uint MPY2 = 0x4D505932; // Modern 10.x+/11.x+/Forever 1.60.1 4-byte WMO triangle flags+materialId
     public const uint MOVI = 0b_01001101_01001111_01010110_01001001;
     public const uint MOVT = 0b_01001101_01001111_01010110_01010100;
     public const uint MCIN = 0b_01001101_01000011_01001001_01001110;
@@ -57,6 +58,9 @@ internal static class ChunkReader
     public const uint MCLQ = 0b_01001101_01000011_01001100_01010001;
     public const uint MH2O = 0b_01001101_01001000_00110010_01001111;
     public const uint MLIQ = 0b_01001101_01001100_01001001_01010001;
+    public const uint MAID = 0x4D414944; // 'M','A','I','D'
+    public const uint GFID = 0x47464944; // 'G','F','I','D'
+    public const uint MODI = 0x4D4F4449; // 'M','O','D','I'
 
     [SkipLocalsInit]
     public static string ExtractString(ReadOnlySpan<byte> buf, int off)

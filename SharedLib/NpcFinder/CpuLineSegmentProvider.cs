@@ -36,15 +36,21 @@ public sealed class CpuLineSegmentProvider : IConfigurableLineSegmentProvider
     public ReadOnlySpan<LineSegment> GetLineSegments(
         Rectangle area, float minLength, float minEndLength)
     {
-        int rowSize = (area.Right - area.Left) / RESOLUTION;
-        int height = (area.Bottom - area.Top) / RESOLUTION;
+        Buffer2D<Bgra32> pixelBuffer = imageProvider.ScreenImage.Frames[0].PixelBuffer;
+        int clampedLeft = Math.Clamp(area.Left, 0, pixelBuffer.Width);
+        int clampedTop = Math.Clamp(area.Top, 0, pixelBuffer.Height);
+        int clampedRight = Math.Clamp(area.Right, clampedLeft, pixelBuffer.Width);
+        int clampedBottom = Math.Clamp(area.Bottom, clampedTop, pixelBuffer.Height);
+        if (clampedRight <= clampedLeft || clampedBottom <= clampedTop)
+            return ReadOnlySpan<LineSegment>.Empty;
+
+        Rectangle rectangle = new(clampedLeft, clampedTop, clampedRight - clampedLeft, clampedBottom - clampedTop);
+        int rowSize = Math.Max(1, rectangle.Width / RESOLUTION);
+        int height = Math.Max(1, rectangle.Height / RESOLUTION);
         int totalSize = rowSize * height;
 
         var pooler = ArrayPool<LineSegment>.Shared;
         segments = pooler.Rent(totalSize);
-
-        Rectangle rectangle = new(area.X, area.Y, area.Width, area.Height);
-        Buffer2D<Bgra32> pixelBuffer = imageProvider.ScreenImage.Frames[0].PixelBuffer;
 
         counter.count = 0;
 
