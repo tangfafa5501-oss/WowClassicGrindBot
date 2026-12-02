@@ -174,15 +174,15 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         }
         lastTargetHpPct = curTargetHpPct;
 
-        // Never fight with back to an enemy: on ERR_BADATTACKFACING, only try F9 snap-face on the
-        // 1st error when NOT overlapping (MinRange > 0) and require a real turn (>=0.15 rad).
-        // If overlapping (MinRange == 0) or F9 failed/repeated, step back 180ms + turn 120deg immediately!
+        // Never fight with back to an enemy: on ERR_BADATTACKFACING, immediately try F9 snap-face (~50ms)
+        // on the 1st error even in melee (MinRange == 0) when softSafe, then immediately brake if moving.
+        // If overlapping/blocked or F9 failed/repeated, step back 160ms + crisp 420ms (~75deg) turn and sync lastDirection.
         if (playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING)
         {
             int errTime = playerReader.UIErrorTime.Value;
             playerReader.LastUIError = UI_ERROR.NONE;
             bool isDup = errTime != 0 && errTime == lastFacingErrTime;
-            bool inCd = lastFacingTurnAt != 0 && GetElapsedTime(lastFacingTurnAt).TotalMilliseconds < 350;
+            bool inCd = lastFacingTurnAt != 0 && GetElapsedTime(lastFacingTurnAt).TotalMilliseconds < 200;
             if (!isDup && !inCd)
             {
                 lastFacingErrTime = errTime;
@@ -193,18 +193,26 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
                 bool softSafe = !bits.SoftInteract_CombatBlocker() &&
                     (playerReader.SoftInteract_Id == 0 || playerReader.SoftInteract_Id == playerReader.TargetId);
                 bool snapped = false;
-                if (consecutiveFacingErrors == 1 && playerReader.MinRange() > 0 && softSafe)
+                if (consecutiveFacingErrors == 1 && softSafe)
                 {
                     float beforeDir = playerReader.Direction;
                     input.PressFastInteract();
                     wait.Update();
+                    if (playerReader.IsInMeleeRange() && bits.Moving())
+                    {
+                        stopMoving.Stop();
+                    }
                     bool moved = wait.UntilCount(3, () => beforeDir != playerReader.Direction) >= 0;
                     if (moved)
                     {
-                        wait.AfterEquals(350, 2, playerReader._Direction);
+                        wait.AfterEquals(250, 2, playerReader._Direction);
+                        if (playerReader.IsInMeleeRange() && bits.Moving())
+                        {
+                            stopMoving.Stop();
+                        }
                         float diff = Abs(playerReader.Direction - beforeDir);
                         if (diff > PI) diff = 2f * PI - diff;
-                        snapped = diff >= 0.15f;
+                        snapped = diff >= 0.12f;
                     }
                 }
 
@@ -213,13 +221,14 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
                     if (playerReader.MinRange() == 0)
                     {
                         input.StartBackward(true);
-                        wait.Fixed(180);
+                        wait.Fixed(160);
                         input.StopBackward(true);
                     }
-                    input.PressFixed(input.TurnRightKey, 650, default);
+                    input.PressFixed(input.TurnRightKey, 420, default);
                 }
 
                 wait.Update();
+                lastDirection = playerReader.Direction;
                 if (playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING)
                     playerReader.LastUIError = UI_ERROR.NONE;
                 return;

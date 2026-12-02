@@ -2,11 +2,18 @@
 
 using Microsoft.Extensions.Logging;
 
+using System;
+
 namespace Core.Goals;
 
 public sealed class AdhocGoal : GoapGoal
 {
-    public override float Cost => key.Cost;
+    private bool IsRecoveryAction =>
+        key.Name.Equals("Food", StringComparison.OrdinalIgnoreCase) ||
+        key.Name.Equals("Drink", StringComparison.OrdinalIgnoreCase);
+
+    // Ensure Food/Drink recovery never preempts ConsumeCorpse (4.1), Skinning (4.4), Loot (4.6), or CorpseConsumed (4.7)
+    public override float Cost => IsRecoveryAction ? Math.Max(key.Cost, 5.5f) : key.Cost;
 
     private readonly ILogger logger;
     private readonly ConfigurableInput input;
@@ -57,6 +64,18 @@ public sealed class AdhocGoal : GoapGoal
         if (key.BeforeCastDismount && mountHandler.IsMounted())
         {
             mountHandler.Dismount();
+        }
+
+        // Avoid sitting down to eat/drink right on top of hostile mob spawns when hostiles are visible nearby
+        if (IsRecoveryAction && !bits.Combat() && playerReader.NearbyHostileCount() > 0)
+        {
+            logger.LogInformation("Adhoc recovery ({Name}): {Hostiles} hostile(s) visible nearby; backing away before resting",
+                key.Name, playerReader.NearbyHostileCount());
+            input.StartBackward(true);
+            wait.Until(900, () => bits.Combat() || playerReader.NearbyHostileCount() == 0);
+            input.StopBackward(true);
+            stopMoving.Stop();
+            wait.Update();
         }
     }
 
