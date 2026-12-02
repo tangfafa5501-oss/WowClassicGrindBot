@@ -139,6 +139,8 @@ public sealed class PullTargetGoal : GoapGoal, IGoapEventListener
 
     public override void OnExit()
     {
+        stopMoving.Stop();
+
         if (requiresNpcNameFinder)
         {
             npcNameTargeting.ChangeNpcType(NpcNames.None);

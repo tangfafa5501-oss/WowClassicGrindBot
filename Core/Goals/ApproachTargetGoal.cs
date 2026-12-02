@@ -162,6 +162,7 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
 
     public override void OnExit()
     {
+        stopMoving.Stop();
         input.StopForward(false);
     }
 

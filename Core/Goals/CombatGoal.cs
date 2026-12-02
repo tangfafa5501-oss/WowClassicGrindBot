@@ -103,8 +103,11 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         lastFacingTurnAt = 0;
         lastTargetHpPct = playerReader.TargetHealthPercent();
 
-        // Immediately snap-face the living target on combat entry (~50ms) so we never wait 2-5s for a failed swing
+        // Immediately snap-face the living target on combat entry (~50ms) only when already stationary in melee range,
+        // so we never re-trigger F9 auto-sprint past the mob
         if (bits.Target_Alive() &&
+            playerReader.IsInMeleeRange() &&
+            !bits.Moving() &&
             !bits.SoftInteract_CombatBlocker() &&
             (playerReader.SoftInteract_Id == 0 || playerReader.SoftInteract_Id == playerReader.TargetId))
         {

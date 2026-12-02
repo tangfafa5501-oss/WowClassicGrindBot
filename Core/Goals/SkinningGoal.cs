@@ -277,6 +277,7 @@ public sealed partial class SkinningGoal : GoapGoal, IGoapEventListener, IDispos
 
     public override void OnExit()
     {
+        stopMoving.Stop();
         npcNameTargeting.ChangeNpcType(NpcNames.None);
     }
 
