@@ -171,16 +171,13 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
 
         bool beingHitByOther = bits.Combat() &&
             !playerReader.IsInMeleeRange() &&
+            playerReader.MinRange() >= 10 &&
             GetElapsedTime(lastCombatSwitchAt).TotalMilliseconds >= 1500 &&
-            (!bits.Target_Combat() ||
-             (combatLog.DamageTakenCount() > 0 &&
-              playerReader.SinceDamageTakenMs() < 3000 &&
-              !combatLog.DamageTaken.Contains(playerReader.TargetGuid) &&
-              playerReader.MinRange() >= 8));
+            combatLog.DamageTakenCount() > 0 &&
+            playerReader.SinceDamageTakenMs() < 3000 &&
+            !combatLog.DamageTaken.Contains(playerReader.TargetGuid);
 
-        if (beingHitByOther ||
-            (bits.Combat() && !bits.Target_Combat() &&
-             !combatLog.ToPull.Contains(playerReader.TargetGuid)))
+        if (beingHitByOther)
         {
             lastCombatSwitchAt = GetTimestamp();
             stopMoving.Stop();

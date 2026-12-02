@@ -93,6 +93,15 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             mountHandler.Dismount();
         }
 
+        // Immediately snap-face the living target on combat entry (~50ms) so we never wait 2-5s for a failed swing
+        if (bits.Target_Alive() &&
+            !bits.SoftInteract_CombatBlocker() &&
+            (playerReader.SoftInteract_Id == 0 || playerReader.SoftInteract_Id == playerReader.TargetId))
+        {
+            input.PressFastInteract();
+            wait.Update();
+        }
+
         lastDirection = playerReader.Direction;
     }
 

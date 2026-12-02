@@ -66,6 +66,16 @@
   "Combat": {
     "Sequence": [
       {
+        "Name": "Attack",
+        "Key": "1",
+        "BaseAction": true,
+        "Requirements": [
+          "InMeleeRange",
+          "!AutoAttacking"
+        ],
+        "Cooldown": 1200
+      },
+      {
         "Name": "Battle Shout",
         "Key": "T",
         "WhenUsable": true,
@@ -94,16 +104,6 @@
         "WhenUsable": true,
         "Requirements": [
           "InMeleeRange"
-        ],
-        "Cooldown": 1500
-      },
-      {
-        "Name": "Attack",
-        "Key": "1",
-        "BaseAction": true,
-        "Requirements": [
-          "InMeleeRange",
-          "!AutoAttacking"
         ],
         "Cooldown": 1500
       },
