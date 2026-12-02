@@ -275,6 +275,10 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
 
     // Bits 8..14 of Cell 74 carry Forever level-weighted combat ThreatScore (0..127, 10 = 1.0 same-level mob).
     public int ThreatScore() => (reader.GetInt(74) >> 8) & 0x7F;
+    // Bit 15: IsResting(); Bits 16..19: visible hostile red mob count (0..15); Bits 20..23: neutral yellow count (0..15).
+    public bool IsResting() => ((reader.GetInt(74) >> 15) & 1) != 0;
+    public int NearbyHostileCount() => (reader.GetInt(74) >> 16) & 0xF;
+    public int NearbyNeutralCount() => (reader.GetInt(74) >> 20) & 0xF;
 
     // 10000 * off * 100 + main * 100
     public int MainHandSpeedMs() => reader.GetInt(75) % 10000 * 10;

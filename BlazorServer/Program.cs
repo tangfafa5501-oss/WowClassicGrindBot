@@ -465,6 +465,9 @@ public static class Program
                 return Results.Json(new
                 {
                     isBotActive = bot?.IsBotActive ?? false,
+                    isResting = player?.IsResting() ?? false,
+                    nearbyHostileCount = player?.NearbyHostileCount() ?? 0,
+                    nearbyNeutralCount = player?.NearbyNeutralCount() ?? 0,
                     travelMode = vision?.TravelMode ?? false,
                     selectedClass = bot?.SelectedClassFilename ?? string.Empty,
                     currentGoal = bot?.GoapAgent?.CurrentGoal?.DisplayName ?? string.Empty,
@@ -630,6 +633,9 @@ public static class Program
                     targetName = addonReader?.TargetName ?? string.Empty,
                     targetHpPct = player?.TargetHealthPercent() ?? 0,
                     isBotActive = bot?.IsBotActive ?? false,
+                    isResting = player?.IsResting() ?? false,
+                    nearbyHostileCount = player?.NearbyHostileCount() ?? 0,
+                    nearbyNeutralCount = player?.NearbyNeutralCount() ?? 0,
                     travelMode = vision?.TravelMode ?? false,
                     selectedClass = bot?.SelectedClassFilename ?? string.Empty,
                     currentGoal = bot?.GoapAgent?.CurrentGoal?.DisplayName ?? string.Empty,
@@ -656,6 +662,9 @@ public static class Program
                 int trainSeq = 0, trainLearned = 0, trainNoMoney = 0;
                 bool hasStarter = false;
                 int starterBag = -1, starterSlot = -1, starterItemId = 0, starterQuestId = 0, starterLinear = 0;
+                bool envValid = false, envResting = false;
+                int envHostile = 0, envNeutral = 0, envTapped = 0;
+                var envNameplates = new System.Collections.Generic.List<object>();
 
                 if (!string.IsNullOrEmpty(raw))
                 {
@@ -753,6 +762,45 @@ public static class Program
                                 if (qp.Length >= 5) _ = int.TryParse(qp[4], out starterLinear);
                             }
                         }
+                        else if (section.StartsWith("E:", StringComparison.Ordinal))
+                        {
+                            // E:<rest>,<hostile>,<neutral>,<tapped>,<npcId:lvl:hpPct:H|N:dist:sx:sy|...>
+                            string[] ep = section[2..].Split(',', 5);
+                            if (ep.Length >= 4)
+                            {
+                                envValid = true;
+                                envResting = ep[0] == "1";
+                                _ = int.TryParse(ep[1], out envHostile);
+                                _ = int.TryParse(ep[2], out envNeutral);
+                                _ = int.TryParse(ep[3], out envTapped);
+                                if (ep.Length >= 5 && !string.IsNullOrEmpty(ep[4]))
+                                {
+                                    foreach (string mTok in ep[4].Split('|', StringSplitOptions.RemoveEmptyEntries))
+                                    {
+                                        string[] mp = mTok.Split(':');
+                                        if (mp.Length >= 7 &&
+                                            int.TryParse(mp[0], out int mNpc) &&
+                                            int.TryParse(mp[1], out int mLvl) &&
+                                            int.TryParse(mp[2], out int mHp) &&
+                                            int.TryParse(mp[4], out int mDist) &&
+                                            int.TryParse(mp[5], out int mSx) &&
+                                            int.TryParse(mp[6], out int mSy))
+                                        {
+                                            envNameplates.Add(new
+                                            {
+                                                npcId = mNpc,
+                                                level = mLvl,
+                                                hpPct = mHp,
+                                                hostile = mp[3] == "H",
+                                                distCode = mDist,
+                                                sx = mSx,
+                                                sy = mSy
+                                            });
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -763,6 +811,15 @@ public static class Program
                     frameCode,
                     active,
                     completed,
+                    env = new
+                    {
+                        valid = envValid,
+                        isResting = envResting,
+                        hostileCount = envHostile,
+                        neutralCount = envNeutral,
+                        tappedCount = envTapped,
+                        nameplates = envNameplates
+                    },
                     bags = new
                     {
                         valid = bagsValid,
