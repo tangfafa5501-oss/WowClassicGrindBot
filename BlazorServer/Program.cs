@@ -40,6 +40,10 @@ public static class Program
 {
     public static void Main(string[] args)
     {
+        // Always lock working directory to BlazorServer.exe's own folder so addon_config.json / frame_config.json / Json/
+        // are never missed when launched from a different CurrentDirectory.
+        Directory.SetCurrentDirectory(AppContext.BaseDirectory);
+
         while (true)
         {
             bool shutdownRequested = false;

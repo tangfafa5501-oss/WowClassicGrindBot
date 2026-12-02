@@ -527,11 +527,13 @@ do
         local trainPart = ";T:" .. qTostring(DataToColor.lastTrainSeq or 0)
             .. ":" .. qTostring(DataToColor.lastTrainLearned or 0)
             .. ":" .. qTostring(DataToColor.lastTrainNoMoney or 0)
+        local envStr = DataToColor.foreverEnvSummary or ""
         local payload = "A:" .. qTconcat(activeParts, "|")
             .. ";C:" .. qTconcat(compParts, ",")
             .. ";F:" .. qTostring(qFrameCode)
             .. bagPart .. trainPart .. starterPart
             .. (qDiagTag ~= "" and (";D:" .. qDiagTag) or "")
+            .. (envStr ~= "" and (";E:" .. envStr) or "")
         if #payload > 900 then payload = payload:sub(1, 900) end
         return payload
     end

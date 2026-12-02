@@ -1,20 +1,17 @@
-## Interface: 40300
+## Interface: 16001
 ## Title: DataToColor
 ## Author: FreeHongKongMMO
-## Notes: Displays data as colors (Legacy Cataclysm 4.3.0)
+## Notes: Displays data as colors (WoW Forever 1.60.1)
 ## Version: 1.13.3
 ## RequiredDeps:
-## OptionalDeps: Ace3, LibRangeCheck, cTimerBackport
+## OptionalDeps: Ace3, LibRangeCheck, LibClassicCasterino
 ## SavedVariables:
 
-embeds-ace3-v5.xml
+embeds-ace3-v12.xml
 
 init.lua
 
 Collections.lua
-
-Legacy\LegacyTextureToFileID.lua
-Legacy\WorldMapAreaIDToUiMapID.lua
 
 Versions.lua
 

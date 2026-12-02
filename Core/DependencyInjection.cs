@@ -420,11 +420,9 @@ public static class DependencyInjection
 
         if (configurator.IsDefault() || installVersion == null)
         {
-            // At this point the webpage never loads so fallback to configuration page
-            configurator.Delete();
-            FrameConfig.Delete();
-
-            log.LogError("AddonConfig doesn't exists or addon not installed yet!");
+            // Never destructively wipe the installed WoW AddOn directory or frame_config.json on startup mismatch;
+            // just fall back to configuration mode and log the reason.
+            log.LogError("AddonConfig doesn't exists or addon not installed yet! (Preserving existing WoW AddOn & FrameConfig)");
             return false;
         }
 

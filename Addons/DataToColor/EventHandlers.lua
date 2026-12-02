@@ -1240,6 +1240,135 @@ local function SetForeverThreatScore(score)
     end
 end
 
+-- Cell 74 upper bits 15..23: live open-API environment telemetry (IsResting + out-of-combat C_NamePlate counts)
+local function SetForeverEnvBits(isResting, hostileCnt, neutralCnt)
+    local t = DataToColor.customTrigger1
+    if not t then return end
+    t[15] = isResting and 2 or 0
+    local h = math.floor(tonumber(hostileCnt) or 0)
+    if h < 0 then h = 0 elseif h > 15 then h = 15 end
+    for b = 0, 3 do
+        local bitSet = (math.floor(h / (2 ^ b)) % 2) == 1
+        t[16 + b] = bitSet and 2 or 0
+    end
+    local n = math.floor(tonumber(neutralCnt) or 0)
+    if n < 0 then n = 0 elseif n > 15 then n = 15 end
+    for b = 0, 3 do
+        local bitSet = (math.floor(n / (2 ^ b)) % 2) == 1
+        t[20 + b] = bitSet and 2 or 0
+    end
+end
+
+local fkLastEnvPoll = 0
+local function ForeverPollEnvNameplates()
+    local now = GetTime and GetTime() or 0
+    if (now - fkLastEnvPoll) < 0.25 then return end
+    fkLastEnvPoll = now
+
+    local isRest = false
+    if type(IsResting) == "function" then
+        local okR, valR = pcall(IsResting)
+        if okR and valR == true then isRest = true end
+    end
+
+    local hostileCnt, neutralCnt, tappedCnt = 0, 0, 0
+    local mobs = {}
+    local uiW = (UIParent and UIParent.GetWidth and UIParent:GetWidth()) or 1920
+    local uiH = (UIParent and UIParent.GetHeight and UIParent:GetHeight()) or 1080
+    if uiW <= 0 then uiW = 1920 end
+    if uiH <= 0 then uiH = 1080 end
+
+    if C_NamePlate and type(C_NamePlate.GetNamePlates) == "function" then
+        local okP, plates = pcall(C_NamePlate.GetNamePlates)
+        if okP and type(plates) == "table" then
+            for _, frame in ipairs(plates) do
+                local u = frame and (frame.namePlateUnitToken or (frame.UnitFrame and frame.UnitFrame.unit))
+                if type(u) == "string" and DataToColor.SafeFlag(UnitExists, u) == true then
+                    local dead = DataToColor.SafeFlag(UnitIsDeadOrGhost, u) == true
+                    local isPlayer = DataToColor.SafeFlag(UnitIsPlayer, u) == true
+                    local canAtk = DataToColor.SafeFlag(UnitCanAttack, DataToColor.C.unitPlayer, u) == true
+                    if not dead and not isPlayer and canAtk then
+                        local tapped = DataToColor.SafeFlag(DataToColor.UnitIsTapDenied, DataToColor, u) == true
+                        if tapped then
+                            tappedCnt = tappedCnt + 1
+                        else
+                            local react = 4
+                            if type(UnitReaction) == "function" then
+                                local okRe, rv = pcall(UnitReaction, u, DataToColor.C.unitPlayer)
+                                if okRe and type(rv) == "number" and not DataToColor.IsSecret(rv) then
+                                    react = rv
+                                end
+                            end
+                            local isHostile = react <= 2
+                            if isHostile then
+                                hostileCnt = hostileCnt + 1
+                            else
+                                neutralCnt = neutralCnt + 1
+                            end
+                            local npcId = 0
+                            local okG, guid = pcall(UnitGUID, u)
+                            if okG and type(guid) == "string" and not DataToColor.IsSecret(guid) then
+                                local idStr = guid:match("^Creature%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")
+                                    or guid:match("-(%d+)-%x+$")
+                                npcId = tonumber(idStr) or 0
+                            end
+                            local lvl = 0
+                            local okL, rawL = pcall(UnitLevel, u)
+                            if okL and type(rawL) == "number" and not DataToColor.IsSecret(rawL) then
+                                lvl = rawL
+                            end
+                            local hpPct = 100
+                            local okH, curH = pcall(UnitHealth, u)
+                            local okM, maxH = pcall(UnitHealthMax, u)
+                            if okH and okM and type(curH) == "number" and type(maxH) == "number"
+                                and not DataToColor.IsSecret(curH) and not DataToColor.IsSecret(maxH) and maxH > 0 then
+                                hpPct = math.floor((curH * 100) / maxH)
+                            end
+                            local distCode = 3
+                            if DataToColor.SafeFlag(CheckInteractDistance, u, 3) == true then
+                                distCode = 1
+                            elseif DataToColor.SafeFlag(CheckInteractDistance, u, 4) == true then
+                                distCode = 2
+                            end
+                            local sx, sy = 500, 500
+                            if frame.GetCenter then
+                                local okC, cx, cy = pcall(frame.GetCenter, frame)
+                                if okC and type(cx) == "number" and type(cy) == "number" then
+                                    sx = math.max(0, math.min(999, math.floor((cx / uiW) * 1000)))
+                                    sy = math.max(0, math.min(999, math.floor((1 - (cy / uiH)) * 1000)))
+                                end
+                            end
+                            mobs[#mobs + 1] = {
+                                npcId = npcId, lvl = lvl, hpPct = hpPct,
+                                hostile = isHostile, dist = distCode, sx = sx, sy = sy
+                            }
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    SetForeverEnvBits(isRest, hostileCnt, neutralCnt)
+
+    table.sort(mobs, function(a, b)
+        if a.dist ~= b.dist then return a.dist < b.dist end
+        if a.hostile ~= b.hostile then return a.hostile end
+        return a.hpPct < b.hpPct
+    end)
+    local parts = {}
+    local lim = math.min(#mobs, 8)
+    for i = 1, lim do
+        local m = mobs[i]
+        parts[#parts + 1] = tostring(m.npcId) .. ":" .. tostring(m.lvl) .. ":" .. tostring(m.hpPct)
+            .. ":" .. (m.hostile and "H" or "N") .. ":" .. tostring(m.dist)
+            .. ":" .. tostring(m.sx) .. ":" .. tostring(m.sy)
+    end
+    DataToColor.foreverEnvSummary = (isRest and "1" or "0") .. "," .. tostring(hostileCnt)
+        .. "," .. tostring(neutralCnt) .. "," .. tostring(tappedCnt)
+        .. "," .. table.concat(parts, "|")
+end
+
 local function ComputeUnitThreatWeight(u, playerLevel)
     local mLvl = nil
     if type(UnitLevel) == "function" then
@@ -1393,6 +1522,7 @@ function DataToColor:ForeverKillPoll()
     if not DataToColor.IsForever() then return end
     UpdateForeverDiagTrigger()
     ForeverPollCombatAttackers()
+    ForeverPollEnvNameplates()
     local unit = DataToColor.C.unitTarget
     if DataToColor.SafeFlag(UnitExists, unit) ~= true then return end
     local guid = UnitGUID(unit)
