@@ -34,6 +34,8 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
     private float lastMaxDistance;
     private int lastFacingErrTime = -1;
     private long lastFacingTurnAt;
+    private int consecutiveFacingErrors;
+    private int lastTargetHpPct = 100;
 
     public CombatGoal(ILogger<CombatGoal> logger, ConfigurableInput input,
         Wait wait, PlayerReader playerReader, StopMoving stopMoving, AddonBits bits,
@@ -93,6 +95,11 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             mountHandler.Dismount();
         }
 
+        consecutiveFacingErrors = 0;
+        lastFacingErrTime = -1;
+        lastFacingTurnAt = 0;
+        lastTargetHpPct = playerReader.TargetHealthPercent();
+
         // Immediately snap-face the living target on combat entry (~50ms) so we never wait 2-5s for a failed swing
         if (bits.Target_Alive() &&
             !bits.SoftInteract_CombatBlocker() &&
@@ -100,6 +107,11 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         {
             input.PressFastInteract();
             wait.Update();
+        }
+
+        if (bits.Target_Alive() && !bits.Auto_Attack() && Keys.Length > 0 && Keys[0].Name == "Attack")
+        {
+            castingHandler.CastIfReady(Keys[0], () => bits.Target_Alive());
         }
 
         lastDirection = playerReader.Direction;
@@ -140,10 +152,16 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             threatFinder.UnstuckDeadSoftTargetLock();
         }
 
-        // Never fight with back to an enemy: on ERR_BADATTACKFACING, first try native F9 snap-face
-        // ONLY when SoftInteract is not hijacked by a corpse/ground object (~50ms instant face!).
-        // If F9 cannot snap-face, take a tiny micro-step back (140ms, <1yd) + 120deg turn so even
-        // an enemy directly behind lands in the front 180deg melee cone in ~0.5s (not 3x 2.5s swings).
+        int curTargetHpPct = playerReader.TargetHealthPercent();
+        if (curTargetHpPct < lastTargetHpPct)
+        {
+            consecutiveFacingErrors = 0;
+        }
+        lastTargetHpPct = curTargetHpPct;
+
+        // Never fight with back to an enemy: on ERR_BADATTACKFACING, only try F9 snap-face on the
+        // 1st error when NOT overlapping (MinRange > 0) and require a real turn (>=0.15 rad).
+        // If overlapping (MinRange == 0) or F9 failed/repeated, step back 180ms + turn 120deg immediately!
         if (playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING)
         {
             int errTime = playerReader.UIErrorTime.Value;
@@ -154,20 +172,24 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             {
                 lastFacingErrTime = errTime;
                 lastFacingTurnAt = GetTimestamp();
+                consecutiveFacingErrors++;
                 stopMoving.Stop();
 
                 bool softSafe = !bits.SoftInteract_CombatBlocker() &&
                     (playerReader.SoftInteract_Id == 0 || playerReader.SoftInteract_Id == playerReader.TargetId);
                 bool snapped = false;
-                if (softSafe)
+                if (consecutiveFacingErrors == 1 && playerReader.MinRange() > 0 && softSafe)
                 {
                     float beforeDir = playerReader.Direction;
                     input.PressFastInteract();
                     wait.Update();
-                    snapped = wait.UntilCount(3, () => beforeDir != playerReader.Direction) >= 0;
-                    if (snapped)
+                    bool moved = wait.UntilCount(3, () => beforeDir != playerReader.Direction) >= 0;
+                    if (moved)
                     {
-                        wait.AfterEquals(450, 2, playerReader._Direction);
+                        wait.AfterEquals(350, 2, playerReader._Direction);
+                        float diff = Abs(playerReader.Direction - beforeDir);
+                        if (diff > PI) diff = 2f * PI - diff;
+                        snapped = diff >= 0.15f;
                     }
                 }
 
@@ -176,10 +198,10 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
                     if (playerReader.MinRange() == 0)
                     {
                         input.StartBackward(true);
-                        wait.Fixed(160);
+                        wait.Fixed(180);
                         input.StopBackward(true);
                     }
-                    input.PressFixed(input.TurnRightKey, 780, default);
+                    input.PressFixed(input.TurnRightKey, 650, default);
                 }
 
                 wait.Update();

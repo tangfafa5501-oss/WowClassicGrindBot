@@ -346,6 +346,7 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     {
         return playerReader.TargetGuid == initialTargetGuid &&
             !playerReader.IsInMeleeRange() &&
+            playerReader.MinRange() > 18 &&
             ApproachDurationMs >= nextNearestProbeTime &&
             !input.TargetNearestTarget.OnCooldown() &&
             // Inside pull range the chase is over and a swap is all downside.
@@ -410,6 +411,7 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     private void SwapBackToInitial()
     {
         swapBackAttempts = 0;
+        SetNextStuckTimeCheck();
         PressLastTargetAndArm();
     }
 
