@@ -206,7 +206,7 @@ public sealed partial class GoapAgent : IDisposable
         this.travelDefenseGoals = this.AvailableGoals
             .Where(g => g is WalkToCorpseGoal or WaitGoal or BlacklistTargetGoal
                 or FleeGoal or FindThreatGoal or CombatGoal or ApproachTargetGoal
-                or ConsumeCorpseGoal or LootGoal or CorpseConsumedGoal)
+                or ConsumeCorpseGoal or LootGoal or SkinningGoal or CorpseConsumedGoal)
             .ToArray();
 
         combatLog.KillCredit += OnKillCredit;
@@ -324,7 +324,7 @@ public sealed partial class GoapAgent : IDisposable
         bool travelMode = vision?.TravelMode == true;
         bool travelDefending = travelMode &&
             !bits.Mounted() &&
-            (bits.Combat() || State.LootableCorpseCount > 0 || State.LastCombatKillCount > 0);
+            (bits.Combat() || State.LootableCorpseCount > 0 || State.LastCombatKillCount > 0 || State.ShouldConsumeCorpse || State.Gathering);
         if (travelMode != lastTravelMode || travelDefending != lastTravelDefending)
         {
             Plan.Clear();

@@ -48,6 +48,10 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         this.vision = vision;
 
         AddPrecondition(GoapKey.isdead, false);
+        AddPrecondition(GoapKey.producedcorpse, false);
+        AddPrecondition(GoapKey.consumecorpse, false);
+        AddPrecondition(GoapKey.shouldloot, false);
+        AddPrecondition(GoapKey.shouldgather, false);
         // Do NOT gate on incombat=false: during pure travel, taking road aggro from a higher-level
         // mob must keep running toward the destination to leash rather than stopping to fight.
     }
