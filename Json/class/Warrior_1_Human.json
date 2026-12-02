@@ -18,7 +18,7 @@
     "Sequence": [
       {
         "Name": "Flee",
-        "Requirement": "(MobCount >= 3 && Health% < 80) || (MobCount >= 2 && (Health% < 40 || (TargetHealth% > 20 && Health% < 55))) || (TargetHealth% > 25 && Health% < 35)"
+        "Requirement": "(MobCount >= 4 && Health% < 55) || (MobCount >= 3 && Health% < 45 && TargetHealth% > 30) || (MobCount >= 2 && Health% < 30 && TargetHealth% > 35) || (Health% < 22 && TargetHealth% > 30)"
       }
     ]
   },
