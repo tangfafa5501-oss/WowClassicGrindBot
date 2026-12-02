@@ -21,7 +21,7 @@ public sealed class NavmeshBakeOptions
     /// tested as the sweet spot in-game: margin for keyboard movement without
     /// sealing tight interiors (whose ceiling is any gap narrower than 2*radius).
     /// </summary>
-    public float AgentRadius { get; set; } = 0.5f;
+    public float AgentRadius { get; set; } = 0.62f;
 
     /// <summary>
     /// Largest step treated as walkable rather than a ledge, yards. Feeds the
@@ -29,7 +29,7 @@ public sealed class NavmeshBakeOptions
     /// client - but also connects climbable tree bases (1.0-1.6yd steps), so a
     /// path can route onto a tree; lower it to drop those surfaces from the mesh.
     /// </summary>
-    public float AgentMaxClimb { get; set; } = 1.6f;
+    public float AgentMaxClimb { get; set; } = 0.9f;
 
     /// <summary>
     /// Surfaces steeper than this are unwalkable, degrees. Feeds the settings
