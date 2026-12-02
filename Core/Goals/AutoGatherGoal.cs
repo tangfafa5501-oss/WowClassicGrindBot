@@ -81,6 +81,8 @@ public sealed class AutoGatherGoal : GoapGoal, IGoapEventListener, IRouteProvide
     }
 
     public override bool CanRun() =>
+        !bits.Combat() &&
+        !bits.Dead() &&
         key.Path != Array.Empty<Vector3>() &&
         (key.Path.Length == 1 && key.Path[0] != default) &&
         key.CanRun();

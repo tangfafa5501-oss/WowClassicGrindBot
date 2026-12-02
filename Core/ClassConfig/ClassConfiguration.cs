@@ -41,7 +41,7 @@ public sealed partial class ClassConfiguration
     public bool Loot { get; set; } = true;
     public bool Skin { get; set; } = true;
     public bool Herb { get; set; }
-    public bool Mine { get; set; }
+    public bool Mine { get; set; } = true;
     public bool Salvage { get; set; }
     public bool GatherCorpse => Skin || Herb || Mine || Salvage;
 

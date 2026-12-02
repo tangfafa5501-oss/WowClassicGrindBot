@@ -198,6 +198,11 @@ public static class GoalFactory
 
             ResolveLootAndSkin(services, classConfig);
 
+            if (classConfig.Mine || classConfig.Herb)
+            {
+                ResolveAutoGatherGoal(services);
+            }
+
             ResolvePetClass(services, playerReader.Class);
 
             if (classConfig.Parallel.Sequence.Length > 0)
