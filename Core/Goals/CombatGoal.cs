@@ -140,7 +140,7 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             int errTime = playerReader.UIErrorTime.Value;
             playerReader.LastUIError = UI_ERROR.NONE;
             bool isDup = errTime != 0 && errTime == lastFacingErrTime;
-            bool inCd = lastFacingTurnAt != 0 && GetElapsedTime(lastFacingTurnAt).TotalMilliseconds < 650;
+            bool inCd = lastFacingTurnAt != 0 && GetElapsedTime(lastFacingTurnAt).TotalMilliseconds < 350;
             if (!isDup && !inCd)
             {
                 lastFacingErrTime = errTime;
@@ -156,6 +156,10 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
                     input.PressFastInteract();
                     wait.Update();
                     snapped = wait.UntilCount(3, () => beforeDir != playerReader.Direction) >= 0;
+                    if (snapped)
+                    {
+                        wait.AfterEquals(450, 2, playerReader._Direction);
+                    }
                 }
 
                 if (!snapped)
@@ -163,10 +167,10 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
                     if (playerReader.MinRange() == 0)
                     {
                         input.StartBackward(true);
-                        wait.Fixed(140);
+                        wait.Fixed(160);
                         input.StopBackward(true);
                     }
-                    input.PressFixed(input.TurnRightKey, 560, default);
+                    input.PressFixed(input.TurnRightKey, 780, default);
                 }
 
                 wait.Update();

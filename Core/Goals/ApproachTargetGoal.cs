@@ -255,10 +255,14 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
                     }
                 }
 
-                Log($"Seems stuck! Clear Target.");
+                Log($"Seems stuck! Clear Target and back out of obstacle.");
 
+                combatLog.ToPull.Remove(playerReader.TargetGuid);
+                stopMoving.Stop();
                 input.PressClearTarget();
-                input.TurnRandomDir(250 + Random.Shared.Next(250));
+                input.PressFixed(input.BackwardKey, 480, default);
+                input.TurnRandomDir(650 + Random.Shared.Next(250));
+                input.PressFixed(input.ForwardKey, 420, default);
                 wait.Update();
 
                 return;
@@ -267,10 +271,14 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
 
         if (ApproachDurationMs > MAX_APPROACH_DURATION_MS)
         {
-            logger.LogWarning("Too long time. Clear Target. Turn away.");
+            logger.LogWarning("Too long time. Clear Target. Back out and turn away.");
 
+            combatLog.ToPull.Remove(playerReader.TargetGuid);
+            stopMoving.Stop();
             input.PressClearTarget();
-            input.TurnRandomDir(250 + Random.Shared.Next(250));
+            input.PressFixed(input.BackwardKey, 480, default);
+            input.TurnRandomDir(650 + Random.Shared.Next(250));
+            input.PressFixed(input.ForwardKey, 420, default);
             wait.Update();
 
             return;
