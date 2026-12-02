@@ -758,7 +758,7 @@ public static class Program
 
                 return Results.Json(new
                 {
-                    ok = !string.IsNullOrEmpty(raw) && ageMs >= 0 && ageMs < 20000,
+                    ok = !string.IsNullOrEmpty(raw) && ageMs >= 0 && ageMs < 60000,
                     ageMs,
                     frameCode,
                     active,

@@ -156,7 +156,7 @@ public sealed partial class StuckDetector
             LogUnstuckNudge(logger, attemptCount);
             stopMoving.Stop();
             input.PressFixed(input.BackwardKey, 350, token);
-            ConsoleKey strafeKey = Random.Shared.Next(2) == 0 ? input.StrafeLeftKey : input.StrafeRightKey;
+            ConsoleKey strafeKey = Random.Shared.Next(2) == 0 ? ConsoleKey.Q : ConsoleKey.E;
             input.PressFixed(strafeKey, 700, token);
             input.PressFixed(input.ForwardKey, 300, token);
             return;
