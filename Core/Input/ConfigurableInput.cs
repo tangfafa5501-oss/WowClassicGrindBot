@@ -14,15 +14,18 @@ public sealed partial class ConfigurableInput
     private readonly ILogger<ConfigurableInput> logger;
     private readonly WowProcessInput input;
     private readonly ClassConfiguration classConfig;
+    private readonly AddonBits? bits;
 
     private readonly bool Log;
 
     public ConfigurableInput(ILogger<ConfigurableInput> logger,
-        WowProcessInput input, ClassConfiguration classConfig)
+        WowProcessInput input, ClassConfiguration classConfig,
+        AddonBits? bits = null)
     {
         this.logger = logger;
         this.input = input;
         this.classConfig = classConfig;
+        this.bits = bits;
         Log = classConfig.Log;
 
         input.ForwardKey = classConfig.ForwardKey;
@@ -259,7 +262,14 @@ public sealed partial class ConfigurableInput
 
     public void PressStandUp(CancellationToken token = default) => PressRandom(StandUp, token);
 
-    public void PressClearTarget(CancellationToken token = default) => PressRandom(ClearTarget, token);
+    public void PressClearTarget(CancellationToken token = default)
+    {
+        // Guard: never send Escape when no target is selected or GameMenu is already shown,
+        // otherwise Escape pops open the in-game main menu ("综合菜单") and pauses the bot!
+        if (ClearTarget.ConsoleKey == ConsoleKey.Escape && bits != null && (!bits.Target() || bits.GameMenuWindowShown()))
+            return;
+        PressRandom(ClearTarget, token);
+    }
 
     public void PressStopAttack(CancellationToken token = default) => PressRandom(StopAttack, token);
 
