@@ -95,6 +95,9 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             mountHandler.Dismount();
         }
 
+        // Immediately brake any leftover Forward / F9 Click-to-Move momentum so we never sprint past the mob!
+        stopMoving.Stop();
+
         consecutiveFacingErrors = 0;
         lastFacingErrTime = -1;
         lastFacingTurnAt = 0;
@@ -107,6 +110,10 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         {
             input.PressFastInteract();
             wait.Update();
+            if (playerReader.IsInMeleeRange() && bits.Moving())
+            {
+                stopMoving.Stop();
+            }
         }
 
         if (bits.Target_Alive() && !bits.Auto_Attack() && Keys.Length > 0 && Keys[0].Name == "Attack")
@@ -138,6 +145,11 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         lastDirection = playerReader.Direction;
         lastMinDistance = playerReader.MinRange();
         lastMaxDistance = playerReader.MaxRange();
+
+        if (playerReader.IsInMeleeRange() && bits.Moving())
+        {
+            stopMoving.Stop();
+        }
 
         if (bits.Drowning())
         {
