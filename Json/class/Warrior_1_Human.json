@@ -1,8 +1,8 @@
 {
   "ClassName": "Warrior",
   "KeyboardOnly": true,
-  "TargetNeutral": true,
-  "NPCMaxLevels_Above": 1,
+  "TargetNeutral": false,
+  "NPCMaxLevels_Above": 0,
   "NPCMaxLevels_Below": 10,
   "IntVariables": {
     "MIN_HP_EAT%": 85,
