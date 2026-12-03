@@ -1228,15 +1228,27 @@ public sealed class NavmeshPathfinder : IDisposable
             Vector3 rcStart = NavmeshCoords.ToRc(resolvedFrom);
             Span<long> rayPath = stackalloc long[16];
 
-            frontClearYd = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad, rangeYd, rayPath);
+            // 7-ray shoulder-width fan (0°, ±14°, ±28°, ±48°):
+            // Include ±14° shoulder rays in frontClearYd so grazing a pillar/fence/wall
+            // with the character's hitbox shoulder is detected BEFORE physical contact.
+            float center0 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad, rangeYd, rayPath);
+            float shoulderL14 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad + 0.244346f, rangeYd, rayPath);
+            float shoulderR14 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad - 0.244346f, rangeYd, rayPath);
+            frontClearYd = MathF.Min(center0, MathF.Min(shoulderL14, shoulderR14));
 
-            float left24 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad + 0.418879f, rangeYd, rayPath);
+            float left28 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad + 0.488692f, rangeYd, rayPath);
             float left48 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad + 0.837758f, rangeYd, rayPath);
-            leftClearYd = MathF.Max(left24, left48 * 0.92f);
+            leftClearYd = MathF.Max(left28, left48 * 0.92f);
 
-            float right24 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad - 0.418879f, rangeYd, rayPath);
+            float right28 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad - 0.488692f, rangeYd, rayPath);
             float right48 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad - 0.837758f, rangeYd, rayPath);
-            rightClearYd = MathF.Max(right24, right48 * 0.92f);
+            rightClearYd = MathF.Max(right28, right48 * 0.92f);
+
+            // Also bias away from whichever shoulder is closer to an obstacle when front is tight.
+            if (shoulderL14 < shoulderR14 - 0.4f)
+                leftClearYd = MathF.Min(leftClearYd, shoulderL14);
+            else if (shoulderR14 < shoulderL14 - 0.4f)
+                rightClearYd = MathF.Min(rightClearYd, shoulderR14);
 
             return true;
         }
