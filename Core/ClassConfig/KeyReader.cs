@@ -438,7 +438,9 @@ public static class KeyReader
 
     private static ModifierKey GetDefaultModifier(BindingID bindingId) => bindingId switch
     {
-        BindingID.INTERACTMOUSEOVER => ModifierKey.Alt,
+        BindingID.INTERACTMOUSEOVER or
+        BindingID.STARTATTACK or
+        BindingID.FOLLOWTARGET => ModifierKey.Alt,
         BindingID.CUSTOM_CONFIG or
         BindingID.CUSTOM_FLUSH => ModifierKey.Shift,
         _ => ModifierKey.None
@@ -468,13 +470,7 @@ public static class KeyReader
         if (defaultBinding.HasValue)
         {
             key.ConsoleKey = defaultBinding.Value.ConsoleKey;
-            key.Modifier = bindingId switch
-            {
-                BindingID.INTERACTMOUSEOVER => ModifierKey.Alt,
-                BindingID.CUSTOM_CONFIG or
-                BindingID.CUSTOM_FLUSH => ModifierKey.Shift,
-                _ => ModifierKey.None
-            };
+            key.Modifier = GetDefaultModifier(bindingId);
             return true;
         }
 
