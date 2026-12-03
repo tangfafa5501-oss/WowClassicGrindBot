@@ -24,6 +24,7 @@ local MERCHANT_SELLING_FINISHED = 9999996
 local mFrame = CreateFrame("Frame", nil, UIParent)
 mFrame:RegisterEvent("MERCHANT_SHOW")
 mFrame:RegisterEvent("MERCHANT_CLOSED")
+mFrame:RegisterEvent("CONFIRM_BINDER")
 
 local mIterationCount, mIterationInterval, mTotalPrice = 500, 0.2, 0
 local mSellJunkTicker, mBagID, mBagSlot
@@ -31,10 +32,95 @@ local mSelling = false
 local mKeptUpgradeLinks = {}
 
 local REPAIR_PRIORITY_SLOTS = {16, 17, 5, 7, 8, 10, 6, 9, 1, 3, 18}
+local PROTECTED_TOOL_IDS = {
+    [6948] = true,  -- Hearthstone
+    [7005] = true,  -- Skinning Knife (剥皮小刀)
+    [2901] = true,  -- Mining Pick (矿工锄)
+    [5956] = true,  -- Blacksmith Hammer (铁匠锤)
+    [6256] = true,  -- Fishing Pole (鱼竿)
+    [118]  = true,  -- Minor Healing Potion (初级治疗药水)
+    [858]  = true,  -- Lesser Healing Potion (次级治疗药水)
+    [929]  = true,  -- Healing Potion (治疗药水)
+    [1710] = true,  -- Greater Healing Potion (强效治疗药水)
+    [3928] = true,  -- Superior Healing Potion (超强治疗药水)
+    [13446]= true,  -- Major Healing Potion (特效治疗药水)
+}
+local SKINNING_SPELL_IDS = { 8613, 8617, 8618, 10768 }
+local MINING_SPELL_IDS = { 2575, 2576, 3564, 10248, 2580 }
 local mMerchantOpen = false
 
 local function IsMerchantOpen()
     return mMerchantOpen or (DataToColor.merchantOpen == true) or (MerchantFrame and MerchantFrame:IsShown()) or false
+end
+
+local function PlayerKnowsProfession(spellIds, keywords)
+    if type(IsPlayerSpell) == "function" then
+        for _, sid in ipairs(spellIds) do
+            local ok, known = pcall(IsPlayerSpell, sid)
+            if ok and known then return true end
+        end
+    end
+    if type(GetNumSkillLines) == "function" and type(GetSkillLineInfo) == "function" then
+        local okN, n = pcall(GetNumSkillLines)
+        if okN and type(n) == "number" then
+            for i = 1, n do
+                local okS, name, isHeader = pcall(GetSkillLineInfo, i)
+                if okS and not isHeader and type(name) == "string" then
+                    for _, kw in ipairs(keywords) do
+                        if name == kw or name:find(kw, 1, true) then
+                            return true
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return false
+end
+
+local function PlayerKnowsSkinning()
+    return PlayerKnowsProfession(SKINNING_SPELL_IDS, { "剥皮", "剝皮", "Skinning" })
+end
+
+local function PlayerKnowsMining()
+    return PlayerKnowsProfession(MINING_SPELL_IDS, { "采矿", "採礦", "Mining" })
+end
+
+local function TryAutoBuyItemById(targetItemId, label)
+    if not IsMerchantOpen() then return false end
+    local cnt = (type(GetItemCount) == "function" and (GetItemCount(targetItemId, true) or 0)) or 0
+    if cnt > 0 then return false end
+    if type(GetMerchantNumItems) ~= "function" or type(GetMerchantItemLink) ~= "function" or type(BuyMerchantItem) ~= "function" then
+        return false
+    end
+    local num = GetMerchantNumItems() or 0
+    local money = (type(GetMoney) == "function" and GetMoney()) or 0
+    for i = 1, num do
+        local link = GetMerchantItemLink(i)
+        if link then
+            local iid = tonumber(string.match(link, "item:(%d+)")) or 0
+            if iid == targetItemId then
+                local _, _, price = GetMerchantItemInfo(i)
+                if (price or 0) <= money then
+                    pcall(BuyMerchantItem, i, 1)
+                    DataToColor:Print("AutoBuy: " .. label .. " (" .. tostring(targetItemId) .. ") for " .. tostring(price or 0) .. "c")
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
+local function TryAutoBuyProfessionTools()
+    local bought = false
+    if PlayerKnowsSkinning() then
+        if TryAutoBuyItemById(7005, "Skinning Knife") then bought = true end
+    end
+    if PlayerKnowsMining() then
+        if TryAutoBuyItemById(2901, "Mining Pick") then bought = true end
+    end
+    return bought
 end
 
 local function TryAutoRepair()
@@ -86,14 +172,22 @@ local function TryAutoRepair()
 end
 
 mFrame:SetScript("OnEvent", function(self, event)
-    if event == "MERCHANT_SHOW" then
+    if event == "CONFIRM_BINDER" then
+        if type(ConfirmBinder) == "function" then
+            pcall(ConfirmBinder)
+            DataToColor:Print("AutoBind: confirmed Hearthstone home")
+        end
+        return
+    elseif event == "MERCHANT_SHOW" then
         mMerchantOpen = true
         DataToColor.merchantOpen = true
         mTotalPrice, mBagID, mBagSlot = 0, -1, -1
         mKeptUpgradeLinks = {}
 
         TryAutoRepair()
+        TryAutoBuyProfessionTools()
         C_Timer.After(0.20, TryAutoRepair)
+        C_Timer.After(0.35, TryAutoBuyProfessionTools)
 
         if mSellJunkTicker then mSellJunkTicker:Cancel() end
         mSellJunkTicker = C_Timer.NewTicker(mIterationInterval, SellJunkFunc, mIterationCount)
@@ -196,6 +290,32 @@ local function IsLikelyFoodConsumable(itemName, classID, subClassID)
     return true
 end
 
+local function IsSkinningOrMiningMaterial(itemName, rarity, classID, subClassID)
+    -- Only protect White+ (rarity >= 1); grey junk (rarity == 0) is still sold.
+    if (rarity or 0) < 1 then return false end
+    -- WoW Classic Trade Goods (classID == 7):
+    --   subClassID 6 = Leather/Hide/Scale (剥皮产物)
+    --   subClassID 7 = Metal & Stone (采矿产物：矿石、石头、锭)
+    --   subClassID 4 = Jewelcrafting/Gems (采矿伴生宝石：孔雀石、虎眼石、暗影石等)
+    if classID == 7 and (subClassID == 6 or subClassID == 7 or subClassID == 4) then
+        return true
+    end
+    local nm = tostring(itemName or "")
+    if nm == "" then return false end
+    if classID == 7 or classID == nil then
+        local nmL = nm:lower()
+        if nm:find("皮", 1, true) or nm:find("毛皮", 1, true) or nm:find("鳞片", 1, true) or nm:find("鱗片", 1, true)
+            or nm:find("矿石", 1, true) or nm:find("礦石", 1, true) or nm:find("石头", 1, true) or nm:find("石頭", 1, true)
+            or nm:find("铜锭", 1, true) or nm:find("锡锭", 1, true) or nm:find("银锭", 1, true) or nm:find("铁锭", 1, true) or nm:find("金锭", 1, true) or nm:find("秘银锭", 1, true) or nm:find("瑟银锭", 1, true)
+            or nm:find("孔雀石", 1, true) or nm:find("虎眼石", 1, true) or nm:find("暗影石", 1, true) or nm:find("绿玛瑙", 1, true) or nm:find("黄水晶", 1, true) or nm:find("青绿石", 1, true)
+            or nmL:find("leather", 1, true) or nmL:find("hide", 1, true) or nmL:find("scale", 1, true)
+            or nmL:find(" ore", 1, true) or nmL:find(" stone", 1, true) or nmL:find(" bar", 1, true) then
+            return true
+        end
+    end
+    return false
+end
+
 -- Build smart sell plan (fafa 2026-11-30):
 -- Keep: Hearthstone (6948), Quest & Quest-Starter items, active quest collect items,
 --       Green/Blue/Purple+ (rarity >= 2), better equippable gear, upgrade bags,
@@ -243,10 +363,12 @@ function DataToColor:BuildSellPlan()
         local keep = false
         if c.price <= 0 then
             keep = true
-        elseif c.id == 6948 then
-            keep = true -- Hearthstone
+        elseif PROTECTED_TOOL_IDS[c.id] or (type(c.name) == "string" and (c.name:find("剥皮小刀") or c.name:find("Skinning Knife") or c.name:find("矿工锄") or c.name:find("礦工鋤") or c.name:find("Mining Pick") or c.name:find("铁匠锤") or c.name:find("鱼竿") or c.name:find("治疗药水") or c.name:lower():find("healing potion"))) then
+            keep = true -- Hearthstone, Profession Tools & Healing Potions (never sell!)
         elseif c.isQuest then
             keep = true -- Quest or Quest-starter item
+        elseif IsSkinningOrMiningMaterial(c.name, c.rarity, c.classID, c.subClassID) then
+            keep = true -- Skinning & Mining materials (keep for user!)
         elseif c.rarity == nil or c.rarity >= 2 then
             keep = true -- Keep Green/Blue/Purple+ (iron rule: never sell Blue/Purple+)
         elseif c.key == bestFoodKey then
@@ -461,6 +583,23 @@ do
                                     lastGossipAct = now
                                     pcall(C_GossipInfo.SelectOption, opt.gossipOptionID)
                                     return
+                                end
+                            end
+                        end
+                        local curBind = (type(GetBindLocation) == "function" and tostring(GetBindLocation() or "")) or ""
+                        local curSub = (type(GetSubZoneText) == "function" and tostring(GetSubZoneText() or "")) or ""
+                        local curZone = (type(GetZoneText) == "function" and tostring(GetZoneText() or "")) or ""
+                        local needBind = (curBind == "") or (curSub ~= "" and curBind ~= curSub and curBind ~= curZone)
+                        if needBind then
+                            for _, opt in ipairs(opts) do
+                                if opt and opt.gossipOptionID then
+                                    local nm = tostring(opt.name or "")
+                                    local tp = tostring(opt.type or ""):lower()
+                                    if opt.icon == 132052 or tp == "binder" or nm:find("把这里") or nm:find("设成我的家") or nm:lower():find("inn your home") then
+                                        lastGossipAct = now
+                                        pcall(C_GossipInfo.SelectOption, opt.gossipOptionID)
+                                        return
+                                    end
                                 end
                             end
                         end
