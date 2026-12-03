@@ -49,7 +49,7 @@ internal sealed class Program
 
     /// <summary>Suites that need no WoW process - see the attach decision in Main.</summary>
     private static readonly HashSet<string> offlineSuites =
-        new(StringComparer.OrdinalIgnoreCase) { "navmesh", "routegen" };
+        new(StringComparer.OrdinalIgnoreCase) { "navmesh", "routegen", "bugbook" };
 
     public static void Main(string[] args)
     {
@@ -95,6 +95,14 @@ internal sealed class Program
         }
 
         // Suites that need neither a running WoW process nor screen capture.
+        if (remaining.Count > 0 && remaining[0].Equals("bugbook", StringComparison.OrdinalIgnoreCase))
+        {
+            int exitCode = Bugbook.Test_Bugbook.Run();
+            Log.CloseAndFlush();
+            Environment.Exit(exitCode);
+            return;
+        }
+
         if (remaining.Count > 0 && remaining[0].Equals("navmesh", StringComparison.OrdinalIgnoreCase))
         {
             Test_NavmeshCoords(remaining.GetRange(1, remaining.Count - 1).ToArray());
