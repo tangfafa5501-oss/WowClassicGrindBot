@@ -99,10 +99,14 @@ public sealed partial class StuckDetector
                 bestDistance = MAX_RANGE;
                 bestTime = GetTimestamp();
             }
-            else if (bestDistance >= MAX_RANGE)
+            else
             {
+                // Re-anchor bestDistance to the new lookahead point while preserving
+                // attemptCount and bestTime (the unreachable clock), so a further-away
+                // repath lookahead point never falsely fails IsGettingCloser()!
                 bestDistance = DistanceToTarget(playerReader.WorldPos, worldTarget);
-                bestTime = GetTimestamp();
+                if (bestTime == 0)
+                    bestTime = GetTimestamp();
             }
         }
     }

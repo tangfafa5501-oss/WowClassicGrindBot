@@ -421,7 +421,7 @@ public sealed partial class Navigation : IDisposable
 
             OnAnyPointReached?.Invoke();
             UpdateTotalRoute();
-            stuckDetector.SetTargetLocation(spline.PointAt(cmd.StuckTargetIndex), resetUnreachable: false);
+            stuckDetector.SetTargetLocation(spline.PointAt(cmd.StuckTargetIndex));
 
             LogSplineConsumed(logger, cmd.ConsumedPoints, routeToNextWaypoint.Count);
         }
