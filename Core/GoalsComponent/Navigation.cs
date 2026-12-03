@@ -135,6 +135,10 @@ public sealed partial class Navigation : IDisposable
     /// <summary>Stuck duration that clears the route and dismounts, ms.</summary>
     private const double StuckClearRouteMs = 10_000;
 
+    // Universal terrain pre-jump cooldown (curbs/rocks/porch lips/steep steps).
+    private long lastProactiveJumpMs;
+    private const long ProactiveJumpCooldownMs = 2200;
+
     private bool SplineActive =>
         splineSettings.Enabled && pather.PathsAreSmoothed && spline.HasPath;
 
@@ -312,6 +316,7 @@ public sealed partial class Navigation : IDisposable
             if (stuckDetector.IsGettingCloser())
             {
                 AdjustHeading(heading, token);
+                TryProactiveTerrainJump(playerW, movingForward: true, token);
             }
             else
             {
@@ -496,6 +501,46 @@ public sealed partial class Navigation : IDisposable
             input.StopForward(true);
 
         ApplyTurn(cmd.Turn);
+
+        if (cmd.Forward && !cmd.Braking)
+        {
+            TryProactiveTerrainJump(playerW, movingForward: true, token);
+        }
+    }
+
+    /// <summary>
+    /// Universal terrain "Detour vs Pre-Jump" lookahead:
+    /// Tall obstacles (>0.9yd fences/walls/trees/cliffs) are detoured by Detour Navmesh
+    /// (AgentRadius=0.62, AgentMaxClimb=0.9, EdgeMargin=1.5). For climbable step-ups
+    /// directly along the path (curbs, rocks, porch lips, bridge thresholds: +0.42..+1.25yd
+    /// over 1.0..4.0yd with slope >= 0.30), jump proactively in stride before hitting the lip.
+    /// Never pre-jump near downward drop-offs/cliffs (dz < -1.2yd).
+    /// </summary>
+    private void TryProactiveTerrainJump(Vector3 playerW, bool movingForward, CancellationToken token)
+    {
+        if (!movingForward || walking || bits.Falling() || bits.Swimming() || playerW.Z == 0f)
+            return;
+
+        long nowMs = Environment.TickCount64;
+        if (nowMs - lastProactiveJumpMs < ProactiveJumpCooldownMs)
+            return;
+
+        if (!routeToNextWaypoint.TryPeek(out Vector3 nextW) || nextW.Z == 0f)
+            return;
+
+        float dxy = playerW.WorldDistanceXYTo(nextW);
+        if (dxy < 1.0f || dxy > 4.0f)
+            return;
+
+        float dz = nextW.Z - playerW.Z;
+        if (dz < -1.2f)
+            return;
+
+        if (dz >= 0.42f && dz <= 1.25f && (dz / dxy) >= 0.30f)
+        {
+            lastProactiveJumpMs = nowMs;
+            input.PressJump(token);
+        }
     }
 
     private void ApplyTurn(TurnState desired)

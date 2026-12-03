@@ -24,7 +24,9 @@ namespace PPather.Navmesh;
 public sealed class NavmeshEndpointResolver
 {
     public const float HorizontalExtent = 3f;
+    public const float HorizontalExtentWide = 10f;
     public const float VerticalExtentNear = 5f;
+    public const float VerticalExtentExplicitFallback = 12f;
     public const float VerticalExtentFar = 50f;
     public const float VerticalExtentColumn = 2000f;
 
@@ -104,14 +106,27 @@ public sealed class NavmeshEndpointResolver
     {
         Vector3 rc = NavmeshCoords.ToRc(wow);
 
+        // Stage 1: tight box on the exact elevation requested.
         DtStatus status = query.FindNearestPoly(rc,
             new Vector3(HorizontalExtent, VerticalExtentNear, HorizontalExtent),
             filter, out long nearestRef, out Vector3 nearestPt, out _);
 
+        // Stage 2: expand horizontally on the SAME elevation BEFORE expanding vertically.
+        // Prevents a coordinate slightly inside a cave wall, pillar, cliff face, or bridge
+        // railing from snapping up/down onto a roof or mountain top 30-50yd away.
         if (!status.Succeeded() || nearestRef == 0)
         {
             status = query.FindNearestPoly(rc,
-                new Vector3(HorizontalExtent, VerticalExtentFar, HorizontalExtent),
+                new Vector3(HorizontalExtentWide, VerticalExtentNear, HorizontalExtentWide),
+                filter, out nearestRef, out nearestPt, out _);
+        }
+
+        // Stage 3: guarded vertical fallback (capped at +-12yd instead of +-50yd) so
+        // explicit-Z points never jump across floors or onto cave roofs.
+        if (!status.Succeeded() || nearestRef == 0)
+        {
+            status = query.FindNearestPoly(rc,
+                new Vector3(HorizontalExtent, VerticalExtentExplicitFallback, HorizontalExtent),
                 filter, out nearestRef, out nearestPt, out _);
         }
 
