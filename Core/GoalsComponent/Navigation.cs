@@ -234,10 +234,9 @@ public sealed partial class Navigation : IDisposable
         active = true;
 
         bool indoorsNow = bits.Indoors();
-        if (hasLastIndoors && indoorsNow != lastIndoors)
-        {
-            playerReader.WorldPosZ = 0;
-        }
+        // Do NOT wipe WorldPosZ = 0 when crossing a doorway (indoorsNow != lastIndoors):
+        // under giant trees/arches (e.g. Aldrassil in Teldrassil), WoW flips IsIndoors()=false
+        // right beneath the canopy, and wiping Z=0 snaps Detour to the roof (Z=1381) instead of 1F (Z=1323)!
         if (bits.Swimming() && playerReader.WorldPosZ > 2.0f)
         {
             playerReader.WorldPosZ = 0.2f;
@@ -375,7 +374,8 @@ public sealed partial class Navigation : IDisposable
                         mountHandler.Dismount();
 
                     LogClearRouteToWaypointStuck(logger, stuckDetector.ActionDurationMs);
-                    playerReader.WorldPosZ = 0;
+                    if (!bits.Indoors() && playerReader.WorldPosZ == 0)
+                        playerReader.WorldPosZ = 0;
                     stuckDetector.ResetActionTimerOnly();
                     routeToNextWaypoint.Clear();
                     return;
@@ -467,9 +467,8 @@ public sealed partial class Navigation : IDisposable
             {
                 LogSplineOffPath(logger, cmd.OffPathDistance);
                 HandleRapidSameSpotRepath(playerW);
-                // Reset cached WorldPosZ so fresh 3D re-path resolves the true current floor
-                // (prevents infinite off-path loop when outdoor hill has a stale underground Z).
-                playerReader.WorldPosZ = 0;
+                // Preserve cached WorldPosZ across routine OffPath repaths so multi-floor buildings
+                // and giant-tree canopies (e.g. Aldrassil) never snap onto the roof (Z=1381).
                 spline.Clear();
                 ReleaseTurnKeys();
                 routeToNextWaypoint.Clear();
@@ -483,7 +482,6 @@ public sealed partial class Navigation : IDisposable
         if (Apply3DCollisionAvoidance(playerW, ref forward, ref turn))
         {
             HandleRapidSameSpotRepath(playerW);
-            playerReader.WorldPosZ = 0;
             spline.Clear();
             ReleaseTurnKeys();
             routeToNextWaypoint.Clear();
@@ -524,7 +522,6 @@ public sealed partial class Navigation : IDisposable
                     mountHandler.Dismount();
 
                 LogClearRouteToWaypointStuck(logger, stuckDetector.ActionDurationMs);
-                playerReader.WorldPosZ = 0;
                 stuckDetector.ResetActionTimerOnly();
                 spline.Clear();
                 ReleaseTurnKeys();
@@ -1041,6 +1038,11 @@ public sealed partial class Navigation : IDisposable
                 playerReader.WorldPosZ = worldPos.Z;
 
                 logger.LogWarning("Found closest spawn {Name}", creature.Name);
+            }
+            else if (failedAttempt == 2 && bits.Indoors() && playerReader.WorldPosZ != 0)
+            {
+                // Last-resort indoor recovery: let NavmeshEndpointResolver pick lowest interior floor (1F)
+                playerReader.WorldPosZ = 0;
             }
  
             if (failedAttempt > 2)
