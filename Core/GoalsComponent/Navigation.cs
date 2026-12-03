@@ -618,7 +618,7 @@ public sealed partial class Navigation : IDisposable
             {
                 visionAvoidHoldLeft = avoidLeft;
                 visionAvoidHoldBrake = vStrength >= 0.55f;
-                visionAvoidHoldUntilMs = nowMs + VisionAvoidHoldMs;
+                visionAvoidHoldUntilMs = nowMs + (visionAvoidHoldBrake ? 340 : 160);
                 turn = avoidLeft ? TurnState.Left : TurnState.Right;
                 if (visionAvoidHoldBrake)
                     forward = false;
@@ -964,7 +964,10 @@ public sealed partial class Navigation : IDisposable
         ReleaseTurnKeys();
 
         Vector3 playerW = playerReader.WorldPos;
-        Vector3 targetW = wayPoints.Peek();
+        if (!wayPoints.TryPeek(out Vector3 targetW))
+        {
+            return;
+        }
         float distance = playerW.WorldDistanceXYTo(targetW);
         float verticalDz = (targetW.Z != 0f && playerW.Z != 0f) ? MathF.Abs(targetW.Z - playerW.Z) : 0f;
         bool need3DFloorPath = targetW.Z != 0f && (playerW.Z == 0f || verticalDz > 4.0f);
@@ -1109,7 +1112,12 @@ public sealed partial class Navigation : IDisposable
 
         if (routeToNextWaypoint.Count == 0)
         {
-            routeToNextWaypoint.Push(wayPoints.Peek());
+            if (!wayPoints.TryPeek(out Vector3 fallbackWp))
+            {
+                UpdateTotalRoute();
+                return;
+            }
+            routeToNextWaypoint.Push(fallbackWp);
 
             if (debug)
                 LogDebug($"RefillRouteToNextWaypoint -- WayPoint reached! {wayPoints.Count}");
@@ -1127,9 +1135,14 @@ public sealed partial class Navigation : IDisposable
             rapidRepathCount = 0;
             rapidRepathWindowStartMs = 0;
         }
-        stuckDetector.SetTargetLocation(
-            SplineActive ? spline.PointAt(2) : routeToNextWaypoint.Peek(),
-            resetUnreachable: isNewDestination);
+        if (SplineActive)
+        {
+            stuckDetector.SetTargetLocation(spline.PointAt(2), resetUnreachable: isNewDestination);
+        }
+        else if (routeToNextWaypoint.TryPeek(out Vector3 nextPt))
+        {
+            stuckDetector.SetTargetLocation(nextPt, resetUnreachable: isNewDestination);
+        }
         UpdateTotalRoute();
 
         OnPathCalculated?.Invoke();
