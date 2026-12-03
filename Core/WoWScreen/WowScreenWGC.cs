@@ -93,6 +93,8 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
     private GraphicsCaptureItem? captureItem;
     private Direct3D11CaptureFramePool? framePool;
     private GraphicsCaptureSession? captureSession;
+    private IntPtr capturedHwnd;
+    private long lastRebindAttemptTick;
 
     private bool deviceRemoved;
 
@@ -173,10 +175,12 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
 
     private void InitializeCapture()
     {
+        IntPtr targetHwnd = process.MainWindowHandle;
         // Create capture item for WoW window
-        captureItem = GraphicsCaptureInterop.CreateCaptureItemForWindow(process.MainWindowHandle)
+        captureItem = GraphicsCaptureInterop.CreateCaptureItemForWindow(targetHwnd)
             ?? throw new InvalidOperationException(
-                $"Failed to create GraphicsCaptureItem for window handle {process.MainWindowHandle}");
+                $"Failed to create GraphicsCaptureItem for window handle {targetHwnd}");
+        capturedHwnd = targetHwnd;
 
         // Subscribe to size changes
         captureItem.Closed += OnCaptureItemClosed;
@@ -200,7 +204,8 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
 
     private void OnCaptureItemClosed(GraphicsCaptureItem sender, object args)
     {
-        logger.LogWarning("Capture item closed - WoW window may have been closed");
+        logger.LogWarning("Capture item closed - WoW window may have been closed; will auto-rebind when WoW returns");
+        capturedHwnd = IntPtr.Zero;
         StopCapture();
     }
 
@@ -418,6 +423,29 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
     [SkipLocalsInit]
     private void UpdateCore()
     {
+        // Auto-rebind WGC capture whenever WoW restarts with a new PID/HWND or capture closed
+        IntPtr currentHwnd = process.MainWindowHandle;
+        if (currentHwnd != IntPtr.Zero && (captureSession == null || currentHwnd != capturedHwnd))
+        {
+            long nowTick = Environment.TickCount64;
+            if (nowTick - lastRebindAttemptTick >= 1500)
+            {
+                lastRebindAttemptTick = nowTick;
+                try
+                {
+                    StopCapture();
+                    InitializeCapture();
+                    clientOffset = NativeMethods.GetClientAreaOffset(currentHwnd);
+                    logger.LogWarning("WGC auto-rebound to new WoW window handle {Hwnd} (PID {Pid})", currentHwnd, process.Id);
+                }
+                catch (Exception ex)
+                {
+                    logger.LogDebug(ex, "WGC rebind attempt deferred for hwnd {Hwnd}", currentHwnd);
+                }
+            }
+            return;
+        }
+
         // Get latest window rect
         GetRectangle(out Rectangle newRect);
 
