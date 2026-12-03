@@ -731,6 +731,14 @@ public sealed class NavmeshPathfinder : IDisposable
                 continue;
             }
 
+            // NEVER teleport start across floors (> 8yd vertical jump): a multi-floor gap
+            // must be solved by the WMO 1:1 spiral-stair / stair-bridge solver rather than
+            // faking a 1-poly arrival on the destination's floor!
+            if (MathF.Abs(candidatePos.Y - rcStart.Y) > 8.0f)
+            {
+                continue;
+            }
+
             if (++probes > MaxRetargetCandidates)
             {
                 break;
