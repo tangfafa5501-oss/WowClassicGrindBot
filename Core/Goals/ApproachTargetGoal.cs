@@ -347,20 +347,11 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     {
         return playerReader.TargetGuid == initialTargetGuid &&
             !playerReader.IsInMeleeRange() &&
-            playerReader.MinRange() > 18 &&
+            playerReader.MinRange() > 12 &&
             ApproachDurationMs >= nextNearestProbeTime &&
             !input.TargetNearestTarget.OnCooldown() &&
-            // Inside pull range the chase is over and a swap is all downside.
-            // Tab-targeting with an auto attack running engages whatever it
-            // lands on: Auto Shot fires the moment the new target is acquired,
-            // so even switching straight back leaves a second mob pulled and
-            // inbound. Beyond that, a warrior reaches charge range long before
-            // melee, so the plan flips between this goal and PullTargetGoal and
-            // every re-entry re-arms the probe - trading targets there is how
-            // the bot closes on two mobs and pulls neither. Out of pull range
-            // the swap costs nothing, and that is where a closer target is
-            // worth finding.
-            !playerReader.WithInPullRange();
+            !bits.Auto_Attack() &&
+            !playerReader.IsCasting();
     }
 
     private bool JudgeCloserTarget()
