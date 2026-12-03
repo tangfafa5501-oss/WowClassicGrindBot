@@ -39,6 +39,7 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
 
     private readonly IBlacklist targetBlacklist;
     private readonly TargetFinder targetFinder;
+    private readonly VisualPerceptionState? vision;
     private readonly NpcNames npcNameToFind;
 
     private const int MIN_TIME_TO_START_CYCLE_PROFESSION = 5000;
@@ -98,12 +99,14 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
         IMountHandler mountHandler, TargetFinder targetFinder,
         IBlacklist targetBlacklist,
         RouteGenerator routeGenerator,
-        WorldMapAreaDB worldMapAreaDB)
+        WorldMapAreaDB worldMapAreaDB,
+        VisualPerceptionState? vision = null)
     : base("Follow " + pathSettings.DisplayName)
     {
         this.cost = cost;
         this.routeGenerator = routeGenerator;
         this.worldMapAreaDB = worldMapAreaDB;
+        this.vision = vision;
 
         this.logger = logger;
         this.input = input;
@@ -297,8 +300,11 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
 
         while (!sideActivityCts.IsCancellationRequested)
         {
+            NpcNames searchNames = (vision != null && vision.HasQuestNpcWhitelist)
+                ? (npcNameToFind | NpcNames.Neutral)
+                : npcNameToFind;
             if (pathSettings.CanRunSideActivity() &&
-                targetFinder.Search(npcNameToFind, bits.Target_NotDead, sideActivityCts.Token))
+                targetFinder.Search(searchNames, bits.Target_NotDead, sideActivityCts.Token))
             {
                 if (bits.Target() && (targetBlacklist.Is() || !bits.Target_Hostile()))
                 {

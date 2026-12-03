@@ -20,6 +20,7 @@ internal static class Test_Bugbook
             ("BUG-103", "Blacklist Elite/PathBlocker Guard & AutoGathering KeyOptional", Test_Bug103_BlacklistAndAutoGatherGuards),
             ("BUG-104", "CombatLog RecentlyDead & SoftInteract_Dead Guard Against Post-Kill Spin", Test_Bug104_CombatLogDeadMobNoSpin),
             ("BUG-105", "GoToPointGoal HandleReached Same-Spot Retry Cap (No Stutter-Step Loop)", Test_Bug105_GoToPointSameSpotRetryCap),
+            ("BUG-106", "FollowRouteGoal Includes NpcNames.Neutral Under Quest Whitelist", Test_Bug106_FollowRouteNeutralQuestTargets),
         };
 
         int failed = 0;
@@ -186,5 +187,16 @@ internal static class Test_Bugbook
             src.Contains("sameSpotReachedCount < 3", StringComparison.Ordinal) &&
             src.Contains("bool canRetry = sameSpotReachedCount < 3 && wrongFloorRetryCount < 3;", StringComparison.Ordinal),
             "GoToPointGoal.HandleReached() must cap dxy>10 retries with sameSpotReachedCount < 3 to prevent 448x stutter-step loops!");
+    }
+
+    private static void Test_Bug106_FollowRouteNeutralQuestTargets()
+    {
+        string root = FindRepoRoot();
+        string frPath = Path.Combine(root, "Core", "Goals", "FollowRouteGoal.cs");
+        string src = File.ReadAllText(frPath);
+        Assert(
+            src.Contains("vision.HasQuestNpcWhitelist", StringComparison.Ordinal) &&
+            src.Contains("npcNameToFind | NpcNames.Neutral", StringComparison.Ordinal),
+            "FollowRouteGoal.cs must search NpcNames.Neutral when HasQuestNpcWhitelist is active so yellow quest mobs (e.g. Webwood Spiders #1986) are targeted!");
     }
 }
