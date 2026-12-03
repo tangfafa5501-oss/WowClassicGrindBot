@@ -157,9 +157,11 @@ public sealed partial class Navigation : IDisposable
     private float lastLeftClearYd = ScanRangeYd;
     private float lastRightClearYd = ScanRangeYd;
 
-    // Layer 2 GPU 5-sector depth vision 2-phase pivot->step-around + short-term obstacle memory (20s TTL)
+    // Layer 2 GPU 5-sector depth vision 2-phase pivot->step-around with anti-spin cap
+    private long visionAvoidStartMs;
     private long visionAvoidPivotUntilMs;
     private long visionAvoidHoldUntilMs;
+    private long visionAvoidCooldownUntilMs;
     private bool visionAvoidHoldLeft;
     private bool visionAvoidHoldBrake;
     private const long VisionAvoidHoldMs = 420;
@@ -610,49 +612,57 @@ public sealed partial class Navigation : IDisposable
         {
             blocked3DSinceMs = 0;
 
-            // Layer 2A: Real-time GPU 5-sector depth vision obstacle avoidance with 2-phase
-            // Pivot (220ms brake+turn) -> Step-Around (500ms walk forward past the obstacle)
-            // so the bot physically clears trees/rocks instead of pivoting in place and snapping back!
+            // Layer 2A: Real-time GPU 5-sector depth vision obstacle avoidance.
+            // Phase 1: brake+turn in locked direction until front is ACTUALLY clear (capped at 2.2s, then 2.5s cooldown
+            // so SplineFollower / StuckDetector can escape cleanly and the bot NEVER spins in place for 10+ seconds).
+            // Phase 2: once front is clear, walk forward 400ms to physically clear the obstacle.
             if (nowMs < visionAvoidHoldUntilMs)
             {
-                if (nowMs < visionAvoidPivotUntilMs)
+                if (visionAvoidStartMs > 0 && nowMs - visionAvoidStartMs >= 2200)
                 {
+                    visionAvoidStartMs = 0;
+                    visionAvoidPivotUntilMs = 0;
+                    visionAvoidHoldUntilMs = 0;
+                    visionAvoidCooldownUntilMs = nowMs + 2500;
+                    return false;
+                }
+
+                bool stillBlocked = vision != null && vision.ShouldProactiveSteer(out _, out _);
+                if (nowMs < visionAvoidPivotUntilMs || stillBlocked)
+                {
+                    // Keep turning in the SAME locked direction until the wall is no longer in front of us
                     turn = visionAvoidHoldLeft ? TurnState.Left : TurnState.Right;
-                    if (visionAvoidHoldBrake)
+                    if (visionAvoidHoldBrake || stillBlocked)
                         forward = false;
+                    if (stillBlocked && nowMs >= visionAvoidPivotUntilMs)
+                    {
+                        visionAvoidPivotUntilMs = nowMs + 140;
+                        visionAvoidHoldUntilMs = visionAvoidPivotUntilMs + 400;
+                    }
                 }
                 else
                 {
-                    // Phase 2: walk forward along the newly cleared heading without letting SplineFollower snap back
+                    // Front is verified clear: walk straight forward past the obstacle
                     turn = TurnState.None;
                     forward = true;
                 }
                 return false;
             }
 
-            if (vision != null && vision.ShouldProactiveSteer(out bool avoidLeft, out float vStrength))
+            if (nowMs >= visionAvoidCooldownUntilMs && vision != null && vision.ShouldProactiveSteer(out bool avoidLeft, out float vStrength))
             {
+                visionAvoidStartMs = nowMs;
                 visionAvoidHoldLeft = avoidLeft;
                 visionAvoidHoldBrake = vStrength >= 0.55f;
                 visionAvoidPivotUntilMs = nowMs + (visionAvoidHoldBrake ? 220 : 140);
-                visionAvoidHoldUntilMs = visionAvoidPivotUntilMs + (visionAvoidHoldBrake ? 500 : 120);
+                visionAvoidHoldUntilMs = visionAvoidPivotUntilMs + (visionAvoidHoldBrake ? 400 : 120);
                 turn = avoidLeft ? TurnState.Left : TurnState.Right;
                 if (visionAvoidHoldBrake)
                     forward = false;
-                if (vStrength >= 0.70f)
-                    RecordObstacleAhead(playerW, playerReader.Direction, nowMs);
                 vision.RecordProactiveAvoid();
                 return false;
             }
 
-            // Layer 2B: Short-term obstacle memory repulsion (20s TTL) prevents walking straight
-            // back into a tree/crate/ramp wall that just blocked us seconds ago.
-            if (TryRepelFromRecentObstacles(playerW, playerReader.Direction, nowMs, out bool repelLeft, out bool repelBrake))
-            {
-                turn = repelLeft ? TurnState.Left : TurnState.Right;
-                if (repelBrake)
-                    forward = false;
-            }
             return false;
         }
 
