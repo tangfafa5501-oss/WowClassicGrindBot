@@ -1,6 +1,7 @@
 {
   "ClassName": "Priest",
   "Loot": true,
+  "CheckTargetGivesExp": true,
   "PathFilename": "_pack\\1-20\\Draenei\\1-5_Azuremyst Isle.json",
   "PathThereAndBack": true,
   "PathReduceSteps": true,
