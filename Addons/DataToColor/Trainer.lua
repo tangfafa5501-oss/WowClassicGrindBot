@@ -361,13 +361,46 @@ do
     local qTostring = tostring
     local TRACKED_QIDS = {
         6,7,11,15,18,21,33,35,37,39,40,45,47,52,54,60,61,62,71,76,83,84,85,86,87,88,
-        106,107,109,111,112,114,184,239,783,1097,1598,1685,1688,1689,1860,1861,2158,
-        3100,3101,3102,3103,3104,3105,3903,3904,3905,5261,5545,5623,5624,
+        106,107,109,111,112,114,170,179,182,183,184,218,233,234,239,282,310,311,312,313,314,315,317,318,319,320,384,400,412,413,414,416,417,418,419,420,
+        456,457,458,459,487,488,489,783,916,917,918,919,920,921,922,923,927,928,929,930,931,932,933,935,937,938,940,997,
+        1097,1581,1598,1685,1688,1689,1860,1861,2158,2159,2438,2459,2518,2519,
+        3100,3101,3102,3103,3104,3105,3106,3107,3108,3109,3110,3112,3113,3114,3115,3116,3117,3118,3119,3120,
+        3361,3364,3365,3519,3521,3522,3903,3904,3905,4495,5261,5545,5621,5622,5623,5624,
         91723,91724,91725,91732,91733,91736,91738,91740,91741,91743,91745,91751,91752,
         91758,91772,91775,92124,92479,94774,94792,94793,94863,94864,95998,96626,96627,
-        97915,97916,97917,97918,97919,97920,97921,97922,97923,97924,97925,
+        97915,97916,97917,97918,97919,97920,97921,97922,97923,97924,97925,97977,97979,
         99127,99128,99129,99130,99131,99143,
     }
+    local qGuideQidsCache = {}
+    local qGuideCacheKey = ""
+    local function QCollectGuideQids()
+        local ps = _G.Polestar or _G.PolestarGuides
+        local g = ps and (ps.CurrentGuide or (ps.GetCurrentGuide and select(2, pcall(ps.GetCurrentGuide, ps)))) or nil
+        if type(g) ~= "table" or type(g.steps) ~= "table" then
+            return qGuideQidsCache
+        end
+        local key = qTostring(g.id or g.name or #g.steps)
+        if key == qGuideCacheKey and #qGuideQidsCache > 0 then
+            return qGuideQidsCache
+        end
+        local out, dup = {}, {}
+        for i = 1, #g.steps do
+            local st = g.steps[i]
+            if type(st) == "table" and type(st.goals) == "table" then
+                for j = 1, #st.goals do
+                    local gl = st.goals[j]
+                    local qid = type(gl) == "table" and tonumber(gl.quest) or 0
+                    if qid and qid > 0 and not dup[qid] then
+                        dup[qid] = true
+                        out[#out + 1] = qid
+                    end
+                end
+            end
+        end
+        qGuideCacheKey = key
+        qGuideQidsCache = out
+        return out
+    end
     local qSessionDone = {}
     local qFrameCode = 0
     local qDiagTag = ""
@@ -442,12 +475,25 @@ do
 
         local compParts, seen = {}, {}
         if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
+            local guideQids = QCollectGuideQids()
+            for i = 1, #guideQids do
+                local qid = guideQids[i]
+                if not seen[qid] then
+                    local okC, fl = pcall(C_QuestLog.IsQuestFlaggedCompleted, qid)
+                    if okC and fl then
+                        compParts[#compParts + 1] = qTostring(qid)
+                        seen[qid] = true
+                    end
+                end
+            end
             for i = 1, #TRACKED_QIDS do
                 local qid = TRACKED_QIDS[i]
-                local okC, fl = pcall(C_QuestLog.IsQuestFlaggedCompleted, qid)
-                if okC and fl then
-                    compParts[#compParts + 1] = qTostring(qid)
-                    seen[qid] = true
+                if not seen[qid] then
+                    local okC, fl = pcall(C_QuestLog.IsQuestFlaggedCompleted, qid)
+                    if okC and fl then
+                        compParts[#compParts + 1] = qTostring(qid)
+                        seen[qid] = true
+                    end
                 end
             end
         end
