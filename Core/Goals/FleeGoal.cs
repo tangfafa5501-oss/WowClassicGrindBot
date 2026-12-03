@@ -29,6 +29,7 @@ public sealed class FleeGoal : GoapGoal, IRouteProvider
     private readonly Navigation navigation;
     private readonly AddonBits bits;
     private readonly CastingHandler castingHandler;
+    private readonly IPPather pather;
 
     private readonly SafeSpotCollector safeSpotCollector;
 
@@ -42,7 +43,8 @@ public sealed class FleeGoal : GoapGoal, IRouteProvider
         CastingHandler castingHandler,
         ClassConfiguration classConfiguration, Navigation playerNavigation,
         ClassConfiguration classConfig,
-        SafeSpotCollector safeSpotCollector)
+        SafeSpotCollector safeSpotCollector,
+        IPPather pather)
         : base(nameof(FleeGoal))
     {
         this.logger = logger;
@@ -61,6 +63,7 @@ public sealed class FleeGoal : GoapGoal, IRouteProvider
         Keys = classConfiguration.Flee.Sequence;
 
         this.safeSpotCollector = safeSpotCollector;
+        this.pather = pather;
     }
 
     #region IRouteProvider
@@ -120,6 +123,28 @@ public sealed class FleeGoal : GoapGoal, IRouteProvider
             if (distYards >= 4f)
             {
                 dir = delta / distYards;
+            }
+        }
+        else
+        {
+            // No breadcrumb trail yet: probe 3D Navmesh behind the player to avoid fleeing straight into a dead-end mine wall.
+            float backHeading = playerReader.Direction + MathF.PI;
+            if (pather.TryScanObstacleFan3D(
+                    playerReader.UIMapId.Value,
+                    bits.Indoors(),
+                    playerWorld,
+                    backHeading,
+                    12f,
+                    out float backClear,
+                    out float backLeftClear,
+                    out float backRightClear))
+            {
+                float bestHeading = backHeading;
+                if (backLeftClear > backClear + 1.5f && backLeftClear >= backRightClear)
+                    bestHeading = backHeading + 0.837758f;
+                else if (backRightClear > backClear + 1.5f)
+                    bestHeading = backHeading - 0.837758f;
+                dir = new Vector2(MathF.Cos(bestHeading), MathF.Sin(bestHeading));
             }
         }
 
