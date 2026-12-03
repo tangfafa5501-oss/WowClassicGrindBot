@@ -987,6 +987,10 @@ public sealed partial class Navigation : IDisposable
                 // leave clusters only at turns, which is exactly the shape the
                 // legacy popper mishandles.
                 spline.SetPath(effectivePath, playerReader.RunSpeed);
+                if (playerReader.WorldPosZ == 0f && effectivePath.Length > 0 && effectivePath[0].Z != 0f)
+                {
+                    playerReader.WorldPosZ = effectivePath[0].Z;
+                }
                 LogSplineLoaded(logger, effectivePath.Length, playerReader.RunSpeed);
             }
             else if (ShouldSimplify)
