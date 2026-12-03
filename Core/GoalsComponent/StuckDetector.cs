@@ -17,7 +17,7 @@ public sealed partial class StuckDetector
 {
     private const float MIN_RANGE_DIFF = 1f;
     private const float MAX_RANGE = 999999;
-    private const double UNSTUCK_AFTER_MS = 4000;
+    private const double UNSTUCK_AFTER_MS = 2500;
     private const double ACTION_STUCK_TIME = 3000;
 
     /// <summary>
@@ -124,6 +124,22 @@ public sealed partial class StuckDetector
         attemptCount = 0;
     }
 
+    /// <summary>
+    /// Immediately executes an escalating physical unstuck maneuver (bypassing the
+    /// normal wait timer and skipping useless in-place jump) when Navigation detects
+    /// repeated OffPath / 3D-block repaths from the same stuck spot.
+    /// </summary>
+    public void ForceUnstuck(CancellationToken token = default)
+    {
+        if (bits.Falling())
+            return;
+
+        if (attemptCount < 1)
+            attemptCount = 1; // next increment becomes attempt 2 (back-up + strafe), then 3/4/5...
+        attemptTime = 0;
+        Update(token);
+    }
+
     public void Update(CancellationToken token = default)
     {
         if (bits.Falling())
@@ -217,14 +233,8 @@ public sealed partial class StuckDetector
     {
         bool left = Random.Shared.Next(2) == 0;
         ConsoleKey strafeKey = left
-            ? input.StrafeLeft.ConsoleKey
-            : input.StrafeRight.ConsoleKey;
-
-        if (strafeKey == default)
-        {
-            LogNoStrafeBinding(logger);
-            return;
-        }
+            ? (input.StrafeLeft.ConsoleKey != default ? input.StrafeLeft.ConsoleKey : ConsoleKey.Q)
+            : (input.StrafeRight.ConsoleKey != default ? input.StrafeRight.ConsoleKey : ConsoleKey.E);
 
         stopMoving.Stop();
 
@@ -256,18 +266,12 @@ public sealed partial class StuckDetector
 
         bool left = Random.Shared.Next(2) == 0;
         ConsoleKey strafeKey = left
-            ? input.StrafeLeft.ConsoleKey
-            : input.StrafeRight.ConsoleKey;
+            ? (input.StrafeLeft.ConsoleKey != default ? input.StrafeLeft.ConsoleKey : ConsoleKey.Q)
+            : (input.StrafeRight.ConsoleKey != default ? input.StrafeRight.ConsoleKey : ConsoleKey.E);
 
-        if (strafeKey != default)
-        {
-            input.PressFixed(strafeKey, Random.Shared.Next(300) + 400, token);
-        }
-        else
-        {
-            // No strafe binding - a wide turn is the next best way off the old line.
-            input.TurnRandomDir(Random.Shared.Next(300) + 400, token);
-        }
+        input.PressFixed(strafeKey, Random.Shared.Next(300) + 500, token);
+        input.TurnRandomDir(Random.Shared.Next(250) + 350, token);
+        input.PressFixed(input.ForwardKey, 350, token);
 
         if (!bits.Flying())
             input.PressJump(token);

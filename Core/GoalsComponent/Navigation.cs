@@ -103,6 +103,9 @@ public sealed partial class Navigation : IDisposable
     private int failedAttempt;
     private Vector3 lastFailedDestination;
     private Vector3 lastPathDestination;
+    private Vector3 rapidRepathOriginW;
+    private long rapidRepathWindowStartMs;
+    private int rapidRepathCount;
 
     // Closed-loop follower for dense navmesh splines. Engaged only when the
     // pather emits smoothed paths AND the master env switch is on; the legacy
@@ -418,7 +421,7 @@ public sealed partial class Navigation : IDisposable
 
             OnAnyPointReached?.Invoke();
             UpdateTotalRoute();
-            stuckDetector.SetTargetLocation(spline.PointAt(cmd.StuckTargetIndex));
+            stuckDetector.SetTargetLocation(spline.PointAt(cmd.StuckTargetIndex), resetUnreachable: false);
 
             LogSplineConsumed(logger, cmd.ConsumedPoints, routeToNextWaypoint.Count);
         }
@@ -450,6 +453,7 @@ public sealed partial class Navigation : IDisposable
             case SplineStatus.OffPath:
             {
                 LogSplineOffPath(logger, cmd.OffPathDistance);
+                HandleRapidSameSpotRepath(playerW);
                 // Reset cached WorldPosZ so fresh 3D re-path resolves the true current floor
                 // (prevents infinite off-path loop when outdoor hill has a stale underground Z).
                 playerReader.WorldPosZ = 0;
@@ -465,6 +469,7 @@ public sealed partial class Navigation : IDisposable
 
         if (Apply3DCollisionAvoidance(playerW, ref forward, ref turn))
         {
+            HandleRapidSameSpotRepath(playerW);
             playerReader.WorldPosZ = 0;
             spline.Clear();
             ReleaseTurnKeys();
@@ -1014,12 +1019,43 @@ public sealed partial class Navigation : IDisposable
         // the same waypoint so stuck repaths cannot reset IsUnreachable.
         bool isNewDestination = lastPathDestination != result.EndW;
         lastPathDestination = result.EndW;
+        if (isNewDestination)
+        {
+            rapidRepathCount = 0;
+            rapidRepathWindowStartMs = 0;
+        }
         stuckDetector.SetTargetLocation(
             SplineActive ? spline.PointAt(2) : routeToNextWaypoint.Peek(),
             resetUnreachable: isNewDestination);
         UpdateTotalRoute();
 
         OnPathCalculated?.Invoke();
+    }
+
+    private void HandleRapidSameSpotRepath(Vector3 playerW)
+    {
+        long nowMs = Environment.TickCount64;
+        if (rapidRepathWindowStartMs == 0 ||
+            nowMs - rapidRepathWindowStartMs > 15_000 ||
+            playerW.WorldDistanceXYTo(rapidRepathOriginW) >= 5.0f)
+        {
+            rapidRepathOriginW = playerW;
+            rapidRepathWindowStartMs = nowMs;
+            rapidRepathCount = 1;
+            return;
+        }
+
+        rapidRepathCount++;
+        if (rapidRepathCount >= 2)
+        {
+            logger.LogWarning(
+                "Navigation: Rapid same-spot repath #{Count} within {Sec:0.1}s at ({X:0.1},{Y:0.1}) - forcing physical unstuck!",
+                rapidRepathCount, (nowMs - rapidRepathWindowStartMs) / 1000.0, playerW.X, playerW.Y);
+            ReleaseTurnKeys();
+            stuckDetector.ForceUnstuck(token);
+            rapidRepathOriginW = playerReader.WorldPos;
+            rapidRepathWindowStartMs = Environment.TickCount64;
+        }
     }
 
     private void PathFinderThread()

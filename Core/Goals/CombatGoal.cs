@@ -36,6 +36,8 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
     private long lastFacingTurnAt;
     private int consecutiveFacingErrors;
     private int lastTargetHpPct = 100;
+    private int lastTargetGuid;
+    private long lastDamageProgressAt;
 
     public CombatGoal(ILogger<CombatGoal> logger, ConfigurableInput input,
         Wait wait, PlayerReader playerReader, StopMoving stopMoving, AddonBits bits,
@@ -102,12 +104,13 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         lastFacingErrTime = -1;
         lastFacingTurnAt = 0;
         lastTargetHpPct = playerReader.TargetHealthPercent();
+        lastTargetGuid = playerReader.TargetGuid;
+        lastDamageProgressAt = GetTimestamp();
 
-        // Immediately snap-face the living target on combat entry (~50ms) only when already stationary in melee range,
-        // so we never re-trigger F9 auto-sprint past the mob
+        // Immediately snap-face the living target on combat entry (~50ms) even if we were just moving
+        // (stopMoving.Stop() was just issued above), then brake immediately so F9 never sprints past.
         if (bits.Target_Alive() &&
             playerReader.IsInMeleeRange() &&
-            !bits.Moving() &&
             !bits.SoftInteract_CombatBlocker() &&
             (playerReader.SoftInteract_Id == 0 || playerReader.SoftInteract_Id == playerReader.TargetId))
         {
@@ -167,25 +170,53 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             threatFinder.UnstuckDeadSoftTargetLock();
         }
 
+        int curTargetGuid = playerReader.TargetGuid;
         int curTargetHpPct = playerReader.TargetHealthPercent();
-        if (curTargetHpPct < lastTargetHpPct)
+        if (curTargetGuid != lastTargetGuid)
         {
+            lastTargetGuid = curTargetGuid;
+            lastTargetHpPct = curTargetHpPct;
+            lastDamageProgressAt = GetTimestamp();
             consecutiveFacingErrors = 0;
         }
-        lastTargetHpPct = curTargetHpPct;
+        else if (curTargetHpPct < lastTargetHpPct)
+        {
+            lastTargetHpPct = curTargetHpPct;
+            lastDamageProgressAt = GetTimestamp();
+            consecutiveFacingErrors = 0;
+        }
+        else
+        {
+            lastTargetHpPct = curTargetHpPct;
+        }
 
-        // Never fight with back to an enemy: on ERR_BADATTACKFACING, immediately try F9 snap-face (~50ms)
-        // on the 1st error even in melee (MinRange == 0) when softSafe, then immediately brake if moving.
-        // If overlapping/blocked or F9 failed/repeated, step back 160ms + crisp 420ms (~75deg) turn and sync lastDirection.
-        if (playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING)
+        // Never fight with back to an enemy:
+        // (1) Immediate trigger on ERR_BADATTACKFACING (which also maps SPELL_FAILED_UNIT_NOT_INFRONT), OR
+        // (2) Hard 2.0s melee no-damage watchdog: if the living target is in melee range but has taken
+        //     zero HP drop for >= 2.0s (e.g. auto-attack facing error not surfaced to LastUIError),
+        //     force F9 snap-face -> backstep + crisp turn so we never stand with our back to a mob!
+        bool hasFacingErr = playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING;
+        bool noDmgStall = !hasFacingErr &&
+            bits.Target_Alive() &&
+            playerReader.IsInMeleeRange() &&
+            !playerReader.IsCasting() &&
+            lastDamageProgressAt != 0 &&
+            GetElapsedTime(lastDamageProgressAt).TotalMilliseconds >= 2000 &&
+            (lastFacingTurnAt == 0 || GetElapsedTime(lastFacingTurnAt).TotalMilliseconds >= 1800);
+
+        if (hasFacingErr || noDmgStall)
         {
             int errTime = playerReader.UIErrorTime.Value;
-            playerReader.LastUIError = UI_ERROR.NONE;
-            bool isDup = errTime != 0 && errTime == lastFacingErrTime;
-            bool inCd = lastFacingTurnAt != 0 && GetElapsedTime(lastFacingTurnAt).TotalMilliseconds < 200;
+            if (hasFacingErr)
+                playerReader.LastUIError = UI_ERROR.NONE;
+            bool isDup = hasFacingErr && errTime != 0 && errTime == lastFacingErrTime;
+            bool inCd = hasFacingErr && lastFacingTurnAt != 0 && GetElapsedTime(lastFacingTurnAt).TotalMilliseconds < 200;
             if (!isDup && !inCd)
             {
-                lastFacingErrTime = errTime;
+                if (hasFacingErr)
+                    lastFacingErrTime = errTime;
+                else
+                    logger.LogWarning("CombatGoal: No melee damage for 2.0s (hp={Hp}%) - forcing re-face!", curTargetHpPct);
                 lastFacingTurnAt = GetTimestamp();
                 consecutiveFacingErrors++;
                 stopMoving.Stop();
@@ -221,10 +252,10 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
                     if (playerReader.MinRange() == 0)
                     {
                         input.StartBackward(true);
-                        wait.Fixed(160);
+                        wait.Fixed(180);
                         input.StopBackward(true);
                     }
-                    input.PressFixed(input.TurnRightKey, 420, default);
+                    input.PressFixed(input.TurnRightKey, 450, default);
                 }
 
                 wait.Update();
