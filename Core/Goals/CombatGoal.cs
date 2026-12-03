@@ -7,7 +7,6 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Numerics;
 
-using static System.Diagnostics.Stopwatch;
 using static System.MathF;
 
 namespace Core.Goals;
@@ -32,12 +31,6 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
     private float lastDirection;
     private float lastMinDistance;
     private float lastMaxDistance;
-    private int lastFacingErrTime = -1;
-    private long lastFacingTurnAt;
-    private int consecutiveFacingErrors;
-    private int lastTargetHpPct = 100;
-    private int lastTargetGuid;
-    private long lastDamageProgressAt;
 
     public CombatGoal(ILogger<CombatGoal> logger, ConfigurableInput input,
         Wait wait, PlayerReader playerReader, StopMoving stopMoving, AddonBits bits,
@@ -97,36 +90,6 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             mountHandler.Dismount();
         }
 
-        // Immediately brake any leftover Forward / F9 Click-to-Move momentum so we never sprint past the mob!
-        stopMoving.Stop();
-
-        consecutiveFacingErrors = 0;
-        lastFacingErrTime = -1;
-        lastFacingTurnAt = 0;
-        lastTargetHpPct = playerReader.TargetHealthPercent();
-        lastTargetGuid = playerReader.TargetGuid;
-        lastDamageProgressAt = GetTimestamp();
-
-        // Immediately snap-face the living target on combat entry (~50ms) even if we were just moving
-        // (stopMoving.Stop() was just issued above), then brake immediately so F9 never sprints past.
-        if (bits.Target_Alive() &&
-            playerReader.IsInMeleeRange() &&
-            !bits.SoftInteract_CombatBlocker() &&
-            (playerReader.SoftInteract_Id == 0 || playerReader.SoftInteract_Id == playerReader.TargetId))
-        {
-            input.PressFastInteract();
-            wait.Update();
-            if (playerReader.IsInMeleeRange() && bits.Moving())
-            {
-                stopMoving.Stop();
-            }
-        }
-
-        if (bits.Target_Alive() && !bits.Auto_Attack() && Keys.Length > 0 && Keys[0].Name == "Attack")
-        {
-            castingHandler.CastIfReady(Keys[0], () => bits.Target_Alive());
-        }
-
         lastDirection = playerReader.Direction;
     }
 
@@ -152,118 +115,15 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         lastMinDistance = playerReader.MinRange();
         lastMaxDistance = playerReader.MaxRange();
 
-        if (playerReader.IsInMeleeRange() && bits.Moving())
-        {
-            stopMoving.Stop();
-        }
-
         if (bits.Drowning())
         {
             input.PressJumpAscend();
             return;
         }
 
-        // Only clear dead soft-target lock when we do NOT already have a living target in melee range;
-        // otherwise spinning 120deg away from a corpse at our feet spins us AWAY from the living attacker!
-        if (bits.SoftInteract_Enabled() && !(bits.Target_Alive() && playerReader.IsInMeleeRange()))
+        if (bits.SoftInteract_Enabled())
         {
             threatFinder.UnstuckDeadSoftTargetLock();
-        }
-
-        int curTargetGuid = playerReader.TargetGuid;
-        int curTargetHpPct = playerReader.TargetHealthPercent();
-        if (curTargetGuid != lastTargetGuid)
-        {
-            lastTargetGuid = curTargetGuid;
-            lastTargetHpPct = curTargetHpPct;
-            lastDamageProgressAt = GetTimestamp();
-            consecutiveFacingErrors = 0;
-        }
-        else if (curTargetHpPct < lastTargetHpPct)
-        {
-            lastTargetHpPct = curTargetHpPct;
-            lastDamageProgressAt = GetTimestamp();
-            consecutiveFacingErrors = 0;
-        }
-        else
-        {
-            lastTargetHpPct = curTargetHpPct;
-        }
-
-        // Never fight with back to an enemy:
-        // (1) Immediate trigger on ERR_BADATTACKFACING (which also maps SPELL_FAILED_UNIT_NOT_INFRONT), OR
-        // (2) Hard 2.0s melee no-damage watchdog: if the living target is in melee range but has taken
-        //     zero HP drop for >= 2.0s (e.g. auto-attack facing error not surfaced to LastUIError),
-        //     force F9 snap-face -> backstep + crisp turn so we never stand with our back to a mob!
-        bool hasFacingErr = playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING;
-        bool noDmgStall = !hasFacingErr &&
-            bits.Target_Alive() &&
-            playerReader.IsInMeleeRange() &&
-            !playerReader.IsCasting() &&
-            lastDamageProgressAt != 0 &&
-            GetElapsedTime(lastDamageProgressAt).TotalMilliseconds >= 2000 &&
-            (lastFacingTurnAt == 0 || GetElapsedTime(lastFacingTurnAt).TotalMilliseconds >= 1800);
-
-        if (hasFacingErr || noDmgStall)
-        {
-            int errTime = playerReader.UIErrorTime.Value;
-            if (hasFacingErr)
-                playerReader.LastUIError = UI_ERROR.NONE;
-            bool isDup = hasFacingErr && errTime != 0 && errTime == lastFacingErrTime;
-            bool inCd = hasFacingErr && lastFacingTurnAt != 0 && GetElapsedTime(lastFacingTurnAt).TotalMilliseconds < 200;
-            if (!isDup && !inCd)
-            {
-                if (hasFacingErr)
-                    lastFacingErrTime = errTime;
-                else
-                    logger.LogWarning("CombatGoal: No melee damage for 2.0s (hp={Hp}%) - forcing re-face!", curTargetHpPct);
-                lastFacingTurnAt = GetTimestamp();
-                consecutiveFacingErrors++;
-                stopMoving.Stop();
-
-                bool softSafe = !bits.SoftInteract_CombatBlocker() &&
-                    (playerReader.SoftInteract_Id == 0 || playerReader.SoftInteract_Id == playerReader.TargetId);
-                bool snapped = false;
-                if (consecutiveFacingErrors == 1 && softSafe)
-                {
-                    float beforeDir = playerReader.Direction;
-                    input.PressFastInteract();
-                    wait.Update();
-                    if (playerReader.IsInMeleeRange() && bits.Moving())
-                    {
-                        stopMoving.Stop();
-                    }
-                    bool moved = wait.UntilCount(3, () => beforeDir != playerReader.Direction) >= 0;
-                    if (moved)
-                    {
-                        wait.AfterEquals(250, 2, playerReader._Direction);
-                        if (playerReader.IsInMeleeRange() && bits.Moving())
-                        {
-                            stopMoving.Stop();
-                        }
-                        float diff = Abs(playerReader.Direction - beforeDir);
-                        if (diff > PI) diff = 2f * PI - diff;
-                        snapped = diff >= 0.12f;
-                    }
-                }
-
-                if (!snapped)
-                {
-                    if (playerReader.MinRange() == 0)
-                    {
-                        input.StartBackward(true);
-                        wait.Fixed(180);
-                        input.StopBackward(true);
-                    }
-                    input.PressFixed(input.TurnRightKey, 450, default);
-                }
-
-                wait.Update();
-                lastDirection = playerReader.Direction;
-                if (playerReader.LastUIError == UI_ERROR.ERR_BADATTACKFACING)
-                    playerReader.LastUIError = UI_ERROR.NONE;
-                return;
-            }
         }
 
         if (classConfig.AutoPetAttack &&
@@ -279,16 +139,6 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
         for (int i = 0; bits.Target_Alive() && i < span.Length; i++)
         {
             KeyAction keyAction = span[i];
-
-            // Never fire Approach (F9 / Interact) when already in melee range of a living target:
-            // near quest ground objects (e.g. grape crates), F9 tries to loot/gather mid-combat
-            // and gets interrupted endlessly instead of hitting the mob!
-            if (keyAction.ConsoleKey == input.Approach.ConsoleKey &&
-                keyAction.Name == "Approach" &&
-                playerReader.IsInMeleeRange())
-            {
-                continue;
-            }
 
             if (castingHandler.SpellInQueue() && !keyAction.BaseAction)
             {

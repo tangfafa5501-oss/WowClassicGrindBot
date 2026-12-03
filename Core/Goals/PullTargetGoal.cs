@@ -40,8 +40,6 @@ public sealed class PullTargetGoal : GoapGoal, IGoapEventListener
     private readonly bool requiresNpcNameFinder;
 
     private long pullStart;
-    private long notMovingSince;
-    private long lastCombatSwitchAt;
 
     private double PullDurationMs => GetElapsedTime(pullStart).TotalMilliseconds;
 
@@ -134,13 +132,10 @@ public sealed class PullTargetGoal : GoapGoal, IGoapEventListener
         }
 
         pullStart = GetTimestamp();
-        notMovingSince = 0;
     }
 
     public override void OnExit()
     {
-        stopMoving.Stop();
-
         if (requiresNpcNameFinder)
         {
             npcNameTargeting.ChangeNpcType(NpcNames.None);
@@ -152,7 +147,6 @@ public sealed class PullTargetGoal : GoapGoal, IGoapEventListener
         if (e.GetType() == typeof(ResumeEvent))
         {
             pullStart = GetTimestamp();
-        notMovingSince = 0;
         }
     }
 
@@ -166,27 +160,6 @@ public sealed class PullTargetGoal : GoapGoal, IGoapEventListener
             input.PressClearTarget();
             Log("Pull taking too long. Clear target and face away!");
             input.TurnRandomDir(1000);
-            return;
-        }
-
-        bool beingHitByOther = bits.Combat() &&
-            !playerReader.IsInMeleeRange() &&
-            GetElapsedTime(lastCombatSwitchAt).TotalMilliseconds >= 1500 &&
-            (!bits.Target_Combat() ||
-             (combatLog.DamageTakenCount() > 0 &&
-              playerReader.SinceDamageTakenMs() < 3000 &&
-              !combatLog.DamageTaken.Contains(playerReader.TargetGuid) &&
-              playerReader.MinRange() >= 8));
-
-        if (beingHitByOther)
-        {
-            lastCombatSwitchAt = GetTimestamp();
-            stopMoving.Stop();
-            combatLog.ToPull.Remove(playerReader.TargetGuid);
-            input.PressStopAttack();
-            input.PressClearTarget();
-            wait.Until(200, bits.NoTarget);
-            Log("Being attacked by another mob during pull; clearing far target to defend immediately!");
             return;
         }
 
@@ -261,32 +234,20 @@ public sealed class PullTargetGoal : GoapGoal, IGoapEventListener
 
     private void DefaultApproach()
     {
+        // Rate limiter for the whole method, not just the press: the stuck
+        // detector below jumps on every call until its ladder opens, and
+        // PressJump does not honour a cooldown of its own.
         if (input.Approach.OnCooldown())
         {
             return;
         }
 
-        // If already in melee range (player walked right up to the mob and stopped to swing),
-        // we are NOT stuck — NEVER run StuckDetector here (which jumps and fires BackOutAndAround,
-        // backing up, strafing, and running straight past the mob to its back!).
-        if (playerReader.IsInMeleeRange())
-        {
-            stuckDetector.Reset();
-            notMovingSince = 0;
-
-            if (approachThrottle.ShouldPress() &&
-                (!bits.SoftInteract() || EligibleEnemySoftTargetExists()))
-            {
-                input.PressApproach();
-                wait.Update();
-
-                approachThrottle.OnPressed();
-            }
-            return;
-        }
-
         // Pull chases the target - only the profile's own Approach requirements
-        // stop it, so this passes no arrival condition.
+        // stop it, so this passes no arrival condition. WithInCombatRange() was the
+        // wrong one: for a class whose combat range is a spell range - a Paladin's
+        // Judgement at 10 yards from level 4 - it reads as arrived while the
+        // character is still 10 yards out, so a melee pull never closes and the whole
+        // pull ends up gated on that spell's cooldown.
         if (approachThrottle.ShouldPress() &&
             (!bits.SoftInteract() || EligibleEnemySoftTargetExists()))
         {
@@ -296,20 +257,8 @@ public sealed class PullTargetGoal : GoapGoal, IGoapEventListener
             approachThrottle.OnPressed();
         }
 
-        // Only escalate to StuckDetector when genuinely outside melee range AND stationary
-        // for >= 1000ms (lets fresh Interact run start cleanly without premature jump/sidestep).
-        if (stuckDetector.IsMoving)
-        {
-            notMovingSince = 0;
-        }
-        else if (notMovingSince == 0)
-        {
-            notMovingSince = GetTimestamp();
-        }
-        else if (GetElapsedTime(notMovingSince).TotalMilliseconds >= 1000)
-        {
+        if (!stuckDetector.IsMoving)
             stuckDetector.Update();
-        }
     }
 
     private void ConditionalApproach()

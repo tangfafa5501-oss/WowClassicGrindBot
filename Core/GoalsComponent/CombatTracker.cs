@@ -100,12 +100,8 @@ public sealed partial class CombatTracker : IDisposable
         input.PressClearTarget();
         wait.Update();
 
-        if (!wait.Till(maxTimeMs, PlayerOrPetHasTargetOrLeftCombat))
+        if (!wait.Till(maxTimeMs, PlayerOrPetHasTarget))
         {
-            if (!bits.Combat())
-            {
-                return false;
-            }
             Log($"{nameof(AcquiredTarget)}: Someone started attacking me!");
 
             return true;
@@ -118,9 +114,9 @@ public sealed partial class CombatTracker : IDisposable
         return false;
     }
 
-    private bool PlayerOrPetHasTargetOrLeftCombat()
+    private bool PlayerOrPetHasTarget()
     {
-        return !bits.Combat() || bits.Target() || playerReader.PetTarget();
+        return bits.Target() || playerReader.PetTarget();
     }
 
     private void Log(string text)

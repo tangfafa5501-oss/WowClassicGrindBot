@@ -76,15 +76,8 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     private readonly IBlacklist targetBlacklist;
     private readonly CombatLog combatLog;
     private readonly ApproachThrottle approachThrottle;
-    private readonly IPPather pather;
-
-    private long last3DScanMs;
-    private const long ScanIntervalMs = 33;
-    private const float ApproachScanRangeYd = 5.5f;
-    private const float ApproachAvoidThresholdYd = 2.0f;
 
     private long approachStart;
-    private long lastCombatSwitchAt;
 
     private double nextStuckCheckTime;
 
@@ -117,8 +110,7 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
         IBlacklist blacklist,
         IMountHandler mountHandler,
         CombatLog combatLog,
-        ApproachThrottle approachThrottle,
-        IPPather pather)
+        ApproachThrottle approachThrottle)
         : base(nameof(ApproachTargetGoal))
     {
         this.logger = logger;
@@ -134,7 +126,6 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
         this.targetBlacklist = blacklist;
         this.combatLog = combatLog;
         this.approachThrottle = approachThrottle;
-        this.pather = pather;
 
         AddPrecondition(GoapKey.hastarget, true);
         AddPrecondition(GoapKey.targetisalive, true);
@@ -170,7 +161,6 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
 
     public override void OnExit()
     {
-        stopMoving.Stop();
         input.StopForward(false);
     }
 
@@ -178,26 +168,17 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     {
         wait.Update();
 
-        bool beingHitByOther = bits.Combat() &&
-            !playerReader.IsInMeleeRange() &&
-            playerReader.MinRange() >= 10 &&
-            GetElapsedTime(lastCombatSwitchAt).TotalMilliseconds >= 1500 &&
-            combatLog.DamageTakenCount() > 0 &&
-            playerReader.SinceDamageTakenMs() < 3000 &&
-            !combatLog.DamageTaken.Contains(playerReader.TargetGuid);
-
-        if (beingHitByOther)
+        if (bits.Combat() && !bits.Target_Combat() &&
+            !combatLog.ToPull.Contains(playerReader.TargetGuid))
         {
-            lastCombatSwitchAt = GetTimestamp();
             stopMoving.Stop();
 
             LogPreventExtraPull(logger);
-            combatLog.ToPull.Remove(playerReader.TargetGuid);
 
             input.PressClearTarget();
-            wait.Until(200, bits.NoTarget);
+            wait.Update();
 
-            combatTracker.AcquiredTarget(600);
+            combatTracker.AcquiredTarget(5000);
             return;
         }
 
@@ -216,69 +197,10 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
             approachThrottle.OnPressed();
         }
 
-        if (bits.Moving() && !playerReader.WithInCombatRange() && !bits.Falling() && !bits.Swimming())
-        {
-            long nowMs = Environment.TickCount64;
-            if (nowMs - last3DScanMs >= ScanIntervalMs)
-            {
-                last3DScanMs = nowMs;
-                if (pather.TryScanObstacleFan3D(
-                        playerReader.UIMapId.Value,
-                        bits.Indoors(),
-                        playerReader.WorldPos,
-                        playerReader.Direction,
-                        ApproachScanRangeYd,
-                        out float frontClear,
-                        out float leftClear,
-                        out float rightClear) &&
-                    frontClear < ApproachAvoidThresholdYd)
-                {
-                    ConsoleKey steerKey = leftClear >= rightClear ? input.TurnLeftKey : input.TurnRightKey;
-                    if (frontClear < 1.3f)
-                        input.StopForward(false);
-                    input.PressFixed(steerKey, 160, default);
-                    input.StartForward(false);
-                }
-            }
-        }
-
         if (!bits.Combat())
         {
             NonCombatApproach();
-            // Disabled flat-ground random jumping per user feedback (matches FollowRouteGoal).
-        }
-        else if (!playerReader.WithInCombatRange() && ApproachDurationMs >= nextStuckCheckTime)
-        {
-            SetNextStuckTimeCheck();
-
-            if (!bits.Moving())
-            {
-                bool unreachableEvade =
-                    ApproachDurationMs >= 8000 &&
-                    playerReader.TargetHealthPercent() >= 99 &&
-                    playerReader.SinceDamageTakenMs() >= 3000;
-
-                if (unreachableEvade || ApproachDurationMs >= MAX_APPROACH_DURATION_MS)
-                {
-                    logger.LogWarning(
-                        "Combat approach stalled {Ms:F0}ms (minRange={MinR}, targetHp={Hp}%). Clearing unreachable target and backing out.",
-                        ApproachDurationMs, playerReader.MinRange(), playerReader.TargetHealthPercent());
-
-                    combatLog.ToPull.Remove(playerReader.TargetGuid);
-                    stopMoving.Stop();
-                    input.PressClearTarget();
-                    input.PressFixed(input.BackwardKey, 480, default);
-                    input.TurnRandomDir(600 + Random.Shared.Next(250));
-                    input.PressFixed(input.ForwardKey, 420, default);
-                    wait.Update();
-                    return;
-                }
-
-                // Early combat obstacle nudge: try forward + jump to clear a mine pillar/rock/fence
-                input.PressJump();
-                input.StartForward(false);
-                wait.Update();
-            }
+            RandomJump();
         }
     }
 
@@ -320,14 +242,10 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
                     }
                 }
 
-                Log($"Seems stuck! Clear Target and back out of obstacle.");
+                Log($"Seems stuck! Clear Target.");
 
-                combatLog.ToPull.Remove(playerReader.TargetGuid);
-                stopMoving.Stop();
                 input.PressClearTarget();
-                input.PressFixed(input.BackwardKey, 480, default);
-                input.TurnRandomDir(650 + Random.Shared.Next(250));
-                input.PressFixed(input.ForwardKey, 420, default);
+                input.TurnRandomDir(250 + Random.Shared.Next(250));
                 wait.Update();
 
                 return;
@@ -336,14 +254,10 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
 
         if (ApproachDurationMs > MAX_APPROACH_DURATION_MS)
         {
-            logger.LogWarning("Too long time. Clear Target. Back out and turn away.");
+            logger.LogWarning("Too long time. Clear Target. Turn away.");
 
-            combatLog.ToPull.Remove(playerReader.TargetGuid);
-            stopMoving.Stop();
             input.PressClearTarget();
-            input.PressFixed(input.BackwardKey, 480, default);
-            input.TurnRandomDir(650 + Random.Shared.Next(250));
-            input.PressFixed(input.ForwardKey, 420, default);
+            input.TurnRandomDir(250 + Random.Shared.Next(250));
             wait.Update();
 
             return;
@@ -414,11 +328,19 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     {
         return playerReader.TargetGuid == initialTargetGuid &&
             !playerReader.IsInMeleeRange() &&
-            playerReader.MinRange() > 12 &&
             ApproachDurationMs >= nextNearestProbeTime &&
             !input.TargetNearestTarget.OnCooldown() &&
-            !bits.Auto_Attack() &&
-            !playerReader.IsCasting();
+            // Inside pull range the chase is over and a swap is all downside.
+            // Tab-targeting with an auto attack running engages whatever it
+            // lands on: Auto Shot fires the moment the new target is acquired,
+            // so even switching straight back leaves a second mob pulled and
+            // inbound. Beyond that, a warrior reaches charge range long before
+            // melee, so the plan flips between this goal and PullTargetGoal and
+            // every re-entry re-arms the probe - trading targets there is how
+            // the bot closes on two mobs and pulls neither. Out of pull range
+            // the swap costs nothing, and that is where a closer target is
+            // worth finding.
+            !playerReader.WithInPullRange();
     }
 
     private bool JudgeCloserTarget()
@@ -470,7 +392,6 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     private void SwapBackToInitial()
     {
         swapBackAttempts = 0;
-        SetNextStuckTimeCheck();
         PressLastTargetAndArm();
     }
 
@@ -520,9 +441,14 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
         initialTargetGuid = -1;
     }
 
-    private static void RandomJump()
+    private void RandomJump()
     {
-        // Disabled per user rule (2026-12-01): no unprovoked random jumping; jump only via StuckDetector unstuck.
+        if (ApproachDurationMs > MIN_TIME_TILL_IDLE &&
+            input.Jump.SinceLastClickMs > Random.Shared.Next(5000, 25_000))
+        {
+            input.PressJump();
+            wait.Update();
+        }
     }
 
     private bool HasValidSoftInteract()
