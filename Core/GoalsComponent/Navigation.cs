@@ -456,14 +456,27 @@ public sealed partial class Navigation : IDisposable
             }
         }
 
-        // A deliberate stop-and-turn looks exactly like being stuck to the
+        bool forward = cmd.Forward;
+        TurnState turn = cmd.Turn;
+
+        if (Apply3DCollisionAvoidance(playerW, ref forward, ref turn))
+        {
+            spline.Clear();
+            ReleaseTurnKeys();
+            routeToNextWaypoint.Clear();
+            return;
+        }
+
+        // A deliberate stop-and-turn (from either spline hairpin brake or 30Hz 3D
+        // zero-collision avoidance brake) looks exactly like being stuck to the
         // detector: stationary, no XY progress, and IsGettingCloser's grace
         // requires bits.Moving(). Without this window the ladder fires within
         // a tick of the brake engaging, releases the turn keys mid-pivot, and
         // the pivot can never complete - a jump-in-place deadlock at every
         // tight corner.
         long nowMs = Environment.TickCount64;
-        if (cmd.Braking)
+        bool brakingNow = cmd.Braking || (cmd.Forward && !forward);
+        if (brakingNow)
         {
             if (brakeSinceMs == 0)
             {
@@ -478,7 +491,7 @@ public sealed partial class Navigation : IDisposable
             brakeSinceMs = 0;
         }
 
-        bool pivotGrace = cmd.Braking && nowMs - brakeSinceMs < PivotGraceMs;
+        bool pivotGrace = brakingNow && nowMs - brakeSinceMs < PivotGraceMs;
 
         if (!pivotGrace && !stuckDetector.IsGettingCloser())
         {
@@ -528,17 +541,6 @@ public sealed partial class Navigation : IDisposable
             LogSplineNoWalkKey(logger);
         }
 
-        bool forward = cmd.Forward;
-        TurnState turn = cmd.Turn;
-
-        if (Apply3DCollisionAvoidance(playerW, ref forward, ref turn))
-        {
-            spline.Clear();
-            ReleaseTurnKeys();
-            routeToNextWaypoint.Clear();
-            return;
-        }
-
         if (forward)
             input.StartForward(true);
         else
@@ -546,7 +548,7 @@ public sealed partial class Navigation : IDisposable
 
         ApplyTurn(turn);
 
-        if (forward && !cmd.Braking)
+        if (forward && !brakingNow)
         {
             TryProactiveTerrainJump(playerW, movingForward: true, token);
         }
