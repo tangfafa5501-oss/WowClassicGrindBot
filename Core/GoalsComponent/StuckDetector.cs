@@ -129,6 +129,16 @@ public sealed partial class StuckDetector
     }
 
     /// <summary>
+    /// Resets only the route-clear action timer while preserving <see cref="attemptCount"/>,
+    /// so clearing a stuck route after 10s does not demote the unstuck ladder back to attempt 1.
+    /// </summary>
+    public void ResetActionTimerOnly()
+    {
+        startTime = GetTimestamp();
+        attemptTime = GetTimestamp();
+    }
+
+    /// <summary>
     /// Immediately executes an escalating physical unstuck maneuver (bypassing the
     /// normal wait timer and skipping useless in-place jump) when Navigation detects
     /// repeated OffPath / 3D-block repaths from the same stuck spot.

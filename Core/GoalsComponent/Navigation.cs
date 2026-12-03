@@ -363,7 +363,7 @@ public sealed partial class Navigation : IDisposable
 
                     LogClearRouteToWaypointStuck(logger, stuckDetector.ActionDurationMs);
                     playerReader.WorldPosZ = 0;
-                    stuckDetector.Reset();
+                    stuckDetector.ResetActionTimerOnly();
                     routeToNextWaypoint.Clear();
                     return;
                 }
@@ -512,7 +512,7 @@ public sealed partial class Navigation : IDisposable
 
                 LogClearRouteToWaypointStuck(logger, stuckDetector.ActionDurationMs);
                 playerReader.WorldPosZ = 0;
-                stuckDetector.Reset();
+                stuckDetector.ResetActionTimerOnly();
                 spline.Clear();
                 ReleaseTurnKeys();
                 routeToNextWaypoint.Clear();
