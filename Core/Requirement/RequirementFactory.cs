@@ -199,6 +199,7 @@ public sealed partial class RequirementFactory
 
             // Player Affected
             { Swimming, bits.Swimming },
+            { "Indoors", bits.Indoors },
             { Falling, bits.Falling },
             { Flying, bits.Flying },
             { "Dead", bits.Dead },

@@ -19,7 +19,7 @@
     "Sequence": [
       {
         "Name": "Flee",
-        "Requirement": "(TargetElite && Health% < 38 && TargetHealth% > 30) || (MobCount >= 3 && Health% < 32 && TargetHealth% > 30) || (Health% < 24 && TargetHealth% > 25)"
+        "Requirement": "(TargetElite && Health% < 38 && TargetHealth% > 30) || (MobCount >= 4 && Health% < 65) || (MobCount >= 3 && Health% < 50 && TargetHealth% > 25) || (Health% < 24 && TargetHealth% > 25)"
       }
     ]
   },
@@ -48,7 +48,8 @@
         "WhenUsable": true,
         "Requirements": [
           "Spell:100",
-          "!InMeleeRange"
+          "!InMeleeRange",
+          "!Indoors"
         ]
       },
       {
