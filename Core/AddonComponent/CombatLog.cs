@@ -123,12 +123,14 @@ public sealed class CombatLog : IReader
 
         LastDamageDoneTime.Update(reader);
 
-        if (record && DamageTakenGuid.Updated(reader) && DamageTakenGuid.Value > 0)
+        if (record && DamageTakenGuid.Updated(reader) && DamageTakenGuid.Value > 0 &&
+            !RecentlyDead.Contains(DamageTakenGuid.Value))
         {
             DamageTaken.Add(DamageTakenGuid.Value);
         }
 
-        if (record && DamageDoneGuid.Updated(reader) && DamageDoneGuid.Value > 0)
+        if (record && DamageDoneGuid.Updated(reader) && DamageDoneGuid.Value > 0 &&
+            !RecentlyDead.Contains(DamageDoneGuid.Value))
         {
             DamageDone.Add(DamageDoneGuid.Value);
         }
@@ -170,6 +172,21 @@ public sealed class CombatLog : IReader
             else
             {
                 KillCredit?.Invoke();
+            }
+        }
+
+        // If the mob directly at our feet is confirmed dead via SoftInteract, prune its GUID
+        // from DamageTaken/DamageDone so lingering DoTs (e.g. spider poison) cannot trap FindThreatGoal
+        // in an in-place spin and block LootGoal.
+        if (bits.SoftInteract() && bits.SoftInteract_Dead())
+        {
+            int softDeadGuid = reader.GetInt(101);
+            if (softDeadGuid > 0)
+            {
+                DamageDone.Remove(softDeadGuid);
+                DamageTaken.Remove(softDeadGuid);
+                ToPull.Remove(softDeadGuid);
+                RecentlyDead.Add(softDeadGuid);
             }
         }
 

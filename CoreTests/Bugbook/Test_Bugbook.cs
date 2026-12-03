@@ -18,6 +18,7 @@ internal static class Test_Bugbook
             ("BUG-101", "VisualPerceptionState PathBlocker & QuestNpcWhitelist", Test_Bug101_PathBlockerAndWhitelist),
             ("BUG-102", "Warrior_1_Human.json Flee/Mine & Release Sync", Test_Bug102_WarriorProfileAndReleaseSync),
             ("BUG-103", "Blacklist Elite/PathBlocker Guard & AutoGathering KeyOptional", Test_Bug103_BlacklistAndAutoGatherGuards),
+            ("BUG-104", "CombatLog RecentlyDead & SoftInteract_Dead Guard Against Post-Kill Spin", Test_Bug104_CombatLogDeadMobNoSpin),
         };
 
         int failed = 0;
@@ -160,5 +161,18 @@ internal static class Test_Bugbook
         // 3. KeyAction type check
         var ka = new KeyAction { Name = AutoGatherGoal.KeyActionName, KeyOptional = true };
         Assert(ka.KeyOptional, "KeyAction.KeyOptional property failed to persist true");
+    }
+
+    private static void Test_Bug104_CombatLogDeadMobNoSpin()
+    {
+        string root = FindRepoRoot();
+        string clPath = Path.Combine(root, "Core", "AddonComponent", "CombatLog.cs");
+        string src = File.ReadAllText(clPath);
+        Assert(
+            src.Contains("!RecentlyDead.Contains(DamageTakenGuid.Value)", StringComparison.Ordinal),
+            "CombatLog.cs must not re-add RecentlyDead mob GUIDs (e.g. spider poison DoT) back into DamageTaken!");
+        Assert(
+            src.Contains("bits.SoftInteract() && bits.SoftInteract_Dead()", StringComparison.Ordinal),
+            "CombatLog.cs must prune confirmed-dead SoftInteract GUIDs from DamageTaken so LootGoal is not blocked by FindThreatGoal!");
     }
 }
