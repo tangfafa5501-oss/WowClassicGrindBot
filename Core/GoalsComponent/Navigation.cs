@@ -265,7 +265,8 @@ public sealed partial class Navigation : IDisposable
         Vector3 targetM = WorldMapAreaDB.ToMap_FlipXY(targetW, playerReader.WorldMapArea);
         float heading = DirectionCalculator.CalculateMapHeading(playerM, targetM);
 
-        if (worldDistance < ReachedDistance(OutDoorMinDistance))
+        float targetDz = (targetW.Z != 0 && playerW.Z != 0) ? MathF.Abs(targetW.Z - playerW.Z) : 0f;
+        if (worldDistance < ReachedDistance(OutDoorMinDistance) && targetDz <= 5.0f)
         {
             if (targetW.Z != 0 && targetW.Z != playerW.Z)
             {
@@ -731,8 +732,10 @@ public sealed partial class Navigation : IDisposable
         Vector3 playerW = playerReader.WorldPos;
         Vector3 targetW = wayPoints.Peek();
         float distance = playerW.WorldDistanceXYTo(targetW);
+        float verticalDz = (targetW.Z != 0f && playerW.Z != 0f) ? MathF.Abs(targetW.Z - playerW.Z) : 0f;
+        bool need3DFloorPath = targetW.Z != 0f && (playerW.Z == 0f || verticalDz > 4.0f);
 
-        if (distance > MaxDistance || distance > AvgDistance * 2)
+        if (distance > MaxDistance || distance > AvgDistance * 2 || need3DFloorPath)
         {
             if (debug)
                 LogDebug($"Distance: {distance} vs Avg:({AvgDistance * 2},{AvgDistance}) - TAVG: {DIFF_THRESHOLD * AvgDistance} ");
