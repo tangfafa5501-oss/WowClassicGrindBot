@@ -194,10 +194,11 @@ public sealed class NavmeshEndpointResolver
 
         if (startIndoors == true && candidates.Count > 1)
         {
-            // Indoors: prefer the highest floor that still has a ceiling
-            // (another candidate) above it with standing headroom - i.e. an
-            // interior floor rather than the roof.
-            for (int i = 1; i < candidates.Count; i++)
+            // Indoors with unknown Z (e.g. fresh restart inside a multi-floor building/tower):
+            // prefer the LOWEST interior floor that has standing headroom below a ceiling
+            // (ground floor, e.g. Z=82.2 in Northshire Abbey) instead of the highest floor
+            // under the roof (Z=113.4), so 3D pathfinding properly computes staircase climbs!
+            for (int i = candidates.Count - 1; i >= 1; i--)
             {
                 float gapToAbove = candidates[i - 1].RcPos.Y - candidates[i].RcPos.Y;
                 if (gapToAbove >= MinHeadroom)
