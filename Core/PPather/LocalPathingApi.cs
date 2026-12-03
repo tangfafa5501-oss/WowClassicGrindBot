@@ -99,6 +99,21 @@ public sealed class LocalPathingApi : IPPather
     public Vector3[] FindWorldRoute(int uiMap, bool startIndoors, Vector3 worldFrom, Vector3 worldTo)
         => FindWorldRoute(uiMap, startIndoors, worldFrom, worldTo, ignoreCostZones: false);
 
+    public bool TryScanObstacleFan3D(
+        int uiMap,
+        bool startIndoors,
+        Vector3 worldPos,
+        float facingRad,
+        float rangeYd,
+        out float frontClearYd,
+        out float leftClearYd,
+        out float rightClearYd)
+    {
+        return service.TryScanObstacleFan3D(
+            uiMap, startIndoors, worldPos, facingRad, rangeYd,
+            out frontClearYd, out leftClearYd, out rightClearYd);
+    }
+
     public Vector3[] FindWorldRoute(int uiMap, bool startIndoors, Vector3 worldFrom, Vector3 worldTo, bool ignoreCostZones)
     {
         long timestamp = Stopwatch.GetTimestamp();

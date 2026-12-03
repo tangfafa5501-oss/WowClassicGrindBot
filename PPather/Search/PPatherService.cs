@@ -611,6 +611,42 @@ public sealed class PPatherService : IDisposable
         }
     }
 
+    public bool TryScanObstacleFan3D(
+        int uiMap,
+        bool startIndoors,
+        Vector3 worldPos,
+        float facingRad,
+        float rangeYd,
+        out float frontClearYd,
+        out float leftClearYd,
+        out float rightClearYd)
+    {
+        frontClearYd = rangeYd;
+        leftClearYd = rangeYd;
+        rightClearYd = rangeYd;
+
+        if (Engine != PathingEngine.Navmesh)
+            return false;
+
+        if (!System.Threading.Monitor.TryEnter(navSearchLock, 0))
+            return false;
+
+        try
+        {
+            NavmeshPathfinder? nav = navmeshPathfinder;
+            if (nav == null)
+                return false;
+
+            return nav.TryScanObstacleFan3D(
+                worldPos, facingRad, startIndoors, rangeYd,
+                out frontClearYd, out leftClearYd, out rightClearYd);
+        }
+        finally
+        {
+            System.Threading.Monitor.Exit(navSearchLock);
+        }
+    }
+
     private static float DistXY(Vector3 a, Vector3 b) =>
         MathF.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));
 

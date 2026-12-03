@@ -18,6 +18,21 @@ public interface IPPather
 
     Vector3[] FindMapRoute(int uiMap, Vector3 mapFrom, Vector3 mapTo);
     Vector3[] FindWorldRoute(int uiMap, bool startIndoors, Vector3 worldFrom, Vector3 worldTo);
+    bool TryScanObstacleFan3D(
+        int uiMap,
+        bool startIndoors,
+        Vector3 worldPos,
+        float facingRad,
+        float rangeYd,
+        out float frontClearYd,
+        out float leftClearYd,
+        out float rightClearYd)
+    {
+        frontClearYd = rangeYd;
+        leftClearYd = rangeYd;
+        rightClearYd = rangeYd;
+        return false;
+    }
     ValueTask DrawLines(List<LineArgs> lineArgs);
     ValueTask DrawSphere(SphereArgs args);
 }

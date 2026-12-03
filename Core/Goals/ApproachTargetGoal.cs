@@ -76,6 +76,12 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
     private readonly IBlacklist targetBlacklist;
     private readonly CombatLog combatLog;
     private readonly ApproachThrottle approachThrottle;
+    private readonly IPPather pather;
+
+    private long last3DScanMs;
+    private const long ScanIntervalMs = 33;
+    private const float ApproachScanRangeYd = 5.5f;
+    private const float ApproachAvoidThresholdYd = 2.0f;
 
     private long approachStart;
     private long lastCombatSwitchAt;
@@ -111,7 +117,8 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
         IBlacklist blacklist,
         IMountHandler mountHandler,
         CombatLog combatLog,
-        ApproachThrottle approachThrottle)
+        ApproachThrottle approachThrottle,
+        IPPather pather)
         : base(nameof(ApproachTargetGoal))
     {
         this.logger = logger;
@@ -127,6 +134,7 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
         this.targetBlacklist = blacklist;
         this.combatLog = combatLog;
         this.approachThrottle = approachThrottle;
+        this.pather = pather;
 
         AddPrecondition(GoapKey.hastarget, true);
         AddPrecondition(GoapKey.targetisalive, true);
@@ -206,6 +214,32 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
             wait.Update();
 
             approachThrottle.OnPressed();
+        }
+
+        if (bits.Moving() && !playerReader.WithInCombatRange() && !bits.Falling() && !bits.Swimming())
+        {
+            long nowMs = Environment.TickCount64;
+            if (nowMs - last3DScanMs >= ScanIntervalMs)
+            {
+                last3DScanMs = nowMs;
+                if (pather.TryScanObstacleFan3D(
+                        playerReader.UIMapId.Value,
+                        bits.Indoors(),
+                        playerReader.WorldPos,
+                        playerReader.Direction,
+                        ApproachScanRangeYd,
+                        out float frontClear,
+                        out float leftClear,
+                        out float rightClear) &&
+                    frontClear < ApproachAvoidThresholdYd)
+                {
+                    ConsoleKey steerKey = leftClear >= rightClear ? input.TurnLeftKey : input.TurnRightKey;
+                    if (frontClear < 1.3f)
+                        input.StopForward(false);
+                    input.PressFixed(steerKey, 160, default);
+                    input.StartForward(false);
+                }
+            }
         }
 
         if (!bits.Combat())

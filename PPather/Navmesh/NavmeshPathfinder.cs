@@ -1189,4 +1189,86 @@ public sealed class NavmeshPathfinder : IDisposable
         return status.Succeeded() && snappedRef != 0 &&
             MathF.Abs(snapped.Y - candidate.Y) <= MaxSnapVerticalDrift;
     }
+
+    /// <summary>
+    /// High-frequency (30 Hz) real-time 3D Navmesh obstacle fan scanner.
+    /// Casts a 5-ray fan (0°, ±24°, ±48°) over resident 3D Navmesh tiles using
+    /// zero-allocation Detour Raycast to compute instant collision-free corridor
+    /// clearances before the character can touch any wall, fence, tree, pillar, or cliff.
+    /// Never bakes or loads tiles from disk; returns false if tiles are not resident.
+    /// </summary>
+    public bool TryScanObstacleFan3D(
+        Vector3 wowPos,
+        float wowFacingRad,
+        bool startIndoors,
+        float rangeYd,
+        out float frontClearYd,
+        out float leftClearYd,
+        out float rightClearYd)
+    {
+        frontClearYd = rangeYd;
+        leftClearYd = rangeYd;
+        rightClearYd = rangeYd;
+
+        if (rangeYd <= 0.1f)
+            return false;
+
+        if (!tiles.Lock.TryEnterReadLock(0))
+            return false;
+
+        try
+        {
+            filter.BeginQuery();
+            if (!resolver.TryResolve(wowPos, startIndoors, out long startRef, out Vector3 resolvedFrom,
+                    ContinuityHint(wowPos)))
+            {
+                return false;
+            }
+
+            Vector3 rcStart = NavmeshCoords.ToRc(resolvedFrom);
+            Span<long> rayPath = stackalloc long[16];
+
+            frontClearYd = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad, rangeYd, rayPath);
+
+            float left24 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad + 0.418879f, rangeYd, rayPath);
+            float left48 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad + 0.837758f, rangeYd, rayPath);
+            leftClearYd = MathF.Max(left24, left48 * 0.92f);
+
+            float right24 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad - 0.418879f, rangeYd, rayPath);
+            float right48 = CastRayClearanceYd(startRef, resolvedFrom, rcStart, wowFacingRad - 0.837758f, rangeYd, rayPath);
+            rightClearYd = MathF.Max(right24, right48 * 0.92f);
+
+            return true;
+        }
+        finally
+        {
+            tiles.Lock.ExitReadLock();
+        }
+    }
+
+    private float CastRayClearanceYd(
+        long startRef,
+        in Vector3 wowStart,
+        in Vector3 rcStart,
+        float wowHeadingRad,
+        float rangeYd,
+        Span<long> rayPath)
+    {
+        Vector3 wowEnd = new(
+            wowStart.X + MathF.Cos(wowHeadingRad) * rangeYd,
+            wowStart.Y + MathF.Sin(wowHeadingRad) * rangeYd,
+            wowStart.Z);
+        Vector3 rcEnd = NavmeshCoords.ToRc(wowEnd);
+
+        DtStatus status = query.Raycast(startRef, rcStart, rcEnd, filter,
+            out float t, out _, rayPath, out _, rayPath.Length);
+
+        if (!status.Succeeded())
+            return 0f;
+
+        if (t >= 1f || float.IsInfinity(t) || float.IsNaN(t))
+            return rangeYd;
+
+        return Math.Clamp(t, 0f, 1f) * rangeYd;
+    }
 }

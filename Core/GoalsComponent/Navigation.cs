@@ -139,6 +139,20 @@ public sealed partial class Navigation : IDisposable
     private long lastProactiveJumpMs;
     private const long ProactiveJumpCooldownMs = 2200;
 
+    // 30 Hz (every 33ms) real-time 3D Navmesh obstacle scanner & collision-free steering.
+    private const long ProactiveScanIntervalMs = 33;
+    private const float ScanRangeYd = 6.5f;
+    private const float OutdoorSteerThresholdYd = 3.0f;
+    private const float IndoorSteerThresholdYd = 2.4f;
+    private const float HardBrakeThresholdYd = 1.5f;
+    private const long Blocked3DRepathMs = 900;
+    private long last3DScanMs;
+    private long blocked3DSinceMs;
+    private bool lastScanValid;
+    private float lastFrontClearYd = ScanRangeYd;
+    private float lastLeftClearYd = ScanRangeYd;
+    private float lastRightClearYd = ScanRangeYd;
+
     private bool SplineActive =>
         splineSettings.Enabled && pather.PathsAreSmoothed && spline.HasPath;
 
@@ -316,8 +330,26 @@ public sealed partial class Navigation : IDisposable
         {
             if (stuckDetector.IsGettingCloser())
             {
-                AdjustHeading(heading, token);
-                TryProactiveTerrainJump(playerW, movingForward: true, token);
+                bool legacyForward = true;
+                TurnState legacyTurn = TurnState.None;
+                if (Apply3DCollisionAvoidance(playerW, ref legacyForward, ref legacyTurn))
+                {
+                    ReleaseTurnKeys();
+                    routeToNextWaypoint.Clear();
+                    return;
+                }
+                if (legacyTurn != TurnState.None)
+                {
+                    if (!legacyForward)
+                        input.StopForward(true);
+                    ApplyTurn(legacyTurn);
+                }
+                else
+                {
+                    ReleaseTurnKeys();
+                    AdjustHeading(heading, token);
+                    TryProactiveTerrainJump(playerW, movingForward: true, token);
+                }
             }
             else
             {
@@ -496,17 +528,103 @@ public sealed partial class Navigation : IDisposable
             LogSplineNoWalkKey(logger);
         }
 
-        if (cmd.Forward)
+        bool forward = cmd.Forward;
+        TurnState turn = cmd.Turn;
+
+        if (Apply3DCollisionAvoidance(playerW, ref forward, ref turn))
+        {
+            spline.Clear();
+            ReleaseTurnKeys();
+            routeToNextWaypoint.Clear();
+            return;
+        }
+
+        if (forward)
             input.StartForward(true);
         else
             input.StopForward(true);
 
-        ApplyTurn(cmd.Turn);
+        ApplyTurn(turn);
 
-        if (cmd.Forward && !cmd.Braking)
+        if (forward && !cmd.Braking)
         {
             TryProactiveTerrainJump(playerW, movingForward: true, token);
         }
+    }
+
+    /// <summary>
+    /// 30 Hz real-time 3D Navmesh obstacle fan scanner & zero-collision steering.
+    /// Samples resident 3D Navmesh tiles every 33ms and immediately overrides turn/forward
+    /// inputs to steer into the open 3D corridor BEFORE touching any wall, fence, pillar,
+    /// tree, or cliff edge. Returns true when persistently blocked head-on to trigger an
+    /// immediate collision-free 3D re-path.
+    /// </summary>
+    private bool Apply3DCollisionAvoidance(Vector3 playerW, ref bool forward, ref TurnState turn)
+    {
+        if (!forward || bits.Falling() || bits.Swimming())
+        {
+            blocked3DSinceMs = 0;
+            return false;
+        }
+
+        long nowMs = Environment.TickCount64;
+        if (nowMs - last3DScanMs >= ProactiveScanIntervalMs)
+        {
+            last3DScanMs = nowMs;
+            lastScanValid = pather.TryScanObstacleFan3D(
+                playerReader.UIMapId.Value,
+                bits.Indoors(),
+                playerW,
+                playerReader.Direction,
+                ScanRangeYd,
+                out lastFrontClearYd,
+                out lastLeftClearYd,
+                out lastRightClearYd);
+        }
+
+        if (!lastScanValid)
+        {
+            blocked3DSinceMs = 0;
+            return false;
+        }
+
+        float steerThreshold = bits.Indoors() ? IndoorSteerThresholdYd : OutdoorSteerThresholdYd;
+        if (lastFrontClearYd >= steerThreshold)
+        {
+            blocked3DSinceMs = 0;
+            return false;
+        }
+
+        // Obstacle detected directly ahead on the 3D Navmesh: steer immediately toward the open corridor.
+        if (lastLeftClearYd > lastRightClearYd + 0.35f)
+            turn = TurnState.Left;
+        else if (lastRightClearYd > lastLeftClearYd + 0.35f)
+            turn = TurnState.Right;
+        else if (turn == TurnState.None)
+            turn = lastLeftClearYd >= lastRightClearYd ? TurnState.Left : TurnState.Right;
+
+        // Hard brake before physical contact so the bot pivots onto the open corridor cleanly.
+        if (lastFrontClearYd < HardBrakeThresholdYd)
+        {
+            forward = false;
+        }
+
+        if (lastFrontClearYd < 2.2f)
+        {
+            if (blocked3DSinceMs == 0)
+                blocked3DSinceMs = nowMs;
+            else if (nowMs - blocked3DSinceMs >= Blocked3DRepathMs)
+            {
+                blocked3DSinceMs = 0;
+                return true;
+            }
+        }
+        else
+        {
+            blocked3DSinceMs = 0;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -573,6 +691,7 @@ public sealed partial class Navigation : IDisposable
             input.SetKeyState(turnRightKey, false, true);
 
         appliedTurn = TurnState.None;
+        blocked3DSinceMs = 0;
 
         // Guaranteed walk-mode reset: every exit/stop path funnels through here,
         // so the bot is never left toggled into walk.
