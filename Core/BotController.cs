@@ -606,11 +606,16 @@ public sealed partial class BotController : IBotController, IDisposable
             return m.Success && int.TryParse(m.Groups[1].Value, out int lv) ? lv : 1;
         }
 
-        // Prefer matching starter race profile at low level, else closest level <= player level.
+        // Prefer official upstream {Class}_1-10.json for levels 1-10 (covers all starter spells/buffs/wand),
+        // then matching starter race profile, else closest level <= player level.
         string? best = null;
         if (level <= 10)
         {
+            string rangeProfile = clsName + "_1-10.json";
             best = candidates.FirstOrDefault(f =>
+                string.Equals(Path.GetFileName(f), rangeProfile, StringComparison.OrdinalIgnoreCase));
+
+            best ??= candidates.FirstOrDefault(f =>
                 f.Contains(raceName, StringComparison.OrdinalIgnoreCase) ||
                 (race == UnitRace.NightElf && f.Contains("Teldrassil", StringComparison.OrdinalIgnoreCase)) ||
                 (race == UnitRace.Human && f.Contains("Human", StringComparison.OrdinalIgnoreCase)));
