@@ -157,6 +157,16 @@ public sealed partial class Navigation : IDisposable
     private float lastLeftClearYd = ScanRangeYd;
     private float lastRightClearYd = ScanRangeYd;
 
+    // Layer 2 GPU 5-sector depth vision hold-lock + short-term obstacle memory (20s TTL)
+    private long visionAvoidHoldUntilMs;
+    private bool visionAvoidHoldLeft;
+    private bool visionAvoidHoldBrake;
+    private const long VisionAvoidHoldMs = 420;
+    private readonly (Vector3 Pos, long ExpireMs)[] recentObstacles = new (Vector3, long)[12];
+    private int recentObstacleHead;
+    private long lastObstacleRecordMs;
+    private const long ObstacleMemoryTtlMs = 20_000;
+
     private bool SplineActive =>
         splineSettings.Enabled && pather.PathsAreSmoothed && spline.HasPath;
 
@@ -602,16 +612,37 @@ public sealed partial class Navigation : IDisposable
         {
             blocked3DSinceMs = 0;
 
-            // Layer 2: Real-time GPU depth vision obstacle avoidance catches physical objects
-            // omitted from static Navmesh (crates, ramp walls, tree trunks, carts, pillars).
+            // Layer 2A: Real-time GPU 5-sector depth vision obstacle avoidance with 420ms hold-lock
+            // so the bot finishes clearing crates/trees/ramp walls instead of snapping back after 33ms.
             if (vision != null && vision.ShouldProactiveSteer(out bool avoidLeft, out float vStrength))
             {
+                visionAvoidHoldLeft = avoidLeft;
+                visionAvoidHoldBrake = vStrength >= 0.55f;
+                visionAvoidHoldUntilMs = nowMs + VisionAvoidHoldMs;
                 turn = avoidLeft ? TurnState.Left : TurnState.Right;
-                if (vStrength >= 0.55f)
-                {
+                if (visionAvoidHoldBrake)
                     forward = false;
-                }
+                if (vStrength >= 0.70f)
+                    RecordObstacleAhead(playerW, playerReader.Direction, nowMs);
                 vision.RecordProactiveAvoid();
+                return false;
+            }
+
+            if (nowMs < visionAvoidHoldUntilMs)
+            {
+                turn = visionAvoidHoldLeft ? TurnState.Left : TurnState.Right;
+                if (visionAvoidHoldBrake)
+                    forward = false;
+                return false;
+            }
+
+            // Layer 2B: Short-term obstacle memory repulsion (20s TTL) prevents walking straight
+            // back into a tree/crate/ramp wall that just blocked us seconds ago.
+            if (TryRepelFromRecentObstacles(playerW, playerReader.Direction, nowMs, out bool repelLeft, out bool repelBrake))
+            {
+                turn = repelLeft ? TurnState.Left : TurnState.Right;
+                if (repelBrake)
+                    forward = false;
             }
             return false;
         }
@@ -646,6 +677,69 @@ public sealed partial class Navigation : IDisposable
         }
 
         return false;
+    }
+
+    private void RecordObstacleAhead(Vector3 playerW, float headingRad, long nowMs)
+    {
+        if (nowMs - lastObstacleRecordMs < 800)
+            return;
+
+        // WoW world heading: 0 = North (+X), PI/2 = West (+Y)
+        float fx = MathF.Cos(headingRad);
+        float fy = MathF.Sin(headingRad);
+        Vector3 obsPos = new(playerW.X + fx * 1.8f, playerW.Y + fy * 1.8f, playerW.Z);
+
+        // Deduplicate against active obstacles within 1.5yd
+        for (int i = 0; i < recentObstacles.Length; i++)
+        {
+            if (recentObstacles[i].ExpireMs > nowMs &&
+                recentObstacles[i].Pos.WorldDistanceXYTo(obsPos) < 1.5f)
+            {
+                recentObstacles[i] = (obsPos, nowMs + ObstacleMemoryTtlMs);
+                lastObstacleRecordMs = nowMs;
+                return;
+            }
+        }
+
+        recentObstacles[recentObstacleHead] = (obsPos, nowMs + ObstacleMemoryTtlMs);
+        recentObstacleHead = (recentObstacleHead + 1) % recentObstacles.Length;
+        lastObstacleRecordMs = nowMs;
+    }
+
+    private bool TryRepelFromRecentObstacles(Vector3 playerW, float headingRad, long nowMs, out bool repelLeft, out bool repelBrake)
+    {
+        repelLeft = false;
+        repelBrake = false;
+        float fx = MathF.Cos(headingRad);
+        float fy = MathF.Sin(headingRad);
+        float closest = 3.2f;
+        bool found = false;
+
+        for (int i = 0; i < recentObstacles.Length; i++)
+        {
+            if (recentObstacles[i].ExpireMs <= nowMs)
+                continue;
+
+            float dx = recentObstacles[i].Pos.X - playerW.X;
+            float dy = recentObstacles[i].Pos.Y - playerW.Y;
+            float dist = MathF.Sqrt(dx * dx + dy * dy);
+            if (dist < 0.25f || dist >= closest)
+                continue;
+
+            float forwardDot = (dx * fx + dy * fy) / dist;
+            if (forwardDot < 0.45f)
+                continue;
+
+            // Cross > 0 means obstacle is to our left (+Y in WoW facing North), so steer right;
+            // Cross <= 0 means obstacle is to our right, so steer left.
+            float cross = fx * dy - fy * dx;
+            closest = dist;
+            repelLeft = cross <= 0f;
+            repelBrake = dist < 1.8f && forwardDot > 0.78f;
+            found = true;
+        }
+
+        return found;
     }
 
     /// <summary>
@@ -1060,6 +1154,7 @@ public sealed partial class Navigation : IDisposable
             logger.LogWarning(
                 "Navigation: Rapid same-spot repath #{Count} within {Sec:0.1}s at ({X:0.1},{Y:0.1}) - forcing physical unstuck!",
                 rapidRepathCount, (nowMs - rapidRepathWindowStartMs) / 1000.0, playerW.X, playerW.Y);
+            RecordObstacleAhead(playerW, playerReader.Direction, nowMs);
             ReleaseTurnKeys();
             stuckDetector.ForceUnstuck(token);
             rapidRepathOriginW = playerReader.WorldPos;
