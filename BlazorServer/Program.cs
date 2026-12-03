@@ -975,16 +975,27 @@ public static class Program
                         _lastGotoMapId = curMap;
                 }
                 PPatherService.FloorResolveResult? floorRes = null;
-                // Anchor player.WorldPosZ to live Polestar FloorZ when fresh so multi-story buildings
-                // never hallucinate the wrong floor (e.g. 3F Z=102.6 while standing on 1F Z=82)!
+                bool isIndoorsNow = bits?.Indoors() ?? false;
                 var psLive = vision.GetPolestarSnapshot();
                 if (player != null && psLive.Fresh && psLive.HasFloorZ && psLive.FloorZ != 0f)
                 {
-                    player.WorldPosZ = psLive.FloorZ;
+                    // Anchor player.WorldPosZ to live Polestar FloorZ, EXCEPT when indoors inside a
+                    // cave/mine where Polestar FloorZ reports the outdoor mountain roof (e.g. Z=46.7)
+                    // above the real tunnel floor (Z=24.3)! Verify against interior Navmesh first.
+                    float candidateZ = psLive.FloorZ;
+                    if (isIndoorsNow && pather != null)
+                    {
+                        var probeRes = pather.ResolveFloorTarget(player.UIMapId.Value, new Vector3(player.WorldPos.X, player.WorldPos.Y, 0f), wx, wy, "auto", 16f, true);
+                        if (probeRes.Ok && probeRes.StartZ != 0f && probeRes.StartZ < candidateZ - 5.0f)
+                        {
+                            candidateZ = probeRes.StartZ;
+                        }
+                    }
+                    player.WorldPosZ = candidateZ;
                 }
                 if (pather != null && player != null && (wz == 0f || player.WorldPosZ == 0f || !string.Equals(floor, "auto", StringComparison.OrdinalIgnoreCase)))
                 {
-                    floorRes = pather.ResolveFloorTarget(player.UIMapId.Value, player.WorldPos, wx, wy, floor, 16f, bits?.Indoors() ?? false);
+                    floorRes = pather.ResolveFloorTarget(player.UIMapId.Value, player.WorldPos, wx, wy, floor, 16f, isIndoorsNow);
                     if (floorRes.Ok)
                     {
                         if (wz == 0f || !string.Equals(floor, "auto", StringComparison.OrdinalIgnoreCase))
