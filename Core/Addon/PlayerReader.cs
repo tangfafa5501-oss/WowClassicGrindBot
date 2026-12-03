@@ -356,6 +356,7 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
         {
             WorldMapArea = wma;
             MapId = wma.MapID;
+            WorldPosZ = 0;
 
             areaDb.Update(wma.AreaID);
         }
@@ -395,6 +396,7 @@ public sealed partial class PlayerReader : IMouseOverReader, IReader
     public void Reset()
     {
         UIMapId.Reset();
+        WorldPosZ = 0;
 
         // Reset all RecordInt
         AutoShot.Reset();
