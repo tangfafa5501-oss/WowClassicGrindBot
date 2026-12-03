@@ -600,6 +600,12 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
                 2,
                 size);
 
+            // Refresh client area geometry immediately on resize (e.g. maximized <-> windowed)
+            // so DataToColor sentinel scanning never reads stale titlebar/border offsets.
+            GetRectangle(out screenRect);
+            clientOffset = NativeMethods.GetClientAreaOffset(process.MainWindowHandle);
+            lastAddonResyncTick = 0;
+
             LogFramePoolRecreated(logger, size.Width, size.Height);
         }
         catch (Exception ex)
@@ -676,10 +682,14 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
         if (n <= 2)
             return;
 
+        // Always refresh clientOffset before scanning in case window border/titlebar changed.
+        GetRectangle(out screenRect);
+        clientOffset = NativeMethods.GetClientAreaOffset(process.MainWindowHandle);
+
         int clientW = frameSize.Width - clientOffset.X;
-        int maxRelY = Math.Min(44, frameSize.Height - clientOffset.Y - 1);
-        int maxRelX = Math.Min(Math.Max(260, (int)(clientW * 0.42)), clientW - 1);
-        if (maxRelY < 1 || maxRelX < 150)
+        int maxRelY = Math.Min(80, frameSize.Height - clientOffset.Y - 1);
+        int maxRelX = Math.Min(Math.Max(260, (int)(clientW * 0.90)), clientW - 1);
+        if (maxRelY < 1 || maxRelX < 100)
             return;
 
         // Locate exact DataToColor last-cell sentinel RGB(30, 132, 129) -> BGRA(129, 132, 30)
@@ -690,7 +700,7 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
         {
             int rowBase = (clientOffset.Y + ry) * rowPitch + clientOffset.X * Bgra32Size;
             int runStart = -1;
-            for (int rx = 100; rx <= maxRelX; rx++)
+            for (int rx = 40; rx <= maxRelX; rx++)
             {
                 int o = rowBase + rx * Bgra32Size;
                 bool isLast = fullFrame[o] == 129 && fullFrame[o + 1] == 132 && fullFrame[o + 2] == 30;
