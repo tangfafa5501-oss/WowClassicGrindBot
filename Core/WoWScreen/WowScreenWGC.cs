@@ -770,21 +770,37 @@ public sealed partial class WowScreenWGC : IWowScreen, IAddonDataProvider, IGpuT
         if (x1Start < 2)
             return;
 
-        // Measure actual cell-1 pixel run [x1Start..x1End] so pitch uses exact cell-1 center (never shifted onto 1px black gaps!)
-        int o1s = cyBase + x1Start * Bgra32Size;
-        byte b1 = fullFrame[o1s], g1 = fullFrame[o1s + 1], r1 = fullFrame[o1s + 2];
+        // Measure actual cell-1 pixel run [x1Start..x1End] so pitch uses exact cell-1 center (never shifted onto 1px black gaps
+        // or 1px anti-aliased border artifacts that shift cx0 to 1 and break middle cell alignment!).
+        int minCell1W = Math.Max(2, bestRunW - 2);
         int x1End = x1Start;
-        while (x1End + 1 <= Math.Min(x1Start + 18, maxRelX))
+        while (x1Start <= Math.Min(48, maxRelX))
         {
-            int on = cyBase + (x1End + 1) * Bgra32Size;
-            if (fullFrame[on] == b1 && fullFrame[on + 1] == g1 && fullFrame[on + 2] == r1)
-                x1End++;
-            else
+            int o1s = cyBase + x1Start * Bgra32Size;
+            byte b1 = fullFrame[o1s], g1 = fullFrame[o1s + 1], r1 = fullFrame[o1s + 2];
+            x1End = x1Start;
+            while (x1End + 1 <= Math.Min(x1Start + 18, maxRelX))
+            {
+                int on = cyBase + (x1End + 1) * Bgra32Size;
+                if (fullFrame[on] == b1 && fullFrame[on + 1] == g1 && fullFrame[on + 2] == r1)
+                    x1End++;
+                else
+                    break;
+            }
+            if ((b1 | g1 | r1) != 0 && (x1End - x1Start + 1) >= minCell1W)
                 break;
+            x1Start = x1End + 1;
         }
+        if ((x1End - x1Start + 1) < minCell1W)
+            return;
+
         double cx1 = (x1Start + x1End) / 2.0;
         double pitch = (cxLast - cx1) / (n - 2);
         if (pitch < 2.0 || pitch > 18.0)
+            return;
+
+        // Sanity check: pitch must be close to the sentinel cell width (bestRunW), preventing false 1px-edge lock!
+        if (Math.Abs(pitch - bestRunW) > Math.Max(2.5, bestRunW * 0.45))
             return;
 
         double cx0 = cx1 - pitch;
