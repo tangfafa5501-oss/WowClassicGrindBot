@@ -308,10 +308,26 @@ public sealed class FollowRouteGoal : GoapGoal, IGoapEventListener, IRouteProvid
             {
                 if (bits.Target() && (targetBlacklist.Is() || !bits.Target_Hostile()))
                 {
-                    Log("Blacklisted or non-hostile target found, clearing target");
-                    input.PressClearTarget();
-                    wait.Update();
-                    continue; // Don't fall through - loop again to find a valid target
+                    // Cycle Tab up to 3x WITHOUT clearing target first, because PressClearTarget()
+                    // resets WoW's Tab-cycle back to the exact same #1 blacklisted mob (e.g. non-quest Grellkin)
+                    // instead of advancing to the adjacent quest target (e.g. Webwood Spider #1986)!
+                    for (int cyc = 0; cyc < 3 && !sideActivityCts.IsCancellationRequested; cyc++)
+                    {
+                        int prevGuid = playerReader.TargetGuid;
+                        input.PressNearestTarget(sideActivityCts.Token);
+                        wait.Update(sideActivityCts.Token);
+                        if (!bits.Target() || playerReader.TargetGuid == prevGuid)
+                            break;
+                        if (!targetBlacklist.Is() && bits.Target_Hostile())
+                            break;
+                    }
+                    if (bits.Target() && (targetBlacklist.Is() || !bits.Target_Hostile()))
+                    {
+                        Log("Blacklisted or non-hostile target found, clearing target");
+                        input.PressClearTarget();
+                        wait.Update();
+                        continue; // Don't fall through - loop again to find a valid target
+                    }
                 }
 
                 if (bits.Target() && bits.Target_Hostile())

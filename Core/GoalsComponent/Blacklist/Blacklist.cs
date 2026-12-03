@@ -161,11 +161,12 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
         bool hasWhitelist = vision != null && vision.HasQuestNpcWhitelist;
         bool isExplicitQuestTarget = hasWhitelist && source.UnitId > 0 && vision!.IsQuestNpcAllowed(source.UnitId);
         bool targetInOtherCombat = bits != null && bits.Target_Combat() && !source.UnitTarget_PlayerOrPet();
+        int blockerMaxRange = (vision != null && vision.HasActiveDestination) ? 18 : 8;
         bool isClosePathBlocker =
             source.Unit_Hostile() &&
             source.UnitGuid == playerReader.TargetGuid &&
             playerReader.MaxRange() > 0 &&
-            playerReader.MinRange() <= 18 &&
+            playerReader.MinRange() <= blockerMaxRange &&
             !targetInOtherCombat;
 
         if (hasWhitelist &&

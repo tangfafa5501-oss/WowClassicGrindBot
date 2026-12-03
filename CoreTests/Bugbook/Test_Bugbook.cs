@@ -21,6 +21,7 @@ internal static class Test_Bugbook
             ("BUG-104", "CombatLog RecentlyDead & SoftInteract_Dead Guard Against Post-Kill Spin", Test_Bug104_CombatLogDeadMobNoSpin),
             ("BUG-105", "GoToPointGoal HandleReached Same-Spot Retry Cap (No Stutter-Step Loop)", Test_Bug105_GoToPointSameSpotRetryCap),
             ("BUG-106", "FollowRouteGoal Includes NpcNames.Neutral Under Quest Whitelist", Test_Bug106_FollowRouteNeutralQuestTargets),
+            ("BUG-107", "FollowRouteGoal Tab-Cycles Past Blacklisted Mobs & Whitelist Blocker Range Guard", Test_Bug107_TabCycleAndBlockerRange),
         };
 
         int failed = 0;
@@ -198,5 +199,20 @@ internal static class Test_Bugbook
             src.Contains("vision.HasQuestNpcWhitelist", StringComparison.Ordinal) &&
             src.Contains("npcNameToFind | NpcNames.Neutral", StringComparison.Ordinal),
             "FollowRouteGoal.cs must search NpcNames.Neutral when HasQuestNpcWhitelist is active so yellow quest mobs (e.g. Webwood Spiders #1986) are targeted!");
+    }
+
+    private static void Test_Bug107_TabCycleAndBlockerRange()
+    {
+        string root = FindRepoRoot();
+        string frSrc = File.ReadAllText(Path.Combine(root, "Core", "Goals", "FollowRouteGoal.cs"));
+        Assert(
+            frSrc.Contains("for (int cyc = 0; cyc < 3", StringComparison.Ordinal) &&
+            frSrc.Contains("input.PressNearestTarget(sideActivityCts.Token);", StringComparison.Ordinal),
+            "FollowRouteGoal.cs must Tab-cycle past blacklisted mobs without immediately resetting via PressClearTarget!");
+
+        string blSrc = File.ReadAllText(Path.Combine(root, "Core", "GoalsComponent", "Blacklist", "Blacklist.cs"));
+        Assert(
+            blSrc.Contains("vision.HasActiveDestination) ? 18 : 8", StringComparison.Ordinal),
+            "Blacklist.cs must tighten isClosePathBlocker to 8yd during quest-whitelist grinding so nearby neutral mobs (10-18yd) do not override quest whitelist!");
     }
 }
