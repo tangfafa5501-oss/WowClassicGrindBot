@@ -410,7 +410,8 @@ public sealed partial class Navigation : IDisposable
                 lastConsumed = routeToNextWaypoint.Pop();
             }
 
-            if (lastConsumed.Z != 0 && lastConsumed.Z != playerW.Z)
+            if (lastConsumed.Z != 0 && lastConsumed.Z != playerW.Z &&
+                (bits.Indoors() || playerW.Z == 0 || MathF.Abs(lastConsumed.Z - playerW.Z) <= 12.0f))
             {
                 playerReader.WorldPosZ = lastConsumed.Z;
             }
@@ -449,6 +450,9 @@ public sealed partial class Navigation : IDisposable
             case SplineStatus.OffPath:
             {
                 LogSplineOffPath(logger, cmd.OffPathDistance);
+                // Reset cached WorldPosZ so fresh 3D re-path resolves the true current floor
+                // (prevents infinite off-path loop when outdoor hill has a stale underground Z).
+                playerReader.WorldPosZ = 0;
                 spline.Clear();
                 ReleaseTurnKeys();
                 routeToNextWaypoint.Clear();
@@ -461,6 +465,7 @@ public sealed partial class Navigation : IDisposable
 
         if (Apply3DCollisionAvoidance(playerW, ref forward, ref turn))
         {
+            playerReader.WorldPosZ = 0;
             spline.Clear();
             ReleaseTurnKeys();
             routeToNextWaypoint.Clear();
