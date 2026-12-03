@@ -625,6 +625,8 @@ public static class Program
                     lootOpenSeq = player?.LootOpenSeq.Value ?? 0,
                     lootableCorpseCount = bot?.GoapAgent?.State?.LootableCorpseCount ?? 0,
                     lastCombatKillCount = bot?.GoapAgent?.State?.LastCombatKillCount ?? 0,
+                    softInteract = bits?.SoftInteract() ?? false,
+                    softInteractId = player?.SoftInteract_Id ?? 0,
                     softInteractDeadCorpse = (bits?.SoftInteract() ?? false) &&
                         (bits?.SoftInteract_Hostile() ?? false) &&
                         (bits?.SoftInteract_Dead() ?? false) &&
