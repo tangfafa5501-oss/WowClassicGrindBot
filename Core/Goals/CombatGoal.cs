@@ -31,6 +31,7 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
     private float lastDirection;
     private float lastMinDistance;
     private float lastMaxDistance;
+    private int lastCombatTargetGuid;
 
     public CombatGoal(ILogger<CombatGoal> logger, ConfigurableInput input,
         Wait wait, PlayerReader playerReader, StopMoving stopMoving, AddonBits bits,
@@ -90,13 +91,9 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             mountHandler.Dismount();
         }
 
-        lastDirection = playerReader.Direction;
-    }
-
-    public override void OnExit()
-    {
-        if (!bits.Target() || bits.Target_Dead())
+        if (playerReader.TargetGuid != 0 && playerReader.TargetGuid != lastCombatTargetGuid)
         {
+            lastCombatTargetGuid = playerReader.TargetGuid;
             ReadOnlySpan<KeyAction> span = Keys;
             for (int i = 0; i < span.Length; i++)
             {
@@ -108,6 +105,11 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
             }
         }
 
+        lastDirection = playerReader.Direction;
+    }
+
+    public override void OnExit()
+    {
         if (combatLog.DamageTakenCount() > 0 && !bits.Target())
         {
             stopMoving.Stop();
