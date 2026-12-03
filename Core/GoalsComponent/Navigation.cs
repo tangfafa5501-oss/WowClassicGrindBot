@@ -607,7 +607,7 @@ public sealed partial class Navigation : IDisposable
             if (vision != null && vision.ShouldProactiveSteer(out bool avoidLeft, out float vStrength))
             {
                 turn = avoidLeft ? TurnState.Left : TurnState.Right;
-                if (vStrength >= 0.72f)
+                if (vStrength >= 0.55f)
                 {
                     forward = false;
                 }
