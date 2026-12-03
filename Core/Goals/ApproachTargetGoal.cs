@@ -213,6 +213,39 @@ public sealed partial class ApproachTargetGoal : GoapGoal, IGoapEventListener
             NonCombatApproach();
             // Disabled flat-ground random jumping per user feedback (matches FollowRouteGoal).
         }
+        else if (!playerReader.WithInCombatRange() && ApproachDurationMs >= nextStuckCheckTime)
+        {
+            SetNextStuckTimeCheck();
+
+            if (!bits.Moving())
+            {
+                bool unreachableEvade =
+                    ApproachDurationMs >= 8000 &&
+                    playerReader.TargetHealthPercent() >= 99 &&
+                    playerReader.SinceDamageTakenMs() >= 3000;
+
+                if (unreachableEvade || ApproachDurationMs >= MAX_APPROACH_DURATION_MS)
+                {
+                    logger.LogWarning(
+                        "Combat approach stalled {Ms:F0}ms (minRange={MinR}, targetHp={Hp}%). Clearing unreachable target and backing out.",
+                        ApproachDurationMs, playerReader.MinRange(), playerReader.TargetHealthPercent());
+
+                    combatLog.ToPull.Remove(playerReader.TargetGuid);
+                    stopMoving.Stop();
+                    input.PressClearTarget();
+                    input.PressFixed(input.BackwardKey, 480, default);
+                    input.TurnRandomDir(600 + Random.Shared.Next(250));
+                    input.PressFixed(input.ForwardKey, 420, default);
+                    wait.Update();
+                    return;
+                }
+
+                // Early combat obstacle nudge: try forward + jump to clear a mine pillar/rock/fence
+                input.PressJump();
+                input.StartForward(false);
+                wait.Update();
+            }
+        }
     }
 
     private void NonCombatApproach()
