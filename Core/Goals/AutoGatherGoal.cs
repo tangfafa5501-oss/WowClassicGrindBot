@@ -11,6 +11,8 @@ using SharedLib;
 using SharedLib.Extensions;
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using System.Threading;
 
@@ -21,15 +23,26 @@ public sealed class AutoGatherGoal : GoapGoal, IGoapEventListener, IRouteProvide
     public const string KeyActionName = "AutoGathering";
 
     private const float INTERACTION_RANGE_YARDS = 2f;
+    private const long NODE_SUCCESS_COOLDOWN_MS = 4000;
+    private const long NODE_FAIL_COOLDOWN_MS = 30_000;
 
-    public override float Cost => key.Cost;
+    private static readonly int[] MiningPickIds =
+    [
+        2901, 40772, 40893, 20723, 1959, 9465, 1819, 40892, 778, 1893, 756
+    ];
+
+    public override float Cost => HasSoftInteractGatherNode() ? 6.5f : key.Cost;
     public DateTime LastActive => navigation.LastActive;
 
     private readonly ILogger<AutoGatherGoal> logger;
     private readonly ConfigurableInput input;
     private readonly Navigation navigation;
     private readonly KeyAction key;
+    private readonly ClassConfiguration classConfig;
     private readonly PlayerReader playerReader;
+    private readonly SpellBookReader spellBookReader;
+    private readonly BagReader bagReader;
+    private readonly EquipmentReader equipmentReader;
     private readonly Wait wait;
     private readonly AddonBits bits;
     private readonly FoundNodeListener foundNodeListener;
@@ -39,11 +52,19 @@ public sealed class AutoGatherGoal : GoapGoal, IGoapEventListener, IRouteProvide
     private readonly PlayerDirection playerDirection;
     private readonly CancellationToken token;
 
+    private readonly Dictionary<int, long> nodeCooldownUntilMs = new();
+    private bool loggedMissingMiningSkill;
+    private bool loggedMissingMiningPick;
+
     public AutoGatherGoal(
         ILogger<AutoGatherGoal> logger,
         ConfigurableInput input,
         Navigation navigation,
+        ClassConfiguration classConfig,
         PlayerReader playerReader,
+        SpellBookReader spellBookReader,
+        BagReader bagReader,
+        EquipmentReader equipmentReader,
         Wait wait,
         AddonBits bits,
         FoundNodeListener foundNodeListener,
@@ -58,7 +79,11 @@ public sealed class AutoGatherGoal : GoapGoal, IGoapEventListener, IRouteProvide
         this.logger = logger;
         this.input = input;
         this.wait = wait;
+        this.classConfig = classConfig;
         this.playerReader = playerReader;
+        this.spellBookReader = spellBookReader;
+        this.bagReader = bagReader;
+        this.equipmentReader = equipmentReader;
         this.navigation = navigation;
         this.foundNodeListener = foundNodeListener;
         this.bits = bits;
@@ -70,6 +95,12 @@ public sealed class AutoGatherGoal : GoapGoal, IGoapEventListener, IRouteProvide
 
         key = keyAction;
 
+        AddPrecondition(GoapKey.incombat, false);
+        AddPrecondition(GoapKey.isdead, false);
+        AddPrecondition(GoapKey.producedcorpse, false);
+        AddPrecondition(GoapKey.consumecorpse, false);
+        AddPrecondition(GoapKey.shouldloot, false);
+
         foundNodeListener.NodeFound += FoundNode;
     }
 
@@ -80,12 +111,82 @@ public sealed class AutoGatherGoal : GoapGoal, IGoapEventListener, IRouteProvide
         navigation.Dispose();
     }
 
+    private bool HasMiningSkill() =>
+        !spellBookReader.IsInitialized || GatherSpells.Mining.Any(spellBookReader.Has);
+
+    private bool HasHerbSkill() =>
+        !spellBookReader.IsInitialized || GatherSpells.Herbalism.Any(spellBookReader.Has);
+
+    private bool HasMiningPick()
+    {
+        for (int i = 0; i < MiningPickIds.Length; i++)
+        {
+            int itemId = MiningPickIds[i];
+            if (bagReader.HasItem(itemId) || equipmentReader.HasItem(itemId))
+                return true;
+        }
+        return false;
+    }
+
+    private bool IsNodeOnCooldown(int guid)
+    {
+        if (guid <= 0) return false;
+        if (!nodeCooldownUntilMs.TryGetValue(guid, out long untilMs))
+            return false;
+        if (Environment.TickCount64 < untilMs)
+            return true;
+        nodeCooldownUntilMs.Remove(guid);
+        return false;
+    }
+
+    private bool HasSoftInteractGatherNode()
+    {
+        if (bits.Combat() || bits.Dead() || !bits.SoftInteract_Enabled() || !bits.SoftInteract())
+            return false;
+        if (playerReader.SoftInteract_Type != GuidType.GameObject)
+            return false;
+
+        int id = playerReader.SoftInteract_Id;
+        int guid = playerReader.SoftInteract_Guid;
+        if (id <= 0 || guid <= 0 || IsNodeOnCooldown(guid))
+            return false;
+
+        if (classConfig.Mine && GameObject.IsMineral(id))
+        {
+            if (!HasMiningSkill())
+            {
+                if (!loggedMissingMiningSkill)
+                {
+                    loggedMissingMiningSkill = true;
+                    logger.LogWarning("AutoGather: saw mineral node id={Id}, but character has not learned Mining yet.", id);
+                }
+                return false;
+            }
+            if (!HasMiningPick())
+            {
+                if (!loggedMissingMiningPick)
+                {
+                    loggedMissingMiningPick = true;
+                    logger.LogWarning("AutoGather: saw mineral node id={Id}, but no Mining Pick (2901) found in bags/equipment.", id);
+                }
+                return false;
+            }
+            return true;
+        }
+
+        if (classConfig.Herb && GameObject.IsHerb(id))
+        {
+            return HasHerbSkill();
+        }
+
+        return false;
+    }
+
     public override bool CanRun() =>
         !bits.Combat() &&
         !bits.Dead() &&
-        key.Path != Array.Empty<Vector3>() &&
-        (key.Path.Length == 1 && key.Path[0] != default) &&
-        key.CanRun();
+        ((key.Path != Array.Empty<Vector3>() && key.Path.Length == 1 && key.Path[0] != default && key.CanRun()) ||
+         HasSoftInteractGatherNode());
 
     public bool HasNext()
     {
@@ -138,6 +239,42 @@ public sealed class AutoGatherGoal : GoapGoal, IGoapEventListener, IRouteProvide
     {
         if (bits.Drowning())
             input.PressJumpAscend();
+
+        // Near-body SoftInteract mineral/herb direct gathering (works in both Grind and AutoGather modes)
+        if ((key.Path == null || key.Path.Length == 0 || key.Path[0] == default) && HasSoftInteractGatherNode())
+        {
+            if (playerReader.IsCasting())
+            {
+                wait.Update();
+                return;
+            }
+
+            int guid = playerReader.SoftInteract_Guid;
+            int id = playerReader.SoftInteract_Id;
+            stopMoving.Stop();
+            navigation.StopMovement();
+
+            logger.LogInformation("AutoGather: gathering nearby node id={Id} guid={Guid} via SoftInteract", id, guid);
+            input.PressInteract();
+
+            wait.Until(1200, () => bits.Combat() || playerReader.IsCasting() || bits.LootFrameShown());
+            if (playerReader.IsCasting())
+            {
+                wait.Until(4500, () => bits.Combat() || !playerReader.IsCasting());
+                wait.Update();
+                nodeCooldownUntilMs[guid] = Environment.TickCount64 + NODE_SUCCESS_COOLDOWN_MS;
+                return;
+            }
+            if (bits.LootFrameShown())
+            {
+                wait.Until(1500, () => bits.Combat() || !bits.LootFrameShown());
+                nodeCooldownUntilMs[guid] = Environment.TickCount64 + NODE_SUCCESS_COOLDOWN_MS;
+                return;
+            }
+
+            nodeCooldownUntilMs[guid] = Environment.TickCount64 + NODE_FAIL_COOLDOWN_MS;
+            return;
+        }
 
         // Check if we're close to the target node
         if (key.Path.Length == 1 && key.Path[0] != default)

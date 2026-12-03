@@ -229,6 +229,76 @@ public sealed class VisualPerceptionState
     private long destSetTickMs;
     private volatile bool travelMode;
 
+    private int travelPathBlockerGuid;
+    private long travelPathBlockerSetMs;
+    private readonly System.Collections.Generic.Dictionary<int, long> abandonedPathBlockers = new();
+
+    public void SetPathBlocker(int targetGuid)
+    {
+        if (targetGuid <= 0) return;
+        lock (sync)
+        {
+            travelPathBlockerGuid = targetGuid;
+            travelPathBlockerSetMs = Environment.TickCount64;
+        }
+    }
+
+    public void ClearPathBlocker()
+    {
+        lock (sync)
+        {
+            travelPathBlockerGuid = 0;
+            travelPathBlockerSetMs = 0;
+        }
+    }
+
+    public bool HasActivePathBlocker(int currentTargetGuid)
+    {
+        if (currentTargetGuid <= 0) return false;
+        lock (sync)
+        {
+            if (travelPathBlockerGuid != currentTargetGuid)
+                return false;
+            if (Environment.TickCount64 - travelPathBlockerSetMs > 20_000)
+            {
+                abandonedPathBlockers[currentTargetGuid] = Environment.TickCount64 + 15_000;
+                travelPathBlockerGuid = 0;
+                travelPathBlockerSetMs = 0;
+                return false;
+            }
+            return true;
+        }
+    }
+
+    public void RecordAbandonedPathBlocker(int targetGuid)
+    {
+        if (targetGuid <= 0) return;
+        lock (sync)
+        {
+            abandonedPathBlockers[targetGuid] = Environment.TickCount64 + 15_000;
+            if (travelPathBlockerGuid == targetGuid)
+            {
+                travelPathBlockerGuid = 0;
+                travelPathBlockerSetMs = 0;
+            }
+        }
+    }
+
+    public bool IsPathBlockerAbandoned(int targetGuid)
+    {
+        if (targetGuid <= 0) return false;
+        lock (sync)
+        {
+            long now = Environment.TickCount64;
+            if (abandonedPathBlockers.TryGetValue(targetGuid, out long until))
+            {
+                if (now < until) return true;
+                abandonedPathBlockers.Remove(targetGuid);
+            }
+            return false;
+        }
+    }
+
     public bool TravelMode
     {
         get => travelMode;

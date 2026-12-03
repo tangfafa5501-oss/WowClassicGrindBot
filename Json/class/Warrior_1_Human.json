@@ -2,6 +2,7 @@
   "ClassName": "Warrior",
   "KeyboardOnly": true,
   "TargetNeutral": false,
+  "Mine": true,
   "NPCMaxLevels_Above": 0,
   "NPCMaxLevels_Below": 10,
   "IntVariables": {

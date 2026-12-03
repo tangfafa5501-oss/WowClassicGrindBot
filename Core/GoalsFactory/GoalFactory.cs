@@ -284,7 +284,8 @@ public static class GoalFactory
         {
             var keyAction = new KeyAction
             {
-                Name = AutoGatherGoal.KeyActionName
+                Name = AutoGatherGoal.KeyActionName,
+                KeyOptional = true
             };
 
             keyAction.Init(

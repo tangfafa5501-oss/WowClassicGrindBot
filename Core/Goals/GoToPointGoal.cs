@@ -5,27 +5,42 @@ using Microsoft.Extensions.Logging;
 using SharedLib.Extensions;
 
 using System;
+using System.Diagnostics;
 using System.Numerics;
 
 namespace Core.Goals;
 
 /// <summary>
 /// Pure 3D point-to-point navigation goal driven by live wowf Navmesh + GPU VisualPerceptionState.
-/// Activated whenever a destination is set on <see cref="VisualPerceptionState"/>; does not pull mobs.
+/// Activated whenever a destination is set on <see cref="VisualPerceptionState"/>; proactively clears
+/// close blocking hostile red mobs one-by-one along the path rather than running into mob packs.
 /// </summary>
 public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider, IDisposable
 {
     public override float Cost => 1.2f;
 
+    private const int HOSTILE_PROBE_INTERVAL_MS = 750;
+    private const int HOSTILE_PROBE_SETTLE_MS = 260;
+    private const int PATH_BLOCKER_RANGE_YD = 18;
+
     private readonly ILogger<GoToPointGoal> logger;
     private readonly IBotController botController;
     private readonly PlayerReader playerReader;
+    private readonly AddonBits bits;
+    private readonly ConfigurableInput input;
+    private readonly IBlacklist targetBlacklist;
+    private readonly IMountHandler mountHandler;
     private readonly Navigation navigation;
     private readonly VisualPerceptionState vision;
 
     private Vector3 activeTarget;
     private long activeSetTick;
     private int noPathCount;
+    private long lastHostileProbeAt;
+    private long hostileProbeStartedAt;
+    private bool hostileProbeSettling;
+    private int lastEngagedBlockerGuid;
+    private long lastEngagedBlockerAt;
 
     public DateTime LastActive => navigation.LastActive;
     public Vector3[] MapRoute() => Array.Empty<Vector3>();
@@ -37,6 +52,10 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         ILogger<GoToPointGoal> logger,
         IBotController botController,
         PlayerReader playerReader,
+        AddonBits bits,
+        ConfigurableInput input,
+        IBlacklist targetBlacklist,
+        IMountHandler mountHandler,
         Navigation navigation,
         VisualPerceptionState vision)
         : base("GoToPoint")
@@ -44,6 +63,10 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         this.logger = logger;
         this.botController = botController;
         this.playerReader = playerReader;
+        this.bits = bits;
+        this.input = input;
+        this.targetBlacklist = targetBlacklist;
+        this.mountHandler = mountHandler;
         this.navigation = navigation;
         this.vision = vision;
 
@@ -52,7 +75,7 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         AddPrecondition(GoapKey.consumecorpse, false);
         AddPrecondition(GoapKey.shouldloot, false);
         // Do NOT gate on shouldgather (stays true for non-skinnable corpses) or incombat=false:
-        // mob must keep running toward the destination to leash rather than stopping to fight.
+        // path blockers are cleared one-by-one via VisualPerceptionState.SetPathBlocker().
     }
 
     public override bool CanRun() => vision.HasActiveDestination;
@@ -79,11 +102,13 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         navigation.OnDestinationReached += HandleReached;
         navigation.OnNoPathFound += HandleNoPath;
 
+        hostileProbeSettling = false;
         LoadCurrentDestination();
     }
 
     public override void OnExit()
     {
+        hostileProbeSettling = false;
         navigation.OnDestinationReached -= HandleReached;
         navigation.OnNoPathFound -= HandleNoPath;
         navigation.StopMovement();
@@ -175,6 +200,11 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
             return;
         }
 
+        if (TryClearHostilePathBlocker(d.Label))
+        {
+            return;
+        }
+
         navigation.Update();
 
         if (Environment.TickCount64 - activeSetTick > 3000 && navigation.IsUnreachable)
@@ -189,5 +219,79 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
                 botController.ToggleBotStatus();
             }
         }
+    }
+
+    private bool TryClearHostilePathBlocker(string label)
+    {
+        if (bits.Combat() || bits.Dead() || mountHandler.IsMounted() || playerReader.IsCasting() ||
+            label.StartsWith("SafePark", StringComparison.OrdinalIgnoreCase))
+        {
+            hostileProbeSettling = false;
+            return false;
+        }
+
+        if (playerReader.NearbyHostileCount() == 0)
+        {
+            hostileProbeSettling = false;
+            return false;
+        }
+
+        if (hostileProbeSettling)
+        {
+            if (Stopwatch.GetElapsedTime(hostileProbeStartedAt).TotalMilliseconds < HOSTILE_PROBE_SETTLE_MS)
+                return false;
+            hostileProbeSettling = false;
+        }
+
+        if (bits.Target())
+        {
+            if (bits.Target_Dead() || !bits.Target_Hostile())
+            {
+                input.PressClearTarget();
+                return false;
+            }
+
+            int guid = playerReader.TargetGuid;
+            bool targetInOtherCombat = bits.Target_Combat() && !bits.TargetTarget_PlayerOrPet();
+            bool isCloseBlocker = playerReader.MaxRange() > 0 && playerReader.MinRange() <= PATH_BLOCKER_RANGE_YD;
+
+            if (guid > 0 && guid == lastEngagedBlockerGuid &&
+                lastEngagedBlockerAt > 0 &&
+                Stopwatch.GetElapsedTime(lastEngagedBlockerAt).TotalSeconds < 12)
+            {
+                vision.RecordAbandonedPathBlocker(guid);
+                lastEngagedBlockerGuid = 0;
+                input.PressClearTarget();
+                return false;
+            }
+
+            if (isCloseBlocker && !targetInOtherCombat &&
+                !vision.IsPathBlockerAbandoned(guid) && !targetBlacklist.Is())
+            {
+                navigation.StopMovement();
+                navigation.Stop();
+                lastEngagedBlockerGuid = guid;
+                lastEngagedBlockerAt = Stopwatch.GetTimestamp();
+                vision.SetPathBlocker(guid);
+                logger.LogWarning(
+                    "GoToPoint: stopping to clear hostile path blocker guid={Guid} id={Id} range={Min}-{Max}yd ahead!",
+                    guid, playerReader.TargetId, playerReader.MinRange(), playerReader.MaxRange());
+                return true;
+            }
+
+            input.PressClearTarget();
+            return false;
+        }
+
+        if (Stopwatch.GetElapsedTime(lastHostileProbeAt).TotalMilliseconds >= HOSTILE_PROBE_INTERVAL_MS &&
+            !input.TargetNearestTarget.OnCooldown())
+        {
+            lastHostileProbeAt = Stopwatch.GetTimestamp();
+            hostileProbeStartedAt = lastHostileProbeAt;
+            hostileProbeSettling = true;
+            input.PressNearestTarget();
+        }
+
+        return false;
     }
 }

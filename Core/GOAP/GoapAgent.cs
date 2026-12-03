@@ -206,6 +206,7 @@ public sealed partial class GoapAgent : IDisposable
         this.travelDefenseGoals = this.AvailableGoals
             .Where(g => g is WalkToCorpseGoal or WaitGoal or BlacklistTargetGoal
                 or FleeGoal or FindThreatGoal or CombatGoal or ApproachTargetGoal
+                or PullTargetGoal or AdhocGoal or AutoGatherGoal
                 or ConsumeCorpseGoal or LootGoal or SkinningGoal or CorpseConsumedGoal)
             .ToArray();
 
@@ -322,9 +323,22 @@ public sealed partial class GoapAgent : IDisposable
         UpdateWorldState();
 
         bool travelMode = vision?.TravelMode == true;
+        if (vision != null && (!bits.Target() || bits.Target_Dead() || !bits.Target_Hostile()))
+        {
+            vision.ClearPathBlocker();
+        }
+        bool hasPathBlocker = travelMode &&
+            bits.Target() && !bits.Target_Dead() && bits.Target_Hostile() &&
+            (vision?.HasActivePathBlocker(playerReader.TargetGuid) ?? false);
+        bool needTravelHeal = travelMode &&
+            !bits.Combat() &&
+            playerReader.NearbyHostileCount() > 0 &&
+            playerReader.HealthPercent() < 60 &&
+            AvailableGoals.Any(g => g is AdhocGoal && g.CanRun());
         bool travelDefending = travelMode &&
             !bits.Mounted() &&
-            (bits.Combat() || State.LootableCorpseCount > 0 || State.LastCombatKillCount > 0 || State.ShouldConsumeCorpse || State.Gathering);
+            (bits.Combat() || hasPathBlocker || needTravelHeal ||
+             State.LootableCorpseCount > 0 || State.LastCombatKillCount > 0 || State.ShouldConsumeCorpse || State.Gathering);
         if (travelMode != lastTravelMode || travelDefending != lastTravelDefending)
         {
             Plan.Clear();

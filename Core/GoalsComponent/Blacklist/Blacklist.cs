@@ -156,10 +156,22 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
         }
 
         // Active quest target mob whitelist: skip unrelated mobs (e.g. wolves during kobold quest)
-        // while still allowing self-defense above if an unrelated mob attacks us first.
-        if (vision != null && vision.HasQuestNpcWhitelist &&
+        // while still allowing self-defense above AND clearing close-range hostile red mobs blocking
+        // our path (<= 18yd) one-by-one rather than walking past them into a pack!
+        bool hasWhitelist = vision != null && vision.HasQuestNpcWhitelist;
+        bool isExplicitQuestTarget = hasWhitelist && source.UnitId > 0 && vision!.IsQuestNpcAllowed(source.UnitId);
+        bool targetInOtherCombat = bits != null && bits.Target_Combat() && !source.UnitTarget_PlayerOrPet();
+        bool isClosePathBlocker =
+            source.Unit_Hostile() &&
+            source.UnitGuid == playerReader.TargetGuid &&
+            playerReader.MaxRange() > 0 &&
+            playerReader.MinRange() <= 18 &&
+            !targetInOtherCombat;
+
+        if (hasWhitelist &&
             source.UnitId > 0 && !source.Unit_Dead() &&
-            !vision.IsQuestNpcAllowed(source.UnitId))
+            !isExplicitQuestTarget &&
+            !isClosePathBlocker)
         {
             if (lastGuid != source.UnitGuid)
             {
@@ -169,7 +181,7 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
             return true;
         }
 
-        if (!targetMask.HasFlagF(source.UnitClassification))
+        if (!isExplicitQuestTarget && !targetMask.HasFlagF(source.UnitClassification))
         {
             if (lastGuid != source.UnitGuid)
             {
@@ -211,7 +223,7 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
             return true; // ignore if current level + 2
         }
 
-        if (checkGivesExp)
+        if (!isExplicitQuestTarget && checkGivesExp)
         {
             if (source.Unit_Trivial())
             {
@@ -225,7 +237,7 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
                 return true;
             }
         }
-        else if (source.Unit_Hostile() && source.UnitLevel < playerReader.Level.Value - below)
+        else if (!isExplicitQuestTarget && source.Unit_Hostile() && source.UnitLevel < playerReader.Level.Value - below)
         {
             if (lastGuid != source.UnitGuid)
             {
