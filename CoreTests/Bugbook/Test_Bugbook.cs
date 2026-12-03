@@ -19,6 +19,7 @@ internal static class Test_Bugbook
             ("BUG-102", "Warrior_1_Human.json Flee/Mine & Release Sync", Test_Bug102_WarriorProfileAndReleaseSync),
             ("BUG-103", "Blacklist Elite/PathBlocker Guard & AutoGathering KeyOptional", Test_Bug103_BlacklistAndAutoGatherGuards),
             ("BUG-104", "CombatLog RecentlyDead & SoftInteract_Dead Guard Against Post-Kill Spin", Test_Bug104_CombatLogDeadMobNoSpin),
+            ("BUG-105", "GoToPointGoal HandleReached Same-Spot Retry Cap (No Stutter-Step Loop)", Test_Bug105_GoToPointSameSpotRetryCap),
         };
 
         int failed = 0;
@@ -174,5 +175,16 @@ internal static class Test_Bugbook
         Assert(
             src.Contains("bits.SoftInteract() && bits.SoftInteract_Dead()", StringComparison.Ordinal),
             "CombatLog.cs must prune confirmed-dead SoftInteract GUIDs from DamageTaken so LootGoal is not blocked by FindThreatGoal!");
+    }
+
+    private static void Test_Bug105_GoToPointSameSpotRetryCap()
+    {
+        string root = FindRepoRoot();
+        string gtpPath = Path.Combine(root, "Core", "Goals", "GoToPointGoal.cs");
+        string src = File.ReadAllText(gtpPath);
+        Assert(
+            src.Contains("sameSpotReachedCount < 3", StringComparison.Ordinal) &&
+            src.Contains("bool canRetry = sameSpotReachedCount < 3 && wrongFloorRetryCount < 3;", StringComparison.Ordinal),
+            "GoToPointGoal.HandleReached() must cap dxy>10 retries with sameSpotReachedCount < 3 to prevent 448x stutter-step loops!");
     }
 }

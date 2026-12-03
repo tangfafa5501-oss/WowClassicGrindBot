@@ -116,6 +116,8 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
     }
 
     private int wrongFloorRetryCount;
+    private int sameSpotReachedCount;
+    private Vector3 lastReachedPos;
 
     private void LoadCurrentDestination(bool resetFloorRetry = true)
     {
@@ -127,7 +129,11 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         activeSetTick = d.SetTickMs;
         noPathCount = 0;
         if (resetFloorRetry)
+        {
             wrongFloorRetryCount = 0;
+            sameSpotReachedCount = 0;
+            lastReachedPos = default;
+        }
 
         navigation.ResetStuckParameters();
         navigation.SparseWaypoints = true;
@@ -142,15 +148,29 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         Vector3 pw = playerReader.WorldPos;
         float dxy = pw.WorldDistanceXYTo(activeTarget);
         float dz = activeTarget.Z != 0 && pw.Z != 0 ? MathF.Abs(pw.Z - activeTarget.Z) : 0f;
+
+        if (lastReachedPos != default && pw.WorldDistanceXYTo(lastReachedPos) < 3.0f)
+        {
+            sameSpotReachedCount++;
+        }
+        else
+        {
+            sameSpotReachedCount = 1;
+            lastReachedPos = pw;
+        }
+
         // Guard against stale OnDestinationReached OR partial long-distance path stopping on the wrong floor
         // directly below/above a multi-floor building/tower/cave target (e.g. dz=31yd in Northshire Abbey).
-        if ((dxy > 10.0f || (dz > 6.0f && wrongFloorRetryCount < 3)) && vision.HasActiveDestination)
+        // Cap BOTH dxy>10 and dz>6 with sameSpotReachedCount < 3 so an unreachable cliff/ledge target
+        // (e.g. QuestArea_3521 Z=1339.9 above ground Z=1322.9) NEVER spins 448x in place stutter-stepping!
+        bool canRetry = sameSpotReachedCount < 3 && wrongFloorRetryCount < 3;
+        if (canRetry && (dxy > 10.0f || dz > 6.0f) && vision.HasActiveDestination)
         {
             if (dz > 6.0f)
                 wrongFloorRetryCount++;
             logger.LogWarning(
-                "GoToPoint: not yet at 3D target (dxy={Dxy:F2}yd, dz={Dz:F2}yd, floorRetry={Retry}) at ({X:F1},{Y:F1},{Z:F1}), re-pathing to ({Tx:F1},{Ty:F1},{Tz:F1})",
-                dxy, dz, wrongFloorRetryCount, pw.X, pw.Y, pw.Z, activeTarget.X, activeTarget.Y, activeTarget.Z);
+                "GoToPoint: not yet at 3D target (dxy={Dxy:F2}yd, dz={Dz:F2}yd, floorRetry={Retry}, sameSpot={SameSpot}) at ({X:F1},{Y:F1},{Z:F1}), re-pathing to ({Tx:F1},{Ty:F1},{Tz:F1})",
+                dxy, dz, wrongFloorRetryCount, sameSpotReachedCount, pw.X, pw.Y, pw.Z, activeTarget.X, activeTarget.Y, activeTarget.Z);
             LoadCurrentDestination(resetFloorRetry: false);
             return;
         }
