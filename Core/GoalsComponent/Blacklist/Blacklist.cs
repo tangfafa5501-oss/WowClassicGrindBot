@@ -210,7 +210,8 @@ public sealed partial class Blacklist<T> : IBlacklist where T : IBlacklistSource
         }
 
 
-        if (source.Unit_Hostile() && source.UnitLevel > playerReader.Level.Value + above)
+        int maxAbove = isExplicitQuestTarget ? above + 2 : above;
+        if (source.Unit_Hostile() && source.UnitLevel > playerReader.Level.Value + maxAbove)
         {
             if (lastGuid != source.UnitGuid)
             {
