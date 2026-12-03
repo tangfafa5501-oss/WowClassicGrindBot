@@ -101,7 +101,7 @@ public sealed partial class StuckDetector
             }
             else if (bestDistance >= MAX_RANGE)
             {
-                bestDistance = playerReader.WorldPos.WorldDistanceXYTo(worldTarget);
+                bestDistance = DistanceToTarget(playerReader.WorldPos, worldTarget);
                 bestTime = GetTimestamp();
             }
         }
@@ -156,7 +156,9 @@ public sealed partial class StuckDetector
             LogUnstuckNudge(logger, attemptCount);
             stopMoving.Stop();
             input.PressFixed(input.BackwardKey, 350, token);
-            ConsoleKey strafeKey = Random.Shared.Next(2) == 0 ? ConsoleKey.Q : ConsoleKey.E;
+            ConsoleKey strafeKey = Random.Shared.Next(2) == 0
+                ? (input.StrafeLeft.ConsoleKey != default ? input.StrafeLeft.ConsoleKey : ConsoleKey.Q)
+                : (input.StrafeRight.ConsoleKey != default ? input.StrafeRight.ConsoleKey : ConsoleKey.E);
             input.PressFixed(strafeKey, 700, token);
             input.PressFixed(input.ForwardKey, 300, token);
             return;
@@ -278,9 +280,20 @@ public sealed partial class StuckDetector
         playerDirection.SetDirection(heading, targetM, PlayerDirection.DefaultIgnoreDistance, token);
     }
 
+    private static float DistanceToTarget(Vector3 from, Vector3 to)
+    {
+        float dxy = from.WorldDistanceXYTo(to);
+        if (from.Z != 0f && to.Z != 0f)
+        {
+            float dz = to.Z - from.Z;
+            return MathF.Sqrt(dxy * dxy + dz * dz);
+        }
+        return dxy;
+    }
+
     public bool IsGettingCloser()
     {
-        float distance = playerReader.WorldPos.WorldDistanceXYTo(worldTarget);
+        float distance = DistanceToTarget(playerReader.WorldPos, worldTarget);
 
         // Only a new closest approach counts as progress, and only it clears the ladder.
         //
