@@ -20,7 +20,8 @@
         "Name": "Smite",
         "Key": "2",
         "HasCastBar": true,
-        "Requirement": "Mana%>15"
+        "BeforeCastStop": true,
+        "Requirement": "Mana%>5"
       }
     ]
   },
@@ -47,13 +48,15 @@
         "Name": "Smite",
         "Key": "2",
         "HasCastBar": true,
-        "Charge": 2,
+        "BeforeCastStop": true,
+        "Charge": 3,
         "Cooldown": 120000,
         "ResetOnNewTarget": true,
-        "Requirement": "Mana%>15"
+        "Requirement": "Mana%>5"
       },
       {
-        "Name": "AutoAttack"
+        "Name": "AutoAttack",
+        "Requirement": "!AutoAttacking && !MeleeSwinging && !Casting"
       },
       {
         "Name": "Approach",
