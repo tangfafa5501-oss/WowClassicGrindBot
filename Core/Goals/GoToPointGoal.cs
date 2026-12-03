@@ -115,7 +115,9 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         navigation.Stop();
     }
 
-    private void LoadCurrentDestination()
+    private int wrongFloorRetryCount;
+
+    private void LoadCurrentDestination(bool resetFloorRetry = true)
     {
         NavDestinationSnapshot d = vision.GetDestinationSnapshot();
         if (!d.Active)
@@ -124,6 +126,8 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         activeTarget = new Vector3(d.WorldX, d.WorldY, d.WorldZ);
         activeSetTick = d.SetTickMs;
         noPathCount = 0;
+        if (resetFloorRetry)
+            wrongFloorRetryCount = 0;
 
         navigation.ResetStuckParameters();
         navigation.SparseWaypoints = true;
@@ -138,13 +142,16 @@ public sealed class GoToPointGoal : GoapGoal, IGoapEventListener, IRouteProvider
         Vector3 pw = playerReader.WorldPos;
         float dxy = pw.WorldDistanceXYTo(activeTarget);
         float dz = activeTarget.Z != 0 && pw.Z != 0 ? MathF.Abs(pw.Z - activeTarget.Z) : 0f;
-        // Guard against stale Navigation.OnDestinationReached firing from a superseded waypoint
-        // while activeTarget was just updated to a further road waypoint!
-        if (dxy > 10.0f && vision.HasActiveDestination)
+        // Guard against stale OnDestinationReached OR partial long-distance path stopping on the wrong floor
+        // directly below/above a multi-floor building/tower/cave target (e.g. dz=31yd in Northshire Abbey).
+        if ((dxy > 10.0f || (dz > 6.0f && wrongFloorRetryCount < 3)) && vision.HasActiveDestination)
         {
-            logger.LogWarning("GoToPoint: ignoring stale OnDestinationReached (dxy={Dxy:F2}yd > 10yd) at ({X:F1},{Y:F1}), reloading active target ({Tx:F1},{Ty:F1})",
-                dxy, pw.X, pw.Y, activeTarget.X, activeTarget.Y);
-            LoadCurrentDestination();
+            if (dz > 6.0f)
+                wrongFloorRetryCount++;
+            logger.LogWarning(
+                "GoToPoint: not yet at 3D target (dxy={Dxy:F2}yd, dz={Dz:F2}yd, floorRetry={Retry}) at ({X:F1},{Y:F1},{Z:F1}), re-pathing to ({Tx:F1},{Ty:F1},{Tz:F1})",
+                dxy, dz, wrongFloorRetryCount, pw.X, pw.Y, pw.Z, activeTarget.X, activeTarget.Y, activeTarget.Z);
+            LoadCurrentDestination(resetFloorRetry: false);
             return;
         }
         logger.LogInformation("GoToPoint: destination reached! dxy={Dxy:F2}yd dz={Dz:F2}yd pos=({X:F1},{Y:F1},{Z:F1})",
