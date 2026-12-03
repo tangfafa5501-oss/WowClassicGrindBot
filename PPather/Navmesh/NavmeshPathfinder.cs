@@ -1250,6 +1250,31 @@ public sealed class NavmeshPathfinder : IDisposable
             else if (shoulderR14 < shoulderL14 - 0.4f)
                 rightClearYd = MathF.Min(rightClearYd, shoulderR14);
 
+            // 360-degree radial proximity guard via FindDistanceToWall (uses exact rcHitPos,
+            // winding-proof): prevents side-wall clipping even when forward rays look clear.
+            if (query.FindDistanceToWall(startRef, rcStart, 1.35f, filter,
+                    out float wallDist, out Vector3 rcHitPos, out _).Succeeded() &&
+                wallDist < 1.15f)
+            {
+                Vector3 wowHit = NavmeshCoords.ToWow(rcHitPos);
+                float toWallX = wowHit.X - resolvedFrom.X;
+                float toWallY = wowHit.Y - resolvedFrom.Y;
+                float fx = MathF.Cos(wowFacingRad);
+                float fy = MathF.Sin(wowFacingRad);
+                float dot = fx * toWallX + fy * toWallY;
+                float cross = fx * toWallY - fy * toWallX; // >0 = wall on LEFT, <0 = wall on RIGHT
+
+                if (dot > -0.15f)
+                {
+                    // Wall is beside or ahead of our shoulders: force proactive nudge away before clipping.
+                    frontClearYd = MathF.Min(frontClearYd, wallDist + 1.1f);
+                    if (cross >= 0f)
+                        leftClearYd = MathF.Min(leftClearYd, wallDist);
+                    else
+                        rightClearYd = MathF.Min(rightClearYd, wallDist);
+                }
+            }
+
             return true;
         }
         finally
