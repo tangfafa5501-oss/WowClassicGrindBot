@@ -38,6 +38,7 @@ public sealed partial class Navigation : IDisposable
     private readonly IPPather pather;
     private readonly IMountHandler mountHandler;
     private readonly AreaDB areaDB;
+    private readonly VisualPerceptionState? vision;
 
     private const float MinDistanceMount = 10;
     private readonly float MaxDistance = 200;
@@ -168,7 +169,8 @@ public sealed partial class Navigation : IDisposable
         StuckDetector stuckDetector, IPPather pather, IMountHandler mountHandler,
         ClassConfiguration classConfiguration,
         AreaDB areaDB,
-        IOptions<SplineFollowerOptions> splineOptions)
+        IOptions<SplineFollowerOptions> splineOptions,
+        VisualPerceptionState? vision = null)
     {
         this.logger = logger;
         this.playerDirection = playerDirection;
@@ -180,6 +182,7 @@ public sealed partial class Navigation : IDisposable
         this.pather = pather;
         this.mountHandler = mountHandler;
         this.areaDB = areaDB;
+        this.vision = vision;
 
         splineSettings = splineOptions.Value;
         spline = new SplineFollowerCore(splineSettings);
@@ -594,16 +597,22 @@ public sealed partial class Navigation : IDisposable
                 out lastRightClearYd);
         }
 
-        if (!lastScanValid)
-        {
-            blocked3DSinceMs = 0;
-            return false;
-        }
-
         float steerThreshold = bits.Indoors() ? IndoorSteerThresholdYd : OutdoorSteerThresholdYd;
-        if (lastFrontClearYd >= steerThreshold)
+        if (!lastScanValid || lastFrontClearYd >= steerThreshold)
         {
             blocked3DSinceMs = 0;
+
+            // Layer 2: Real-time GPU depth vision obstacle avoidance catches physical objects
+            // omitted from static Navmesh (crates, ramp walls, tree trunks, carts, pillars).
+            if (vision != null && vision.ShouldProactiveSteer(out bool avoidLeft, out float vStrength))
+            {
+                turn = avoidLeft ? TurnState.Left : TurnState.Right;
+                if (vStrength >= 0.72f)
+                {
+                    forward = false;
+                }
+                vision.RecordProactiveAvoid();
+            }
             return false;
         }
 
