@@ -402,6 +402,44 @@ public sealed partial class LootGoal : GoapGoal, IGoapEventListener
             }
         }
 
+        // Multi-kill SoftInteract sweep: in KeyboardOnly mode, PressLastTarget only recalls the final corpse.
+        // Sweep up to 5 crisp ~65deg steps to pick up remaining unlooted corpses at our feet via SoftInteract + F9.
+        if (bits.SoftInteract_Enabled() && !bits.Combat() && combatLog.DamageTakenCount() == 0)
+        {
+            for (int sweep = 0; sweep < 5; sweep++)
+            {
+                if (bits.Combat() || combatLog.DamageTakenCount() > 0)
+                    break;
+
+                if (EligibleCorpseSoftTargetExists() &&
+                    !state.RecentlyLooted.Contains(playerReader.SoftInteract_Guid))
+                {
+                    input.PressInteract();
+                    if (wait.Until(rttWaitMs, LootWindowOpen) >= 0)
+                    {
+                        return true;
+                    }
+                    if (bits.Moving())
+                    {
+                        wait.Until(1100, () => LootWindowOpen() || bits.Combat() || !bits.Moving());
+                        if (LootWindowOpen())
+                        {
+                            return true;
+                        }
+                        input.PressInteract();
+                        if (wait.Until(rttWaitMs, LootWindowOpen) >= 0)
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                input.PressFixed(input.TurnRightKey, 360, token);
+                wait.Fixed(80);
+                wait.Update();
+            }
+        }
+
         if (!bits.Target())
         {
             input.PressLastTargetAndWait(wait, bits.Target);
