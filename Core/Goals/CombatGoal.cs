@@ -95,6 +95,19 @@ public sealed class CombatGoal : GoapGoal, IGoapEventListener
 
     public override void OnExit()
     {
+        if (!bits.Target() || bits.Target_Dead())
+        {
+            ReadOnlySpan<KeyAction> span = Keys;
+            for (int i = 0; i < span.Length; i++)
+            {
+                if (span[i].ResetOnNewTarget)
+                {
+                    span[i].ResetCooldown();
+                    span[i].ResetCharges();
+                }
+            }
+        }
+
         if (combatLog.DamageTakenCount() > 0 && !bits.Target())
         {
             stopMoving.Stop();

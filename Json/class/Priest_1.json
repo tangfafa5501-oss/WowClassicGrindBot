@@ -48,7 +48,7 @@
         "Key": "2",
         "HasCastBar": true,
         "Charge": 2,
-        "Cooldown": 30000,
+        "Cooldown": 120000,
         "ResetOnNewTarget": true,
         "Requirement": "Mana%>15"
       },
