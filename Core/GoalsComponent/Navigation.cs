@@ -157,7 +157,8 @@ public sealed partial class Navigation : IDisposable
     private float lastLeftClearYd = ScanRangeYd;
     private float lastRightClearYd = ScanRangeYd;
 
-    // Layer 2 GPU 5-sector depth vision hold-lock + short-term obstacle memory (20s TTL)
+    // Layer 2 GPU 5-sector depth vision 2-phase pivot->step-around + short-term obstacle memory (20s TTL)
+    private long visionAvoidPivotUntilMs;
     private long visionAvoidHoldUntilMs;
     private bool visionAvoidHoldLeft;
     private bool visionAvoidHoldBrake;
@@ -609,27 +610,38 @@ public sealed partial class Navigation : IDisposable
         {
             blocked3DSinceMs = 0;
 
-            // Layer 2A: Real-time GPU 5-sector depth vision obstacle avoidance with 420ms hold-lock
-            // so the bot finishes clearing crates/trees/ramp walls instead of snapping back after 33ms.
+            // Layer 2A: Real-time GPU 5-sector depth vision obstacle avoidance with 2-phase
+            // Pivot (220ms brake+turn) -> Step-Around (500ms walk forward past the obstacle)
+            // so the bot physically clears trees/rocks instead of pivoting in place and snapping back!
+            if (nowMs < visionAvoidHoldUntilMs)
+            {
+                if (nowMs < visionAvoidPivotUntilMs)
+                {
+                    turn = visionAvoidHoldLeft ? TurnState.Left : TurnState.Right;
+                    if (visionAvoidHoldBrake)
+                        forward = false;
+                }
+                else
+                {
+                    // Phase 2: walk forward along the newly cleared heading without letting SplineFollower snap back
+                    turn = TurnState.None;
+                    forward = true;
+                }
+                return false;
+            }
+
             if (vision != null && vision.ShouldProactiveSteer(out bool avoidLeft, out float vStrength))
             {
                 visionAvoidHoldLeft = avoidLeft;
                 visionAvoidHoldBrake = vStrength >= 0.55f;
-                visionAvoidHoldUntilMs = nowMs + (visionAvoidHoldBrake ? 340 : 160);
+                visionAvoidPivotUntilMs = nowMs + (visionAvoidHoldBrake ? 220 : 140);
+                visionAvoidHoldUntilMs = visionAvoidPivotUntilMs + (visionAvoidHoldBrake ? 500 : 120);
                 turn = avoidLeft ? TurnState.Left : TurnState.Right;
                 if (visionAvoidHoldBrake)
                     forward = false;
                 if (vStrength >= 0.70f)
                     RecordObstacleAhead(playerW, playerReader.Direction, nowMs);
                 vision.RecordProactiveAvoid();
-                return false;
-            }
-
-            if (nowMs < visionAvoidHoldUntilMs)
-            {
-                turn = visionAvoidHoldLeft ? TurnState.Left : TurnState.Right;
-                if (visionAvoidHoldBrake)
-                    forward = false;
                 return false;
             }
 
