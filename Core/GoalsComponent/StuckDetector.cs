@@ -89,13 +89,13 @@ public sealed partial class StuckDetector
         {
             this.worldTarget = worldTarget;
 
-            // A different destination is a genuinely fresh attempt, so the unreachable
-            // verdict goes with it. Recalculating a spline to the same waypoint passes
-            // resetUnreachable=false so the 20s unreachable clock survives repaths.
-            Reset();
-
+            // A different destination is a genuinely fresh attempt, so both the escalation
+            // ladder and the unreachable verdict reset. Recalculating a spline to the same
+            // waypoint passes resetUnreachable=false: preserve attemptCount so OffPath repaths
+            // cannot trap the ladder in an infinite attempt 1 -> attempt 2 -> OffPath loop!
             if (resetUnreachable)
             {
+                Reset();
                 bestDistance = MAX_RANGE;
                 bestTime = GetTimestamp();
             }
